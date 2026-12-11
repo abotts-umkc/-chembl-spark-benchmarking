@@ -1,0 +1,132 @@
+== Parsed Logical Plan ==
+'Aggregate ['target_chembl_id, 'target_name], ['target_chembl_id, 'target_name, 'count(distinct 'compound_chembl_id) AS distinct_compound_count#87]
++- Project [tid#9L, molregno#2L, assay_id#1L, activity_id#0L, standard_type#3, assay_type#10, compound_chembl_id#46, target_chembl_id#51, target_name#52]
+   +- Join Inner, (tid#9L = tid#18L)
+      :- Project [molregno#2L, assay_id#1L, activity_id#0L, standard_type#3, tid#9L, assay_type#10, compound_chembl_id#46]
+      :  +- Join Inner, (molregno#2L = molregno#14L)
+      :     :- Project [assay_id#1L, activity_id#0L, molregno#2L, standard_type#3, tid#9L, assay_type#10]
+      :     :  +- Join Inner, (assay_id#1L = assay_id#8L)
+      :     :     :- Filter (standard_type#3 = IC50)
+      :     :     :  +- Relation [activity_id#0L,assay_id#1L,molregno#2L,standard_type#3] parquet
+      :     :     +- Relation [assay_id#8L,tid#9L,assay_type#10] parquet
+      :     +- Project [molregno#14L, chembl_id#15 AS compound_chembl_id#46]
+      :        +- Relation [molregno#14L,chembl_id#15] parquet
+      +- Project [tid#18L, chembl_id#19 AS target_chembl_id#51, pref_name#20 AS target_name#52]
+         +- Filter (target_type#21 = SINGLE PROTEIN)
+            +- Relation [tid#18L,chembl_id#19,pref_name#20,target_type#21] parquet
+
+== Analyzed Logical Plan ==
+target_chembl_id: string, target_name: string, distinct_compound_count: bigint
+Aggregate [target_chembl_id#51, target_name#52], [target_chembl_id#51, target_name#52, count(distinct compound_chembl_id#46) AS distinct_compound_count#87L]
++- Project [tid#9L, molregno#2L, assay_id#1L, activity_id#0L, standard_type#3, assay_type#10, compound_chembl_id#46, target_chembl_id#51, target_name#52]
+   +- Join Inner, (tid#9L = tid#18L)
+      :- Project [molregno#2L, assay_id#1L, activity_id#0L, standard_type#3, tid#9L, assay_type#10, compound_chembl_id#46]
+      :  +- Join Inner, (molregno#2L = molregno#14L)
+      :     :- Project [assay_id#1L, activity_id#0L, molregno#2L, standard_type#3, tid#9L, assay_type#10]
+      :     :  +- Join Inner, (assay_id#1L = assay_id#8L)
+      :     :     :- Filter (standard_type#3 = IC50)
+      :     :     :  +- Relation [activity_id#0L,assay_id#1L,molregno#2L,standard_type#3] parquet
+      :     :     +- Relation [assay_id#8L,tid#9L,assay_type#10] parquet
+      :     +- Project [molregno#14L, chembl_id#15 AS compound_chembl_id#46]
+      :        +- Relation [molregno#14L,chembl_id#15] parquet
+      +- Project [tid#18L, chembl_id#19 AS target_chembl_id#51, pref_name#20 AS target_name#52]
+         +- Filter (target_type#21 = SINGLE PROTEIN)
+            +- Relation [tid#18L,chembl_id#19,pref_name#20,target_type#21] parquet
+
+== Optimized Logical Plan ==
+Aggregate [target_chembl_id#51, target_name#52], [target_chembl_id#51, target_name#52, count(distinct compound_chembl_id#46) AS distinct_compound_count#87L]
++- Project [compound_chembl_id#46, target_chembl_id#51, target_name#52]
+   +- Join Inner, (tid#9L = tid#18L)
+      :- Project [tid#9L, compound_chembl_id#46]
+      :  +- Join Inner, (molregno#2L = molregno#14L)
+      :     :- Project [molregno#2L, tid#9L]
+      :     :  +- Join Inner, (assay_id#1L = assay_id#8L)
+      :     :     :- Project [assay_id#1L, molregno#2L]
+      :     :     :  +- Filter (((isnotnull(standard_type#3) AND (standard_type#3 = IC50)) AND isnotnull(assay_id#1L)) AND isnotnull(molregno#2L))
+      :     :     :     +- Relation [activity_id#0L,assay_id#1L,molregno#2L,standard_type#3] parquet
+      :     :     +- Project [assay_id#8L, tid#9L]
+      :     :        +- Filter (isnotnull(assay_id#8L) AND isnotnull(tid#9L))
+      :     :           +- Relation [assay_id#8L,tid#9L,assay_type#10] parquet
+      :     +- Project [molregno#14L, chembl_id#15 AS compound_chembl_id#46]
+      :        +- Filter isnotnull(molregno#14L)
+      :           +- Relation [molregno#14L,chembl_id#15] parquet
+      +- Project [tid#18L, chembl_id#19 AS target_chembl_id#51, pref_name#20 AS target_name#52]
+         +- Filter ((isnotnull(target_type#21) AND (target_type#21 = SINGLE PROTEIN)) AND isnotnull(tid#18L))
+            +- Relation [tid#18L,chembl_id#19,pref_name#20,target_type#21] parquet
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(9) HashAggregate(keys=[target_chembl_id#51, target_name#52], functions=[count(distinct compound_chembl_id#46)], output=[target_chembl_id#51, target_name#52, distinct_compound_count#87L])
+   +- AQEShuffleRead coalesced
+      +- ShuffleQueryStage 5
+         +- Exchange hashpartitioning(target_chembl_id#51, target_name#52, 200), ENSURE_REQUIREMENTS, [plan_id=802]
+            +- *(8) HashAggregate(keys=[target_chembl_id#51, target_name#52], functions=[partial_count(distinct compound_chembl_id#46)], output=[target_chembl_id#51, target_name#52, count#94L])
+               +- *(8) HashAggregate(keys=[target_chembl_id#51, target_name#52, compound_chembl_id#46], functions=[], output=[target_chembl_id#51, target_name#52, compound_chembl_id#46])
+                  +- AQEShuffleRead coalesced
+                     +- ShuffleQueryStage 4
+                        +- Exchange hashpartitioning(target_chembl_id#51, target_name#52, compound_chembl_id#46, 200), ENSURE_REQUIREMENTS, [plan_id=755]
+                           +- *(7) HashAggregate(keys=[target_chembl_id#51, target_name#52, compound_chembl_id#46], functions=[], output=[target_chembl_id#51, target_name#52, compound_chembl_id#46])
+                              +- *(7) Project [compound_chembl_id#46, target_chembl_id#51, target_name#52]
+                                 +- *(7) BroadcastHashJoin [tid#9L], [tid#18L], Inner, BuildRight, false
+                                    :- *(7) Project [tid#9L, compound_chembl_id#46]
+                                    :  +- *(7) SortMergeJoin [molregno#2L], [molregno#14L], Inner
+                                    :     :- *(5) Sort [molregno#2L ASC NULLS FIRST], false, 0
+                                    :     :  +- AQEShuffleRead coalesced
+                                    :     :     +- ShuffleQueryStage 3
+                                    :     :        +- Exchange hashpartitioning(molregno#2L, 200), ENSURE_REQUIREMENTS, [plan_id=640]
+                                    :     :           +- *(4) Project [molregno#2L, tid#9L]
+                                    :     :              +- *(4) BroadcastHashJoin [assay_id#1L], [assay_id#8L], Inner, BuildRight, false
+                                    :     :                 :- *(4) Project [assay_id#1L, molregno#2L]
+                                    :     :                 :  +- *(4) Filter (((isnotnull(standard_type#3) AND (standard_type#3 = IC50)) AND isnotnull(assay_id#1L)) AND isnotnull(molregno#2L))
+                                    :     :                 :     +- *(4) ColumnarToRow
+                                    :     :                 :        +- FileScan parquet [assay_id#1L,molregno#2L,standard_type#3] Batched: true, DataFilters: [isnotnull(standard_type#3), (standard_type#3 = IC50), isnotnull(assay_id#1L), isnotnull(molregno..., Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/albdmc/chembl_project/data/parquet/activities], PartitionFilters: [], PushedFilters: [IsNotNull(standard_type), EqualTo(standard_type,IC50), IsNotNull(assay_id), IsNotNull(molregno)], ReadSchema: struct<assay_id:bigint,molregno:bigint,standard_type:string>
+                                    :     :                 +- BroadcastQueryStage 0
+                                    :     :                    +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, false]),false), [plan_id=306]
+                                    :     :                       +- *(1) Filter (isnotnull(assay_id#8L) AND isnotnull(tid#9L))
+                                    :     :                          +- *(1) ColumnarToRow
+                                    :     :                             +- FileScan parquet [assay_id#8L,tid#9L] Batched: true, DataFilters: [isnotnull(assay_id#8L), isnotnull(tid#9L)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/albdmc/chembl_project/data/parquet/assays], PartitionFilters: [], PushedFilters: [IsNotNull(assay_id), IsNotNull(tid)], ReadSchema: struct<assay_id:bigint,tid:bigint>
+                                    :     +- *(6) Sort [molregno#14L ASC NULLS FIRST], false, 0
+                                    :        +- AQEShuffleRead coalesced
+                                    :           +- ShuffleQueryStage 1
+                                    :              +- Exchange hashpartitioning(molregno#14L, 200), ENSURE_REQUIREMENTS, [plan_id=327]
+                                    :                 +- *(2) Project [molregno#14L, chembl_id#15 AS compound_chembl_id#46]
+                                    :                    +- *(2) Filter isnotnull(molregno#14L)
+                                    :                       +- *(2) ColumnarToRow
+                                    :                          +- FileScan parquet [molregno#14L,chembl_id#15] Batched: true, DataFilters: [isnotnull(molregno#14L)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/albdmc/chembl_project/data/parquet/molecule_dictionary], PartitionFilters: [], PushedFilters: [IsNotNull(molregno)], ReadSchema: struct<molregno:bigint,chembl_id:string>
+                                    +- BroadcastQueryStage 2
+                                       +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=350]
+                                          +- *(3) Project [tid#18L, chembl_id#19 AS target_chembl_id#51, pref_name#20 AS target_name#52]
+                                             +- *(3) Filter ((isnotnull(target_type#21) AND (target_type#21 = SINGLE PROTEIN)) AND isnotnull(tid#18L))
+                                                +- *(3) ColumnarToRow
+                                                   +- FileScan parquet [tid#18L,chembl_id#19,pref_name#20,target_type#21] Batched: true, DataFilters: [isnotnull(target_type#21), (target_type#21 = SINGLE PROTEIN), isnotnull(tid#18L)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/albdmc/chembl_project/data/parquet/target_dictionary], PartitionFilters: [], PushedFilters: [IsNotNull(target_type), EqualTo(target_type,SINGLE PROTEIN), IsNotNull(tid)], ReadSchema: struct<tid:bigint,chembl_id:string,pref_name:string,target_type:string>
++- == Initial Plan ==
+   HashAggregate(keys=[target_chembl_id#51, target_name#52], functions=[count(distinct compound_chembl_id#46)], output=[target_chembl_id#51, target_name#52, distinct_compound_count#87L])
+   +- Exchange hashpartitioning(target_chembl_id#51, target_name#52, 200), ENSURE_REQUIREMENTS, [plan_id=247]
+      +- HashAggregate(keys=[target_chembl_id#51, target_name#52], functions=[partial_count(distinct compound_chembl_id#46)], output=[target_chembl_id#51, target_name#52, count#94L])
+         +- HashAggregate(keys=[target_chembl_id#51, target_name#52, compound_chembl_id#46], functions=[], output=[target_chembl_id#51, target_name#52, compound_chembl_id#46])
+            +- Exchange hashpartitioning(target_chembl_id#51, target_name#52, compound_chembl_id#46, 200), ENSURE_REQUIREMENTS, [plan_id=243]
+               +- HashAggregate(keys=[target_chembl_id#51, target_name#52, compound_chembl_id#46], functions=[], output=[target_chembl_id#51, target_name#52, compound_chembl_id#46])
+                  +- Project [compound_chembl_id#46, target_chembl_id#51, target_name#52]
+                     +- BroadcastHashJoin [tid#9L], [tid#18L], Inner, BuildRight, false
+                        :- Project [tid#9L, compound_chembl_id#46]
+                        :  +- SortMergeJoin [molregno#2L], [molregno#14L], Inner
+                        :     :- Sort [molregno#2L ASC NULLS FIRST], false, 0
+                        :     :  +- Exchange hashpartitioning(molregno#2L, 200), ENSURE_REQUIREMENTS, [plan_id=231]
+                        :     :     +- Project [molregno#2L, tid#9L]
+                        :     :        +- BroadcastHashJoin [assay_id#1L], [assay_id#8L], Inner, BuildRight, false
+                        :     :           :- Project [assay_id#1L, molregno#2L]
+                        :     :           :  +- Filter (((isnotnull(standard_type#3) AND (standard_type#3 = IC50)) AND isnotnull(assay_id#1L)) AND isnotnull(molregno#2L))
+                        :     :           :     +- FileScan parquet [assay_id#1L,molregno#2L,standard_type#3] Batched: true, DataFilters: [isnotnull(standard_type#3), (standard_type#3 = IC50), isnotnull(assay_id#1L), isnotnull(molregno..., Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/albdmc/chembl_project/data/parquet/activities], PartitionFilters: [], PushedFilters: [IsNotNull(standard_type), EqualTo(standard_type,IC50), IsNotNull(assay_id), IsNotNull(molregno)], ReadSchema: struct<assay_id:bigint,molregno:bigint,standard_type:string>
+                        :     :           +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, false]),false), [plan_id=226]
+                        :     :              +- Filter (isnotnull(assay_id#8L) AND isnotnull(tid#9L))
+                        :     :                 +- FileScan parquet [assay_id#8L,tid#9L] Batched: true, DataFilters: [isnotnull(assay_id#8L), isnotnull(tid#9L)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/albdmc/chembl_project/data/parquet/assays], PartitionFilters: [], PushedFilters: [IsNotNull(assay_id), IsNotNull(tid)], ReadSchema: struct<assay_id:bigint,tid:bigint>
+                        :     +- Sort [molregno#14L ASC NULLS FIRST], false, 0
+                        :        +- Exchange hashpartitioning(molregno#14L, 200), ENSURE_REQUIREMENTS, [plan_id=232]
+                        :           +- Project [molregno#14L, chembl_id#15 AS compound_chembl_id#46]
+                        :              +- Filter isnotnull(molregno#14L)
+                        :                 +- FileScan parquet [molregno#14L,chembl_id#15] Batched: true, DataFilters: [isnotnull(molregno#14L)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/albdmc/chembl_project/data/parquet/molecule_dictionary], PartitionFilters: [], PushedFilters: [IsNotNull(molregno)], ReadSchema: struct<molregno:bigint,chembl_id:string>
+                        +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=238]
+                           +- Project [tid#18L, chembl_id#19 AS target_chembl_id#51, pref_name#20 AS target_name#52]
+                              +- Filter ((isnotnull(target_type#21) AND (target_type#21 = SINGLE PROTEIN)) AND isnotnull(tid#18L))
+                                 +- FileScan parquet [tid#18L,chembl_id#19,pref_name#20,target_type#21] Batched: true, DataFilters: [isnotnull(target_type#21), (target_type#21 = SINGLE PROTEIN), isnotnull(tid#18L)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/albdmc/chembl_project/data/parquet/target_dictionary], PartitionFilters: [], PushedFilters: [IsNotNull(target_type), EqualTo(target_type,SINGLE PROTEIN), IsNotNull(tid)], ReadSchema: struct<tid:bigint,chembl_id:string,pref_name:string,target_type:string>

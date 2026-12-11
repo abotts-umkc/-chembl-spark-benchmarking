@@ -1,0 +1,13 @@
+case,strategy,median_s,r1_s,r2_s,r3_s,r4_s,r5_s,evidence_directory
+N10-D,default,5.867,6.309,6.468,5.607,5.867,5.695,results/benchmark_two_node_abigail/OFFICIAL_narrow_010_20261116_202323_923559
+N10-B,broadcast,6.140,7.038,6.150,5.751,6.064,6.140,results/benchmark_two_node_abigail/OFFICIAL_narrow_010_20261116_202323_923559
+N50-D,default,13.805,14.694,13.897,13.805,13.288,13.188,results/benchmark_two_node_abigail/OFFICIAL_narrow_050_20261116_205701_521835
+N50-B,broadcast,13.848,14.244,13.848,13.884,12.922,13.209,results/benchmark_two_node_abigail/OFFICIAL_narrow_050_20261116_205701_521835
+N100-D,default,23.766,24.109,23.766,24.348,22.926,23.062,results/benchmark_two_node_abigail/OFFICIAL_narrow_100_20261116_211525_800219
+N100-B,broadcast,22.813,24.312,23.109,22.561,22.105,22.813,results/benchmark_two_node_abigail/OFFICIAL_narrow_100_20261116_211525_800219
+W10-D,default,31.513,30.985,32.041,31.513,31.579,30.025,results/benchmark_two_node_abigail/OFFICIAL_wide_010_20261118_224425_549896
+W10-B,broadcast,26.667,27.686,26.623,26.722,26.667,26.287,results/benchmark_two_node_abigail/OFFICIAL_wide_010_20261118_224425_549896
+W50-D,default,79.139,80.646,78.235,79.139,77.651,79.663,results/benchmark_two_node_abigail/OFFICIAL_wide_050_20261118_231941_885760
+W50-B,broadcast,65.561,65.855,64.918,65.628,65.561,65.289,results/benchmark_two_node_abigail/OFFICIAL_wide_050_20261118_231941_885760
+W100-D,default,138.454,140.918,137.550,139.225,135.475,138.454,results/benchmark_two_node_abigail/OFFICIAL_wide_100_20261118_235902_057816
+W100-B,broadcast,111.373,112.628,111.153,110.401,111.373,112.341,results/benchmark_two_node_abigail/OFFICIAL_wide_100_20261118_235902_057816

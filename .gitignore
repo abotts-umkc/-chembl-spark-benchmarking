@@ -1,0 +1,12 @@
+data/
+.venv/
+*.zip
+*.parquet
+*.pyc
+__pycache__/
+.ipynb_checkpoints/
+results/**/events/
+*.log
+results/two_node_cluster/
+*.crc
+_SUCCESS

@@ -1,0 +1,15 @@
+{
+  "sample_rule": "first 10000 activities ordered by activity_id",
+  "input_rows": 10000,
+  "output_rows": 10000,
+  "output_columns": 127,
+  "activity_id_multiplicities_match": true,
+  "full_output_readback_matches": true,
+  "missing_annotations": {
+    "without_structure": 33,
+    "without_properties": 0,
+    "without_document": 0
+  },
+  "parquet_bytes": 3564907,
+  "master": "local[8]"
+}

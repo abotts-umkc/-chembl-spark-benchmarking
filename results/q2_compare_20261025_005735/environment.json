@@ -1,0 +1,36 @@
+{
+  "spark": "3.3.1",
+  "master": "local[8]",
+  "parallelism": 8,
+  "spark_conf": {
+    "spark.eventLog.enabled": "true",
+    "spark.driver.extraJavaOptions": "-XX:+IgnoreUnrecognizedVMOptions --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/sun.nio.cs=ALL-UNNAMED --add-opens=java.base/sun.security.action=ALL-UNNAMED --add-opens=java.base/sun.util.calendar=ALL-UNNAMED --add-opens=java.security.jgss/sun.security.krb5=ALL-UNNAMED",
+    "spark.app.name": "ChEMBL Q2 strategy comparison",
+    "spark.master": "local[8]",
+    "spark.sql.warehouse.dir": "file:/cluster/pixstor/home/albdmc/spark-warehouse",
+    "spark.app.startTime": "1792907855458",
+    "spark.sql.adaptive.enabled": "true",
+    "spark.executor.id": "driver",
+    "spark.app.id": "local-1792907856610",
+    "spark.driver.host": "c138.mgmt.hellbender",
+    "spark.rdd.compress": "True",
+    "spark.pyspark.python": "/cluster/software/SPACK/SPACK_v0.20_dev_a2/spack/opt/spack/linux-almalinux8-x86_64/gcc-12.3.0/python-3.10.10-pstysxlcpk4wspsxuevmhqijy4zwduwm/bin/python3",
+    "spark.driver.port": "42297",
+    "spark.driver.memory": "8g",
+    "spark.eventLog.dir": "file:///home/albdmc/chembl_project/results/q2_compare_20261025_005735/events",
+    "spark.executor.extraJavaOptions": "-XX:+IgnoreUnrecognizedVMOptions --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/sun.nio.cs=ALL-UNNAMED --add-opens=java.base/sun.security.action=ALL-UNNAMED --add-opens=java.base/sun.util.calendar=ALL-UNNAMED --add-opens=java.security.jgss/sun.security.krb5=ALL-UNNAMED",
+    "spark.sql.shuffle.partitions": "200",
+    "spark.serializer.objectStreamReset": "100",
+    "spark.submit.pyFiles": "",
+    "spark.submit.deployMode": "client",
+    "spark.app.submitTime": "1792907854720",
+    "spark.sql.autoBroadcastJoinThreshold": "10485760"
+  },
+  "sql_settings": {
+    "spark.sql.shuffle.partitions": "200",
+    "spark.sql.adaptive.enabled": "true",
+    "spark.sql.autoBroadcastJoinThreshold": "10485760"
+  },
+  "input": "/home/albdmc/chembl_project/data/parquet",
+  "explicit_caching": false
+}

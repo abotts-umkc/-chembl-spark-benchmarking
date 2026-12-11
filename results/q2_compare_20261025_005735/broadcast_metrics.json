@@ -1,0 +1,272 @@
+[
+  {
+    "group": "broadcast_round_0",
+    "source": "assays",
+    "time to broadcast": 158,
+    "time to build": 544,
+    "time to collect": 495,
+    "number of output rows": 1970438,
+    "data size": 88523280
+  },
+  {
+    "group": "broadcast_round_0",
+    "source": "molecule_dictionary",
+    "time to broadcast": 193,
+    "time to build": 982,
+    "time to collect": 572,
+    "number of output rows": 2921148,
+    "data size": 295093376
+  },
+  {
+    "group": "broadcast_round_0",
+    "source": "target_dictionary",
+    "time to broadcast": 13,
+    "time to build": 54,
+    "time to collect": 114,
+    "number of output rows": 11055,
+    "data size": 1572864
+  },
+  {
+    "group": "broadcast_round_1",
+    "source": "assays",
+    "time to broadcast": 117,
+    "time to build": 730,
+    "time to collect": 388,
+    "number of output rows": 1970438,
+    "data size": 88523280
+  },
+  {
+    "group": "broadcast_round_1",
+    "source": "molecule_dictionary",
+    "time to broadcast": 196,
+    "time to build": 994,
+    "time to collect": 388,
+    "number of output rows": 2921148,
+    "data size": 295093376
+  },
+  {
+    "group": "broadcast_round_1",
+    "source": "target_dictionary",
+    "time to broadcast": 4,
+    "time to build": 3,
+    "time to collect": 111,
+    "number of output rows": 11055,
+    "data size": 1572864
+  },
+  {
+    "group": "broadcast_round_2",
+    "source": "assays",
+    "time to broadcast": 140,
+    "time to build": 678,
+    "time to collect": 271,
+    "number of output rows": 1970438,
+    "data size": 88523280
+  },
+  {
+    "group": "broadcast_round_2",
+    "source": "molecule_dictionary",
+    "time to broadcast": 207,
+    "time to build": 1194,
+    "time to collect": 253,
+    "number of output rows": 2921148,
+    "data size": 295093376
+  },
+  {
+    "group": "broadcast_round_2",
+    "source": "target_dictionary",
+    "time to broadcast": 23,
+    "time to build": 5,
+    "time to collect": 56,
+    "number of output rows": 11055,
+    "data size": 1572864
+  },
+  {
+    "group": "broadcast_round_3",
+    "source": "assays",
+    "time to broadcast": 119,
+    "time to build": 681,
+    "time to collect": 150,
+    "number of output rows": 1970438,
+    "data size": 88523280
+  },
+  {
+    "group": "broadcast_round_3",
+    "source": "molecule_dictionary",
+    "time to broadcast": 213,
+    "time to build": 1180,
+    "time to collect": 309,
+    "number of output rows": 2921148,
+    "data size": 295093376
+  },
+  {
+    "group": "broadcast_round_3",
+    "source": "target_dictionary",
+    "time to broadcast": 7,
+    "time to build": 4,
+    "time to collect": 97,
+    "number of output rows": 11055,
+    "data size": 1572864
+  },
+  {
+    "group": "broadcast_round_4",
+    "source": "assays",
+    "time to broadcast": 122,
+    "time to build": 681,
+    "time to collect": 233,
+    "number of output rows": 1970438,
+    "data size": 88523280
+  },
+  {
+    "group": "broadcast_round_4",
+    "source": "molecule_dictionary",
+    "time to broadcast": 213,
+    "time to build": 1169,
+    "time to collect": 232,
+    "number of output rows": 2921148,
+    "data size": 295093376
+  },
+  {
+    "group": "broadcast_round_4",
+    "source": "target_dictionary",
+    "time to broadcast": 35,
+    "time to build": 3,
+    "time to collect": 57,
+    "number of output rows": 11055,
+    "data size": 1572864
+  },
+  {
+    "group": "broadcast_round_5",
+    "source": "assays",
+    "time to broadcast": 113,
+    "time to build": 659,
+    "time to collect": 285,
+    "number of output rows": 1970438,
+    "data size": 88523280
+  },
+  {
+    "group": "broadcast_round_5",
+    "source": "molecule_dictionary",
+    "time to broadcast": 212,
+    "time to build": 1241,
+    "time to collect": 258,
+    "number of output rows": 2921148,
+    "data size": 295093376
+  },
+  {
+    "group": "broadcast_round_5",
+    "source": "target_dictionary",
+    "time to broadcast": 4,
+    "time to build": 3,
+    "time to collect": 88,
+    "number of output rows": 11055,
+    "data size": 1572864
+  },
+  {
+    "group": "default_round_0",
+    "source": "assays",
+    "time to broadcast": 114,
+    "time to build": 621,
+    "time to collect": 1716,
+    "number of output rows": 1970438,
+    "data size": 88523280
+  },
+  {
+    "group": "default_round_0",
+    "source": "target_dictionary",
+    "time to broadcast": 9,
+    "time to build": 52,
+    "time to collect": 938,
+    "number of output rows": 11055,
+    "data size": 1572864
+  },
+  {
+    "group": "default_round_1",
+    "source": "assays",
+    "time to broadcast": 107,
+    "time to build": 582,
+    "time to collect": 351,
+    "number of output rows": 1970438,
+    "data size": 88523280
+  },
+  {
+    "group": "default_round_1",
+    "source": "target_dictionary",
+    "time to broadcast": 43,
+    "time to build": 3,
+    "time to collect": 77,
+    "number of output rows": 11055,
+    "data size": 1572864
+  },
+  {
+    "group": "default_round_2",
+    "source": "assays",
+    "time to broadcast": 115,
+    "time to build": 665,
+    "time to collect": 356,
+    "number of output rows": 1970438,
+    "data size": 88523280
+  },
+  {
+    "group": "default_round_2",
+    "source": "target_dictionary",
+    "time to broadcast": 47,
+    "time to build": 3,
+    "time to collect": 93,
+    "number of output rows": 11055,
+    "data size": 1572864
+  },
+  {
+    "group": "default_round_3",
+    "source": "assays",
+    "time to broadcast": 109,
+    "time to build": 650,
+    "time to collect": 306,
+    "number of output rows": 1970438,
+    "data size": 88523280
+  },
+  {
+    "group": "default_round_3",
+    "source": "target_dictionary",
+    "time to broadcast": 6,
+    "time to build": 3,
+    "time to collect": 297,
+    "number of output rows": 11055,
+    "data size": 1572864
+  },
+  {
+    "group": "default_round_4",
+    "source": "assays",
+    "time to broadcast": 112,
+    "time to build": 679,
+    "time to collect": 237,
+    "number of output rows": 1970438,
+    "data size": 88523280
+  },
+  {
+    "group": "default_round_4",
+    "source": "target_dictionary",
+    "time to broadcast": 5,
+    "time to build": 33,
+    "time to collect": 221,
+    "number of output rows": 11055,
+    "data size": 1572864
+  },
+  {
+    "group": "default_round_5",
+    "source": "assays",
+    "time to broadcast": 117,
+    "time to build": 534,
+    "time to collect": 255,
+    "number of output rows": 1970438,
+    "data size": 88523280
+  },
+  {
+    "group": "default_round_5",
+    "source": "target_dictionary",
+    "time to broadcast": 4,
+    "time to build": 3,
+    "time to collect": 236,
+    "number of output rows": 11055,
+    "data size": 1572864
+  }
+]

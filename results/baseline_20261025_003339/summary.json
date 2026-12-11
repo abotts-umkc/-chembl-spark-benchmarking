@@ -1,0 +1,12 @@
+[
+  {
+    "query": "Q1",
+    "output_rows": 6,
+    "preliminary_seconds": 5.151
+  },
+  {
+    "query": "Q2",
+    "output_rows": 6351,
+    "preliminary_seconds": 6.668
+  }
+]

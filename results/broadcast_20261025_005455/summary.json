@@ -1,0 +1,12 @@
+{
+  "query": "Q2",
+  "variant": "explicit compound broadcast",
+  "output_rows": 6351,
+  "matches_baseline": true,
+  "preliminary_seconds": 8.104,
+  "settings": {
+    "spark.sql.shuffle.partitions": "200",
+    "spark.sql.adaptive.enabled": "true",
+    "spark.sql.autoBroadcastJoinThreshold": "10485760b"
+  }
+}

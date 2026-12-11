@@ -1,0 +1,13 @@
+trial_id,phase,strategy,status,elapsed_s,job_group,job_count,stage_count,successful_task_count,failed_task_attempts,shuffle_read_bytes,shuffle_write_bytes,memory_spill_bytes,disk_spill_bytes,sql_execution_ids,has_completed_aqe_plan,broadcast_hash_join_count,sort_merge_join_count,docs_broadcast_bytes,docs_broadcast_collect_ms,docs_broadcast_build_ms,docs_broadcast_send_ms,docs_broadcast_metric_status,shared_stage_ids,skipped_or_unsubmitted_stage_ids,unattributed_stage_ids,attribution_status
+01_warmup_r1_default,warmup,default,PASSED,11.815576,chembl_01_warmup_r1_default,6,13,64,0,331114108,331114108,0,0,1,YES,6,6,9493296,1958,203,18,OK,,25;26;28;29;30;31;32,,OK
+02_warmup_r1_broadcast,warmup,broadcast,PASSED,7.610847,chembl_02_warmup_r1_broadcast,6,13,64,0,331114108,331114108,0,0,3,YES,6,6,9493296,833,97,8,OK,,53;54;56;57;58;59;60,,OK
+03_measured_r1_default,measured,default,PASSED,7.546068,chembl_03_measured_r1_default,6,13,64,0,331114108,331114108,0,0,5,YES,6,6,9493296,755,27,8,OK,,81;82;84;85;86;87;88,,OK
+04_measured_r1_broadcast,measured,broadcast,PASSED,7.007588,chembl_04_measured_r1_broadcast,6,13,64,0,331114108,331114108,0,0,7,YES,6,6,9493296,951,26,19,OK,,109;110;112;113;114;115;116,,OK
+05_measured_r2_broadcast,measured,broadcast,PASSED,7.427762,chembl_05_measured_r2_broadcast,6,13,64,0,331114108,331114108,0,0,9,YES,6,6,9493296,1014,26,7,OK,,137;138;140;141;142;143;144,,OK
+06_measured_r2_default,measured,default,PASSED,6.365506,chembl_06_measured_r2_default,6,13,64,0,331114108,331114108,0,0,11,YES,6,6,9493296,795,71,15,OK,,165;166;168;169;170;171;172,,OK
+07_measured_r3_default,measured,default,PASSED,6.756968,chembl_07_measured_r3_default,6,13,64,0,331114108,331114108,0,0,13,YES,6,6,9493296,723,27,8,OK,,193;194;196;197;198;199;200,,OK
+08_measured_r3_broadcast,measured,broadcast,PASSED,6.64757,chembl_08_measured_r3_broadcast,6,13,64,0,331114108,331114108,0,0,15,YES,6,6,9493296,53,27,7,OK,,221;222;224;225;226;227;228,,OK
+09_measured_r4_broadcast,measured,broadcast,PASSED,6.202251,chembl_09_measured_r4_broadcast,6,13,64,0,331114108,331114108,0,0,17,YES,6,6,9493296,693,31,8,OK,,249;250;252;253;254;255;256,,OK
+10_measured_r4_default,measured,default,PASSED,6.241174,chembl_10_measured_r4_default,6,13,64,0,331114108,331114108,0,0,19,YES,6,6,9493296,691,24,7,OK,,277;278;280;281;282;283;284,,OK
+11_measured_r5_default,measured,default,PASSED,5.908593,chembl_11_measured_r5_default,6,13,64,0,331114108,331114108,0,0,21,YES,6,6,9493296,838,26,8,OK,,305;306;308;309;310;311;312,,OK
+12_measured_r5_broadcast,measured,broadcast,PASSED,6.998448,chembl_12_measured_r5_broadcast,6,13,64,0,331114108,331114108,0,0,23,YES,6,6,9493296,837,28,8,OK,,333;334;336;337;338;339;340,,OK

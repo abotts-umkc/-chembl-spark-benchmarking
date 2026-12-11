@@ -1,0 +1,13 @@
+{
+  "output_rows": 24527044,
+  "without_structure": 226535,
+  "without_properties": 147405,
+  "without_document": 0,
+  "output_columns": 127,
+  "activity_id_multiplicities_match": true,
+  "query_and_write_seconds": 216.88969486101996,
+  "output_files": 200,
+  "output_parquet_bytes": 7293061433,
+  "validation_included_in_timing": false,
+  "note": "Single full reference run; not a repeated benchmark"
+}

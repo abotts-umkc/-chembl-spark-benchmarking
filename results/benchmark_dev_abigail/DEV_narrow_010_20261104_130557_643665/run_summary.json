@@ -1,0 +1,201 @@
+{
+  "status": "PASSED",
+  "started_utc": "2026-11-04T19:05:59.594160+00:00",
+  "mode": "DEV",
+  "is_official": false,
+  "args": {
+    "input_root": "/home/albdmc/chembl_project/data/parquet_benchmark_v1",
+    "output_root": "/home/albdmc/chembl_project/results/benchmark_dev_abigail",
+    "width": "narrow",
+    "size": 10,
+    "strategies": "both",
+    "warmups": 1,
+    "repeats": 1,
+    "dev_limit": 1000,
+    "retain_output": false,
+    "expected_master": "local[8]",
+    "expected_driver_memory": "16g"
+  },
+  "input_root": "/cluster/pixstor/home/albdmc/chembl_project/data/parquet_benchmark_v1",
+  "run_dir": "/cluster/pixstor/home/albdmc/chembl_project/results/benchmark_dev_abigail/DEV_narrow_010_20261104_130557_643665",
+  "source_sha256": "16321bc8c3bdf63b956640a49df0ed400b9a23bbfd5bd888cb01cac48dd25f44",
+  "hostname": "c114.mgmt.hellbender",
+  "spark_version": "3.3.1",
+  "spark_master": "local[8]",
+  "spark_app_id": "local-1793819158791",
+  "driver_memory_requested": "16g",
+  "effective_spark_conf": {
+    "spark.sql.adaptive.enabled": "true",
+    "spark.sql.shuffle.partitions": "128",
+    "spark.sql.autoBroadcastJoinThreshold": "10485760",
+    "spark.sql.parquet.compression.codec": "snappy",
+    "spark.sql.parquet.mergeSchema": "false",
+    "spark.sql.adaptive.coalescePartitions.enabled": "true"
+  },
+  "spark_context_conf": {
+    "spark.eventLog.enabled": "true",
+    "spark.driver.extraJavaOptions": "-XX:+IgnoreUnrecognizedVMOptions --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/sun.nio.cs=ALL-UNNAMED --add-opens=java.base/sun.security.action=ALL-UNNAMED --add-opens=java.base/sun.util.calendar=ALL-UNNAMED --add-opens=java.security.jgss/sun.security.krb5=ALL-UNNAMED",
+    "spark.driver.host": "c114.mgmt.hellbender",
+    "spark.sql.parquet.mergeSchema": "false",
+    "spark.master": "local[8]",
+    "spark.driver.port": "45025",
+    "spark.sql.adaptive.enabled": "true",
+    "spark.executor.id": "driver",
+    "spark.driver.memory": "16g",
+    "spark.app.submitTime": "1793819156996",
+    "spark.app.startTime": "1793819157705",
+    "spark.eventLog.dir": "file:///cluster/pixstor/home/albdmc/chembl_project/results/benchmark_dev_abigail/DEV_narrow_010_20261104_130557_643665/events",
+    "spark.sql.adaptive.coalescePartitions.enabled": "true",
+    "spark.sql.parquet.compression.codec": "snappy",
+    "spark.rdd.compress": "True",
+    "spark.executor.extraJavaOptions": "-XX:+IgnoreUnrecognizedVMOptions --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/sun.nio.cs=ALL-UNNAMED --add-opens=java.base/sun.security.action=ALL-UNNAMED --add-opens=java.base/sun.util.calendar=ALL-UNNAMED --add-opens=java.security.jgss/sun.security.krb5=ALL-UNNAMED",
+    "spark.serializer.objectStreamReset": "100",
+    "spark.submit.pyFiles": "",
+    "spark.app.name": "ChEMBL DEV narrow 10 percent",
+    "spark.submit.deployMode": "client",
+    "spark.sql.shuffle.partitions": "128",
+    "spark.sql.autoBroadcastJoinThreshold": "10485760",
+    "spark.sql.warehouse.dir": "file:/cluster/pixstor/home/albdmc/chembl_project/spark-warehouse",
+    "spark.app.id": "local-1793819158791"
+  },
+  "sample_rule": "pmod(xxhash64(activity_id), 100) < size_pct; nested deterministic samples",
+  "query_scope": "7 tables; Parquet-write start to successful finish; output validation and deletion untimed",
+  "event_dir": "/cluster/pixstor/home/albdmc/chembl_project/results/benchmark_dev_abigail/DEV_narrow_010_20261104_130557_643665/events",
+  "rows": [
+    {
+      "trial_id": "01_warmup_r1_default",
+      "width": "narrow",
+      "size_pct": 10,
+      "strategy": "default",
+      "phase": "warmup",
+      "round": 1,
+      "elapsed_s": 7.790984,
+      "output_rows": 1000,
+      "expected_rows": 1000,
+      "output_columns": 19,
+      "parquet_bytes": 150207,
+      "part_files": 9,
+      "status": "PASSED",
+      "application_id": "local-1793819158791",
+      "job_group": "chembl_01_warmup_r1_default",
+      "output_path": "/cluster/pixstor/home/albdmc/chembl_project/results/benchmark_dev_abigail/DEV_narrow_010_20261104_130557_643665/trial_output/01_warmup_r1_default",
+      "error": ""
+    },
+    {
+      "trial_id": "02_warmup_r1_broadcast",
+      "width": "narrow",
+      "size_pct": 10,
+      "strategy": "broadcast",
+      "phase": "warmup",
+      "round": 1,
+      "elapsed_s": 3.963783,
+      "output_rows": 1000,
+      "expected_rows": 1000,
+      "output_columns": 19,
+      "parquet_bytes": 150207,
+      "part_files": 9,
+      "status": "PASSED",
+      "application_id": "local-1793819158791",
+      "job_group": "chembl_02_warmup_r1_broadcast",
+      "output_path": "/cluster/pixstor/home/albdmc/chembl_project/results/benchmark_dev_abigail/DEV_narrow_010_20261104_130557_643665/trial_output/02_warmup_r1_broadcast",
+      "error": ""
+    },
+    {
+      "trial_id": "03_measured_r1_default",
+      "width": "narrow",
+      "size_pct": 10,
+      "strategy": "default",
+      "phase": "measured",
+      "round": 1,
+      "elapsed_s": 3.303116,
+      "output_rows": 1000,
+      "expected_rows": 1000,
+      "output_columns": 19,
+      "parquet_bytes": 150207,
+      "part_files": 9,
+      "status": "PASSED",
+      "application_id": "local-1793819158791",
+      "job_group": "chembl_03_measured_r1_default",
+      "output_path": "/cluster/pixstor/home/albdmc/chembl_project/results/benchmark_dev_abigail/DEV_narrow_010_20261104_130557_643665/trial_output/03_measured_r1_default",
+      "error": ""
+    },
+    {
+      "trial_id": "04_measured_r1_broadcast",
+      "width": "narrow",
+      "size_pct": 10,
+      "strategy": "broadcast",
+      "phase": "measured",
+      "round": 1,
+      "elapsed_s": 2.748949,
+      "output_rows": 1000,
+      "expected_rows": 1000,
+      "output_columns": 19,
+      "parquet_bytes": 150207,
+      "part_files": 9,
+      "status": "PASSED",
+      "application_id": "local-1793819158791",
+      "job_group": "chembl_04_measured_r1_broadcast",
+      "output_path": "/cluster/pixstor/home/albdmc/chembl_project/results/benchmark_dev_abigail/DEV_narrow_010_20261104_130557_643665/trial_output/04_measured_r1_broadcast",
+      "error": ""
+    }
+  ],
+  "expected_input_activity_rows": 1000,
+  "projected_table_columns": {
+    "activities": [
+      "activity_id",
+      "assay_id",
+      "molregno",
+      "doc_id",
+      "standard_type"
+    ],
+    "assays": [
+      "assay_id",
+      "tid",
+      "assay_type"
+    ],
+    "molecule_dictionary": [
+      "molregno",
+      "chembl_id"
+    ],
+    "target_dictionary": [
+      "tid",
+      "chembl_id",
+      "target_type"
+    ],
+    "compound_structures": [
+      "molregno",
+      "standard_inchi_key"
+    ],
+    "compound_properties": [
+      "molregno",
+      "full_molformula"
+    ],
+    "docs": [
+      "doc_id",
+      "doc_type"
+    ]
+  },
+  "schedule": [
+    [
+      "warmup",
+      1,
+      "default"
+    ],
+    [
+      "warmup",
+      1,
+      "broadcast"
+    ],
+    [
+      "measured",
+      1,
+      "default"
+    ],
+    [
+      "measured",
+      1,
+      "broadcast"
+    ]
+  ],
+  "finished_utc": "2026-11-04T19:06:29.066584+00:00"
+}

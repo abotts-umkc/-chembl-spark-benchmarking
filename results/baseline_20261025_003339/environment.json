@@ -1,0 +1,10 @@
+{
+  "spark_version": "3.3.1",
+  "master": "local[8]",
+  "parallelism": 8,
+  "settings": {
+    "spark.sql.shuffle.partitions": "200",
+    "spark.sql.adaptive.enabled": "true",
+    "spark.sql.autoBroadcastJoinThreshold": "10485760b"
+  }
+}

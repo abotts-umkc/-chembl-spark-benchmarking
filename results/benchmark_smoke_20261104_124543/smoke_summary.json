@@ -1,0 +1,37 @@
+{
+  "status": "PASSED",
+  "input_root": "/home/albdmc/chembl_project/data/parquet_benchmark_v1",
+  "spark_version": "3.3.1",
+  "master": "local[8]",
+  "application_id": "local-1793817944670",
+  "description": "Four correctness smoke cases, not measured trials",
+  "cases": {
+    "narrow_default": {
+      "rows": 10000,
+      "columns": 19,
+      "parquet_bytes": 541060,
+      "output_dir": "/home/albdmc/chembl_project/results/benchmark_smoke_20261104_124543/narrow_default"
+    },
+    "narrow_broadcast": {
+      "rows": 10000,
+      "columns": 19,
+      "parquet_bytes": 541060,
+      "output_dir": "/home/albdmc/chembl_project/results/benchmark_smoke_20261104_124543/narrow_broadcast"
+    },
+    "wide_default": {
+      "rows": 10000,
+      "columns": 127,
+      "parquet_bytes": 3624011,
+      "output_dir": "/home/albdmc/chembl_project/results/benchmark_smoke_20261104_124543/wide_default"
+    },
+    "wide_broadcast": {
+      "rows": 10000,
+      "columns": 127,
+      "parquet_bytes": 8598504,
+      "output_dir": "/home/albdmc/chembl_project/results/benchmark_smoke_20261104_124543/wide_broadcast"
+    }
+  },
+  "sample_rule": "First 10,000 activity_id values ascending",
+  "sample_rows": 10000,
+  "temporary_parquet_removed": true
+}

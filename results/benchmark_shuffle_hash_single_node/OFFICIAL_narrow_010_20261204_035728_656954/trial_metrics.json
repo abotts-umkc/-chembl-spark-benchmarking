@@ -1,0 +1,3370 @@
+{
+  "run_dir": "/cluster/pixstor/home/albdmc/chembl_project/results/benchmark_shuffle_hash_single_node/OFFICIAL_narrow_010_20261204_035728_656954",
+  "method": "JobStart jobGroup -> stage IDs -> latest successful TaskEnd metrics; one stage per trial",
+  "excludes": "Validation jobs lacking trial job group, non-successful task attempts; unknown broadcast metrics",
+  "warning": "AQE-skipped stages are reported. Broadcast operators are identified by exact validated ChEMBL table row counts; confirm identity for each workload. SQL broadcast timings are milliseconds and must not be added to elapsed time.",
+  "trials": [
+    {
+      "trial_id": "01_warmup_r1_default",
+      "phase": "warmup",
+      "strategy": "default",
+      "status": "PASSED",
+      "elapsed_s": "14.001529",
+      "job_group": "chembl_01_warmup_r1_default",
+      "job_count": 6,
+      "stage_count": 13,
+      "successful_task_count": 64,
+      "failed_task_attempts": 0,
+      "shuffle_read_bytes": 331114108,
+      "shuffle_write_bytes": 331114108,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "docs_broadcast_bytes": 9493296,
+      "docs_broadcast_collect_ms": 409,
+      "docs_broadcast_build_ms": 162,
+      "docs_broadcast_send_ms": 22,
+      "docs_broadcast_metric_status": "OK",
+      "sql_execution_ids": "1",
+      "has_completed_aqe_plan": "YES",
+      "broadcast_hash_join_count": 6,
+      "sort_merge_join_count": 6,
+      "shared_stage_ids": "",
+      "skipped_or_unsubmitted_stage_ids": "25;26;28;29;30;31;32",
+      "unattributed_stage_ids": "",
+      "attribution_status": "OK"
+    },
+    {
+      "trial_id": "02_warmup_r1_broadcast",
+      "phase": "warmup",
+      "strategy": "broadcast",
+      "status": "PASSED",
+      "elapsed_s": "8.348928",
+      "job_group": "chembl_02_warmup_r1_broadcast",
+      "job_count": 6,
+      "stage_count": 13,
+      "successful_task_count": 64,
+      "failed_task_attempts": 0,
+      "shuffle_read_bytes": 331114108,
+      "shuffle_write_bytes": 331114108,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "docs_broadcast_bytes": 9493296,
+      "docs_broadcast_collect_ms": 1167,
+      "docs_broadcast_build_ms": 127,
+      "docs_broadcast_send_ms": 60,
+      "docs_broadcast_metric_status": "OK",
+      "sql_execution_ids": "3",
+      "has_completed_aqe_plan": "YES",
+      "broadcast_hash_join_count": 6,
+      "sort_merge_join_count": 6,
+      "shared_stage_ids": "",
+      "skipped_or_unsubmitted_stage_ids": "53;54;56;57;58;59;60",
+      "unattributed_stage_ids": "",
+      "attribution_status": "OK"
+    },
+    {
+      "trial_id": "03_warmup_r1_shuffle_hash",
+      "phase": "warmup",
+      "strategy": "shuffle_hash",
+      "status": "PASSED",
+      "elapsed_s": "10.771566",
+      "job_group": "chembl_03_warmup_r1_shuffle_hash",
+      "job_count": 8,
+      "stage_count": 22,
+      "successful_task_count": 80,
+      "failed_task_attempts": 0,
+      "shuffle_read_bytes": 528929263,
+      "shuffle_write_bytes": 528929263,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "docs_broadcast_bytes": "",
+      "docs_broadcast_collect_ms": "",
+      "docs_broadcast_build_ms": "",
+      "docs_broadcast_send_ms": "",
+      "docs_broadcast_metric_status": "NO_DOCS_BROADCAST_METRICS",
+      "sql_execution_ids": "5",
+      "has_completed_aqe_plan": "YES",
+      "broadcast_hash_join_count": 4,
+      "sort_merge_join_count": 6,
+      "shared_stage_ids": "",
+      "skipped_or_unsubmitted_stage_ids": "81;82;84;85;86;87;88;90;91;92;93;94;95;96",
+      "unattributed_stage_ids": "",
+      "attribution_status": "OK"
+    },
+    {
+      "trial_id": "04_measured_r1_default",
+      "phase": "measured",
+      "strategy": "default",
+      "status": "PASSED",
+      "elapsed_s": "8.817705",
+      "job_group": "chembl_04_measured_r1_default",
+      "job_count": 6,
+      "stage_count": 13,
+      "successful_task_count": 64,
+      "failed_task_attempts": 0,
+      "shuffle_read_bytes": 331114108,
+      "shuffle_write_bytes": 331114108,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "docs_broadcast_bytes": 9493296,
+      "docs_broadcast_collect_ms": 901,
+      "docs_broadcast_build_ms": 55,
+      "docs_broadcast_send_ms": 10,
+      "docs_broadcast_metric_status": "OK",
+      "sql_execution_ids": "7",
+      "has_completed_aqe_plan": "YES",
+      "broadcast_hash_join_count": 6,
+      "sort_merge_join_count": 6,
+      "shared_stage_ids": "",
+      "skipped_or_unsubmitted_stage_ids": "117;118;120;121;122;123;124",
+      "unattributed_stage_ids": "",
+      "attribution_status": "OK"
+    },
+    {
+      "trial_id": "05_measured_r1_broadcast",
+      "phase": "measured",
+      "strategy": "broadcast",
+      "status": "PASSED",
+      "elapsed_s": "7.856554",
+      "job_group": "chembl_05_measured_r1_broadcast",
+      "job_count": 6,
+      "stage_count": 13,
+      "successful_task_count": 64,
+      "failed_task_attempts": 0,
+      "shuffle_read_bytes": 331114108,
+      "shuffle_write_bytes": 331114108,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "docs_broadcast_bytes": 9493296,
+      "docs_broadcast_collect_ms": 1048,
+      "docs_broadcast_build_ms": 38,
+      "docs_broadcast_send_ms": 16,
+      "docs_broadcast_metric_status": "OK",
+      "sql_execution_ids": "9",
+      "has_completed_aqe_plan": "YES",
+      "broadcast_hash_join_count": 6,
+      "sort_merge_join_count": 6,
+      "shared_stage_ids": "",
+      "skipped_or_unsubmitted_stage_ids": "145;146;148;149;150;151;152",
+      "unattributed_stage_ids": "",
+      "attribution_status": "OK"
+    },
+    {
+      "trial_id": "06_measured_r1_shuffle_hash",
+      "phase": "measured",
+      "strategy": "shuffle_hash",
+      "status": "PASSED",
+      "elapsed_s": "9.969103",
+      "job_group": "chembl_06_measured_r1_shuffle_hash",
+      "job_count": 8,
+      "stage_count": 22,
+      "successful_task_count": 80,
+      "failed_task_attempts": 0,
+      "shuffle_read_bytes": 528929263,
+      "shuffle_write_bytes": 528929263,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "docs_broadcast_bytes": "",
+      "docs_broadcast_collect_ms": "",
+      "docs_broadcast_build_ms": "",
+      "docs_broadcast_send_ms": "",
+      "docs_broadcast_metric_status": "NO_DOCS_BROADCAST_METRICS",
+      "sql_execution_ids": "11",
+      "has_completed_aqe_plan": "YES",
+      "broadcast_hash_join_count": 4,
+      "sort_merge_join_count": 6,
+      "shared_stage_ids": "",
+      "skipped_or_unsubmitted_stage_ids": "173;174;176;177;178;179;180;182;183;184;185;186;187;188",
+      "unattributed_stage_ids": "",
+      "attribution_status": "OK"
+    },
+    {
+      "trial_id": "07_measured_r2_shuffle_hash",
+      "phase": "measured",
+      "strategy": "shuffle_hash",
+      "status": "PASSED",
+      "elapsed_s": "9.677713",
+      "job_group": "chembl_07_measured_r2_shuffle_hash",
+      "job_count": 8,
+      "stage_count": 22,
+      "successful_task_count": 80,
+      "failed_task_attempts": 0,
+      "shuffle_read_bytes": 528929263,
+      "shuffle_write_bytes": 528929263,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "docs_broadcast_bytes": "",
+      "docs_broadcast_collect_ms": "",
+      "docs_broadcast_build_ms": "",
+      "docs_broadcast_send_ms": "",
+      "docs_broadcast_metric_status": "NO_DOCS_BROADCAST_METRICS",
+      "sql_execution_ids": "13",
+      "has_completed_aqe_plan": "YES",
+      "broadcast_hash_join_count": 4,
+      "sort_merge_join_count": 6,
+      "shared_stage_ids": "",
+      "skipped_or_unsubmitted_stage_ids": "209;210;212;213;214;215;216;218;219;220;221;222;223;224",
+      "unattributed_stage_ids": "",
+      "attribution_status": "OK"
+    },
+    {
+      "trial_id": "08_measured_r2_broadcast",
+      "phase": "measured",
+      "strategy": "broadcast",
+      "status": "PASSED",
+      "elapsed_s": "8.235733",
+      "job_group": "chembl_08_measured_r2_broadcast",
+      "job_count": 6,
+      "stage_count": 13,
+      "successful_task_count": 64,
+      "failed_task_attempts": 0,
+      "shuffle_read_bytes": 331114108,
+      "shuffle_write_bytes": 331114108,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "docs_broadcast_bytes": 9493296,
+      "docs_broadcast_collect_ms": 700,
+      "docs_broadcast_build_ms": 41,
+      "docs_broadcast_send_ms": 9,
+      "docs_broadcast_metric_status": "OK",
+      "sql_execution_ids": "15",
+      "has_completed_aqe_plan": "YES",
+      "broadcast_hash_join_count": 6,
+      "sort_merge_join_count": 6,
+      "shared_stage_ids": "",
+      "skipped_or_unsubmitted_stage_ids": "245;246;248;249;250;251;252",
+      "unattributed_stage_ids": "",
+      "attribution_status": "OK"
+    },
+    {
+      "trial_id": "09_measured_r2_default",
+      "phase": "measured",
+      "strategy": "default",
+      "status": "PASSED",
+      "elapsed_s": "7.359885",
+      "job_group": "chembl_09_measured_r2_default",
+      "job_count": 6,
+      "stage_count": 13,
+      "successful_task_count": 64,
+      "failed_task_attempts": 0,
+      "shuffle_read_bytes": 331114108,
+      "shuffle_write_bytes": 331114108,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "docs_broadcast_bytes": 9493296,
+      "docs_broadcast_collect_ms": 907,
+      "docs_broadcast_build_ms": 84,
+      "docs_broadcast_send_ms": 21,
+      "docs_broadcast_metric_status": "OK",
+      "sql_execution_ids": "17",
+      "has_completed_aqe_plan": "YES",
+      "broadcast_hash_join_count": 6,
+      "sort_merge_join_count": 6,
+      "shared_stage_ids": "",
+      "skipped_or_unsubmitted_stage_ids": "273;274;276;277;278;279;280",
+      "unattributed_stage_ids": "",
+      "attribution_status": "OK"
+    },
+    {
+      "trial_id": "10_measured_r3_default",
+      "phase": "measured",
+      "strategy": "default",
+      "status": "PASSED",
+      "elapsed_s": "7.812222",
+      "job_group": "chembl_10_measured_r3_default",
+      "job_count": 6,
+      "stage_count": 13,
+      "successful_task_count": 64,
+      "failed_task_attempts": 0,
+      "shuffle_read_bytes": 331114108,
+      "shuffle_write_bytes": 331114108,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "docs_broadcast_bytes": 9493296,
+      "docs_broadcast_collect_ms": 906,
+      "docs_broadcast_build_ms": 65,
+      "docs_broadcast_send_ms": 67,
+      "docs_broadcast_metric_status": "OK",
+      "sql_execution_ids": "19",
+      "has_completed_aqe_plan": "YES",
+      "broadcast_hash_join_count": 6,
+      "sort_merge_join_count": 6,
+      "shared_stage_ids": "",
+      "skipped_or_unsubmitted_stage_ids": "301;302;304;305;306;307;308",
+      "unattributed_stage_ids": "",
+      "attribution_status": "OK"
+    },
+    {
+      "trial_id": "11_measured_r3_broadcast",
+      "phase": "measured",
+      "strategy": "broadcast",
+      "status": "PASSED",
+      "elapsed_s": "7.393433",
+      "job_group": "chembl_11_measured_r3_broadcast",
+      "job_count": 6,
+      "stage_count": 13,
+      "successful_task_count": 64,
+      "failed_task_attempts": 0,
+      "shuffle_read_bytes": 331114108,
+      "shuffle_write_bytes": 331114108,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "docs_broadcast_bytes": 9493296,
+      "docs_broadcast_collect_ms": 922,
+      "docs_broadcast_build_ms": 30,
+      "docs_broadcast_send_ms": 11,
+      "docs_broadcast_metric_status": "OK",
+      "sql_execution_ids": "21",
+      "has_completed_aqe_plan": "YES",
+      "broadcast_hash_join_count": 6,
+      "sort_merge_join_count": 6,
+      "shared_stage_ids": "",
+      "skipped_or_unsubmitted_stage_ids": "329;330;332;333;334;335;336",
+      "unattributed_stage_ids": "",
+      "attribution_status": "OK"
+    },
+    {
+      "trial_id": "12_measured_r3_shuffle_hash",
+      "phase": "measured",
+      "strategy": "shuffle_hash",
+      "status": "PASSED",
+      "elapsed_s": "9.425679",
+      "job_group": "chembl_12_measured_r3_shuffle_hash",
+      "job_count": 8,
+      "stage_count": 22,
+      "successful_task_count": 80,
+      "failed_task_attempts": 0,
+      "shuffle_read_bytes": 528929263,
+      "shuffle_write_bytes": 528929263,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "docs_broadcast_bytes": "",
+      "docs_broadcast_collect_ms": "",
+      "docs_broadcast_build_ms": "",
+      "docs_broadcast_send_ms": "",
+      "docs_broadcast_metric_status": "NO_DOCS_BROADCAST_METRICS",
+      "sql_execution_ids": "23",
+      "has_completed_aqe_plan": "YES",
+      "broadcast_hash_join_count": 4,
+      "sort_merge_join_count": 6,
+      "shared_stage_ids": "",
+      "skipped_or_unsubmitted_stage_ids": "357;358;360;361;362;363;364;366;367;368;369;370;371;372",
+      "unattributed_stage_ids": "",
+      "attribution_status": "OK"
+    },
+    {
+      "trial_id": "13_measured_r4_shuffle_hash",
+      "phase": "measured",
+      "strategy": "shuffle_hash",
+      "status": "PASSED",
+      "elapsed_s": "9.299845",
+      "job_group": "chembl_13_measured_r4_shuffle_hash",
+      "job_count": 8,
+      "stage_count": 22,
+      "successful_task_count": 80,
+      "failed_task_attempts": 0,
+      "shuffle_read_bytes": 528929263,
+      "shuffle_write_bytes": 528929263,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "docs_broadcast_bytes": "",
+      "docs_broadcast_collect_ms": "",
+      "docs_broadcast_build_ms": "",
+      "docs_broadcast_send_ms": "",
+      "docs_broadcast_metric_status": "NO_DOCS_BROADCAST_METRICS",
+      "sql_execution_ids": "25",
+      "has_completed_aqe_plan": "YES",
+      "broadcast_hash_join_count": 4,
+      "sort_merge_join_count": 6,
+      "shared_stage_ids": "",
+      "skipped_or_unsubmitted_stage_ids": "393;394;396;397;398;399;400;402;403;404;405;406;407;408",
+      "unattributed_stage_ids": "",
+      "attribution_status": "OK"
+    },
+    {
+      "trial_id": "14_measured_r4_broadcast",
+      "phase": "measured",
+      "strategy": "broadcast",
+      "status": "PASSED",
+      "elapsed_s": "7.696017",
+      "job_group": "chembl_14_measured_r4_broadcast",
+      "job_count": 6,
+      "stage_count": 13,
+      "successful_task_count": 64,
+      "failed_task_attempts": 0,
+      "shuffle_read_bytes": 331114108,
+      "shuffle_write_bytes": 331114108,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "docs_broadcast_bytes": 9493296,
+      "docs_broadcast_collect_ms": 860,
+      "docs_broadcast_build_ms": 34,
+      "docs_broadcast_send_ms": 11,
+      "docs_broadcast_metric_status": "OK",
+      "sql_execution_ids": "27",
+      "has_completed_aqe_plan": "YES",
+      "broadcast_hash_join_count": 6,
+      "sort_merge_join_count": 6,
+      "shared_stage_ids": "",
+      "skipped_or_unsubmitted_stage_ids": "429;430;432;433;434;435;436",
+      "unattributed_stage_ids": "",
+      "attribution_status": "OK"
+    },
+    {
+      "trial_id": "15_measured_r4_default",
+      "phase": "measured",
+      "strategy": "default",
+      "status": "PASSED",
+      "elapsed_s": "7.989162",
+      "job_group": "chembl_15_measured_r4_default",
+      "job_count": 6,
+      "stage_count": 13,
+      "successful_task_count": 64,
+      "failed_task_attempts": 0,
+      "shuffle_read_bytes": 331114108,
+      "shuffle_write_bytes": 331114108,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "docs_broadcast_bytes": 9493296,
+      "docs_broadcast_collect_ms": 891,
+      "docs_broadcast_build_ms": 34,
+      "docs_broadcast_send_ms": 9,
+      "docs_broadcast_metric_status": "OK",
+      "sql_execution_ids": "29",
+      "has_completed_aqe_plan": "YES",
+      "broadcast_hash_join_count": 6,
+      "sort_merge_join_count": 6,
+      "shared_stage_ids": "",
+      "skipped_or_unsubmitted_stage_ids": "457;458;460;461;462;463;464",
+      "unattributed_stage_ids": "",
+      "attribution_status": "OK"
+    },
+    {
+      "trial_id": "16_measured_r5_default",
+      "phase": "measured",
+      "strategy": "default",
+      "status": "PASSED",
+      "elapsed_s": "7.883767",
+      "job_group": "chembl_16_measured_r5_default",
+      "job_count": 6,
+      "stage_count": 13,
+      "successful_task_count": 64,
+      "failed_task_attempts": 0,
+      "shuffle_read_bytes": 331114108,
+      "shuffle_write_bytes": 331114108,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "docs_broadcast_bytes": 9493296,
+      "docs_broadcast_collect_ms": 907,
+      "docs_broadcast_build_ms": 36,
+      "docs_broadcast_send_ms": 9,
+      "docs_broadcast_metric_status": "OK",
+      "sql_execution_ids": "31",
+      "has_completed_aqe_plan": "YES",
+      "broadcast_hash_join_count": 6,
+      "sort_merge_join_count": 6,
+      "shared_stage_ids": "",
+      "skipped_or_unsubmitted_stage_ids": "485;486;488;489;490;491;492",
+      "unattributed_stage_ids": "",
+      "attribution_status": "OK"
+    },
+    {
+      "trial_id": "17_measured_r5_broadcast",
+      "phase": "measured",
+      "strategy": "broadcast",
+      "status": "PASSED",
+      "elapsed_s": "7.281326",
+      "job_group": "chembl_17_measured_r5_broadcast",
+      "job_count": 6,
+      "stage_count": 13,
+      "successful_task_count": 64,
+      "failed_task_attempts": 0,
+      "shuffle_read_bytes": 331114108,
+      "shuffle_write_bytes": 331114108,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "docs_broadcast_bytes": 9493296,
+      "docs_broadcast_collect_ms": 884,
+      "docs_broadcast_build_ms": 88,
+      "docs_broadcast_send_ms": 9,
+      "docs_broadcast_metric_status": "OK",
+      "sql_execution_ids": "33",
+      "has_completed_aqe_plan": "YES",
+      "broadcast_hash_join_count": 6,
+      "sort_merge_join_count": 6,
+      "shared_stage_ids": "",
+      "skipped_or_unsubmitted_stage_ids": "513;514;516;517;518;519;520",
+      "unattributed_stage_ids": "",
+      "attribution_status": "OK"
+    },
+    {
+      "trial_id": "18_measured_r5_shuffle_hash",
+      "phase": "measured",
+      "strategy": "shuffle_hash",
+      "status": "PASSED",
+      "elapsed_s": "8.948524",
+      "job_group": "chembl_18_measured_r5_shuffle_hash",
+      "job_count": 8,
+      "stage_count": 22,
+      "successful_task_count": 80,
+      "failed_task_attempts": 0,
+      "shuffle_read_bytes": 528929263,
+      "shuffle_write_bytes": 528929263,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "docs_broadcast_bytes": "",
+      "docs_broadcast_collect_ms": "",
+      "docs_broadcast_build_ms": "",
+      "docs_broadcast_send_ms": "",
+      "docs_broadcast_metric_status": "NO_DOCS_BROADCAST_METRICS",
+      "sql_execution_ids": "35",
+      "has_completed_aqe_plan": "YES",
+      "broadcast_hash_join_count": 4,
+      "sort_merge_join_count": 6,
+      "shared_stage_ids": "",
+      "skipped_or_unsubmitted_stage_ids": "541;542;544;545;546;547;548;550;551;552;553;554;555;556",
+      "unattributed_stage_ids": "",
+      "attribution_status": "OK"
+    }
+  ],
+  "trial_job_and_plan_evidence": [
+    {
+      "trial_id": "01_warmup_r1_default",
+      "spark_job_ids": [
+        19,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "spark_stage_ids": [
+        20,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "sql_execution_ids": [
+        1
+      ],
+      "sql_descriptions": {
+        "1": "01_warmup_r1_default"
+      },
+      "join_lines_from_latest_adaptive_plans": [
+        [
+          "* BroadcastHashJoin LeftOuter BuildRight (60)",
+          ":- * SortMergeJoin LeftOuter (53)",
+          ":  :- * SortMergeJoin LeftOuter (44)",
+          ":  :  :           +- * BroadcastHashJoin Inner BuildRight (31)",
+          ":  :  :              :- * BroadcastHashJoin Inner BuildRight (24)",
+          ":  :  :              :  :- * SortMergeJoin Inner (17)",
+          "BroadcastHashJoin LeftOuter BuildRight (93)",
+          ":- SortMergeJoin LeftOuter (89)",
+          ":  :- SortMergeJoin LeftOuter (84)",
+          ":  :  :     +- BroadcastHashJoin Inner BuildRight (77)",
+          ":  :  :        :- BroadcastHashJoin Inner BuildRight (73)",
+          ":  :  :        :  :- SortMergeJoin Inner (69)"
+        ]
+      ],
+      "broadcast_operators": [
+        {
+          "sql_execution_id": 1,
+          "operators": [
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "molecule_dictionary",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "704",
+                  "raw_value": 386
+                },
+                "time to build": {
+                  "accumulator_id": "703",
+                  "raw_value": 1835
+                },
+                "time to collect": {
+                  "accumulator_id": "702",
+                  "raw_value": 2602
+                },
+                "number of output rows": {
+                  "accumulator_id": "701",
+                  "raw_value": 2921148
+                },
+                "data size": {
+                  "accumulator_id": "700",
+                  "raw_value": 295093376
+                }
+              }
+            },
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "target_dictionary",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "713",
+                  "raw_value": 10
+                },
+                "time to build": {
+                  "accumulator_id": "712",
+                  "raw_value": 141
+                },
+                "time to collect": {
+                  "accumulator_id": "711",
+                  "raw_value": 404
+                },
+                "number of output rows": {
+                  "accumulator_id": "710",
+                  "raw_value": 18552
+                },
+                "data size": {
+                  "accumulator_id": "709",
+                  "raw_value": 3090008
+                }
+              }
+            },
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "docs",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "760",
+                  "raw_value": 22
+                },
+                "time to build": {
+                  "accumulator_id": "759",
+                  "raw_value": 162
+                },
+                "time to collect": {
+                  "accumulator_id": "758",
+                  "raw_value": 409
+                },
+                "number of output rows": {
+                  "accumulator_id": "757",
+                  "raw_value": 101100
+                },
+                "data size": {
+                  "accumulator_id": "756",
+                  "raw_value": 9493296
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": [],
+      "skipped_or_unsubmitted_stage_ids": [
+        25,
+        26,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "submitted_stage_ids": [
+        20,
+        22,
+        23,
+        24,
+        27,
+        33
+      ],
+      "completed_stage_ids": [
+        20,
+        22,
+        23,
+        24,
+        27,
+        33
+      ]
+    },
+    {
+      "trial_id": "02_warmup_r1_broadcast",
+      "spark_job_ids": [
+        37,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "spark_stage_ids": [
+        46,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61
+      ],
+      "sql_execution_ids": [
+        3
+      ],
+      "sql_descriptions": {
+        "3": "02_warmup_r1_broadcast"
+      },
+      "join_lines_from_latest_adaptive_plans": [
+        [
+          "* BroadcastHashJoin LeftOuter BuildRight (60)",
+          ":- * SortMergeJoin LeftOuter (53)",
+          ":  :- * SortMergeJoin LeftOuter (44)",
+          ":  :  :           +- * BroadcastHashJoin Inner BuildRight (31)",
+          ":  :  :              :- * BroadcastHashJoin Inner BuildRight (24)",
+          ":  :  :              :  :- * SortMergeJoin Inner (17)",
+          "BroadcastHashJoin LeftOuter BuildRight (93)",
+          ":- SortMergeJoin LeftOuter (89)",
+          ":  :- SortMergeJoin LeftOuter (84)",
+          ":  :  :     +- BroadcastHashJoin Inner BuildRight (77)",
+          ":  :  :        :- BroadcastHashJoin Inner BuildRight (73)",
+          ":  :  :        :  :- SortMergeJoin Inner (69)"
+        ]
+      ],
+      "broadcast_operators": [
+        {
+          "sql_execution_id": 3,
+          "operators": [
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "molecule_dictionary",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "1608",
+                  "raw_value": 357
+                },
+                "time to build": {
+                  "accumulator_id": "1607",
+                  "raw_value": 1231
+                },
+                "time to collect": {
+                  "accumulator_id": "1606",
+                  "raw_value": 1370
+                },
+                "number of output rows": {
+                  "accumulator_id": "1605",
+                  "raw_value": 2921148
+                },
+                "data size": {
+                  "accumulator_id": "1604",
+                  "raw_value": 295093376
+                }
+              }
+            },
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "target_dictionary",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "1617",
+                  "raw_value": 10
+                },
+                "time to build": {
+                  "accumulator_id": "1616",
+                  "raw_value": 7
+                },
+                "time to collect": {
+                  "accumulator_id": "1615",
+                  "raw_value": 1312
+                },
+                "number of output rows": {
+                  "accumulator_id": "1614",
+                  "raw_value": 18552
+                },
+                "data size": {
+                  "accumulator_id": "1613",
+                  "raw_value": 3090008
+                }
+              }
+            },
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "docs",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "1664",
+                  "raw_value": 60
+                },
+                "time to build": {
+                  "accumulator_id": "1663",
+                  "raw_value": 127
+                },
+                "time to collect": {
+                  "accumulator_id": "1662",
+                  "raw_value": 1167
+                },
+                "number of output rows": {
+                  "accumulator_id": "1661",
+                  "raw_value": 101100
+                },
+                "data size": {
+                  "accumulator_id": "1660",
+                  "raw_value": 9493296
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": [],
+      "skipped_or_unsubmitted_stage_ids": [
+        53,
+        54,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "submitted_stage_ids": [
+        46,
+        50,
+        51,
+        52,
+        55,
+        61
+      ],
+      "completed_stage_ids": [
+        46,
+        50,
+        51,
+        52,
+        55,
+        61
+      ]
+    },
+    {
+      "trial_id": "03_warmup_r1_shuffle_hash",
+      "spark_job_ids": [
+        57,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66
+      ],
+      "spark_stage_ids": [
+        74,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97
+      ],
+      "sql_execution_ids": [
+        5
+      ],
+      "sql_descriptions": {
+        "5": "03_warmup_r1_shuffle_hash"
+      },
+      "join_lines_from_latest_adaptive_plans": [
+        [
+          "* ShuffledHashJoin LeftOuter BuildRight (64)",
+          ":        +- * SortMergeJoin LeftOuter (53)",
+          ":           :- * SortMergeJoin LeftOuter (44)",
+          ":           :  :           +- * BroadcastHashJoin Inner BuildRight (31)",
+          ":           :  :              :- * BroadcastHashJoin Inner BuildRight (24)",
+          ":           :  :              :  :- * SortMergeJoin Inner (17)",
+          "ShuffledHashJoin LeftOuter BuildRight (98)",
+          ":  +- SortMergeJoin LeftOuter (93)",
+          ":     :- SortMergeJoin LeftOuter (88)",
+          ":     :  :     +- BroadcastHashJoin Inner BuildRight (81)",
+          ":     :  :        :- BroadcastHashJoin Inner BuildRight (77)",
+          ":     :  :        :  :- SortMergeJoin Inner (73)"
+        ]
+      ],
+      "broadcast_operators": [
+        {
+          "sql_execution_id": 5,
+          "operators": [
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "molecule_dictionary",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "2547",
+                  "raw_value": 354
+                },
+                "time to build": {
+                  "accumulator_id": "2546",
+                  "raw_value": 1318
+                },
+                "time to collect": {
+                  "accumulator_id": "2545",
+                  "raw_value": 1219
+                },
+                "number of output rows": {
+                  "accumulator_id": "2544",
+                  "raw_value": 2921148
+                },
+                "data size": {
+                  "accumulator_id": "2543",
+                  "raw_value": 295093376
+                }
+              }
+            },
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "target_dictionary",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "2556",
+                  "raw_value": 5
+                },
+                "time to build": {
+                  "accumulator_id": "2555",
+                  "raw_value": 6
+                },
+                "time to collect": {
+                  "accumulator_id": "2554",
+                  "raw_value": 643
+                },
+                "number of output rows": {
+                  "accumulator_id": "2553",
+                  "raw_value": 18552
+                },
+                "data size": {
+                  "accumulator_id": "2552",
+                  "raw_value": 3090008
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": [],
+      "skipped_or_unsubmitted_stage_ids": [
+        81,
+        82,
+        84,
+        85,
+        86,
+        87,
+        88,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96
+      ],
+      "submitted_stage_ids": [
+        74,
+        77,
+        78,
+        79,
+        80,
+        83,
+        89,
+        97
+      ],
+      "completed_stage_ids": [
+        74,
+        77,
+        78,
+        79,
+        80,
+        83,
+        89,
+        97
+      ]
+    },
+    {
+      "trial_id": "04_measured_r1_default",
+      "spark_job_ids": [
+        78,
+        79,
+        83,
+        84,
+        85,
+        86
+      ],
+      "spark_stage_ids": [
+        110,
+        111,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125
+      ],
+      "sql_execution_ids": [
+        7
+      ],
+      "sql_descriptions": {
+        "7": "04_measured_r1_default"
+      },
+      "join_lines_from_latest_adaptive_plans": [
+        [
+          "* BroadcastHashJoin LeftOuter BuildRight (60)",
+          ":- * SortMergeJoin LeftOuter (53)",
+          ":  :- * SortMergeJoin LeftOuter (44)",
+          ":  :  :           +- * BroadcastHashJoin Inner BuildRight (31)",
+          ":  :  :              :- * BroadcastHashJoin Inner BuildRight (24)",
+          ":  :  :              :  :- * SortMergeJoin Inner (17)",
+          "BroadcastHashJoin LeftOuter BuildRight (93)",
+          ":- SortMergeJoin LeftOuter (89)",
+          ":  :- SortMergeJoin LeftOuter (84)",
+          ":  :  :     +- BroadcastHashJoin Inner BuildRight (77)",
+          ":  :  :        :- BroadcastHashJoin Inner BuildRight (73)",
+          ":  :  :        :  :- SortMergeJoin Inner (69)"
+        ]
+      ],
+      "broadcast_operators": [
+        {
+          "sql_execution_id": 7,
+          "operators": [
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "molecule_dictionary",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "3521",
+                  "raw_value": 357
+                },
+                "time to build": {
+                  "accumulator_id": "3520",
+                  "raw_value": 1386
+                },
+                "time to collect": {
+                  "accumulator_id": "3519",
+                  "raw_value": 1287
+                },
+                "number of output rows": {
+                  "accumulator_id": "3518",
+                  "raw_value": 2921148
+                },
+                "data size": {
+                  "accumulator_id": "3517",
+                  "raw_value": 295093376
+                }
+              }
+            },
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "target_dictionary",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "3530",
+                  "raw_value": 4
+                },
+                "time to build": {
+                  "accumulator_id": "3529",
+                  "raw_value": 6
+                },
+                "time to collect": {
+                  "accumulator_id": "3528",
+                  "raw_value": 915
+                },
+                "number of output rows": {
+                  "accumulator_id": "3527",
+                  "raw_value": 18552
+                },
+                "data size": {
+                  "accumulator_id": "3526",
+                  "raw_value": 3090008
+                }
+              }
+            },
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "docs",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "3577",
+                  "raw_value": 10
+                },
+                "time to build": {
+                  "accumulator_id": "3576",
+                  "raw_value": 55
+                },
+                "time to collect": {
+                  "accumulator_id": "3575",
+                  "raw_value": 901
+                },
+                "number of output rows": {
+                  "accumulator_id": "3574",
+                  "raw_value": 101100
+                },
+                "data size": {
+                  "accumulator_id": "3573",
+                  "raw_value": 9493296
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": [],
+      "skipped_or_unsubmitted_stage_ids": [
+        117,
+        118,
+        120,
+        121,
+        122,
+        123,
+        124
+      ],
+      "submitted_stage_ids": [
+        110,
+        111,
+        115,
+        116,
+        119,
+        125
+      ],
+      "completed_stage_ids": [
+        110,
+        111,
+        115,
+        116,
+        119,
+        125
+      ]
+    },
+    {
+      "trial_id": "05_measured_r1_broadcast",
+      "spark_job_ids": [
+        100,
+        102,
+        103,
+        104,
+        105,
+        106
+      ],
+      "spark_stage_ids": [
+        140,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153
+      ],
+      "sql_execution_ids": [
+        9
+      ],
+      "sql_descriptions": {
+        "9": "05_measured_r1_broadcast"
+      },
+      "join_lines_from_latest_adaptive_plans": [
+        [
+          "* BroadcastHashJoin LeftOuter BuildRight (60)",
+          ":- * SortMergeJoin LeftOuter (53)",
+          ":  :- * SortMergeJoin LeftOuter (44)",
+          ":  :  :           +- * BroadcastHashJoin Inner BuildRight (31)",
+          ":  :  :              :- * BroadcastHashJoin Inner BuildRight (24)",
+          ":  :  :              :  :- * SortMergeJoin Inner (17)",
+          "BroadcastHashJoin LeftOuter BuildRight (93)",
+          ":- SortMergeJoin LeftOuter (89)",
+          ":  :- SortMergeJoin LeftOuter (84)",
+          ":  :  :     +- BroadcastHashJoin Inner BuildRight (77)",
+          ":  :  :        :- BroadcastHashJoin Inner BuildRight (73)",
+          ":  :  :        :  :- SortMergeJoin Inner (69)"
+        ]
+      ],
+      "broadcast_operators": [
+        {
+          "sql_execution_id": 9,
+          "operators": [
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "molecule_dictionary",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "4425",
+                  "raw_value": 345
+                },
+                "time to build": {
+                  "accumulator_id": "4424",
+                  "raw_value": 1518
+                },
+                "time to collect": {
+                  "accumulator_id": "4423",
+                  "raw_value": 523
+                },
+                "number of output rows": {
+                  "accumulator_id": "4422",
+                  "raw_value": 2921148
+                },
+                "data size": {
+                  "accumulator_id": "4421",
+                  "raw_value": 295093376
+                }
+              }
+            },
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "target_dictionary",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "4434",
+                  "raw_value": 14
+                },
+                "time to build": {
+                  "accumulator_id": "4433",
+                  "raw_value": 6
+                },
+                "time to collect": {
+                  "accumulator_id": "4432",
+                  "raw_value": 296
+                },
+                "number of output rows": {
+                  "accumulator_id": "4431",
+                  "raw_value": 18552
+                },
+                "data size": {
+                  "accumulator_id": "4430",
+                  "raw_value": 3090008
+                }
+              }
+            },
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "docs",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "4481",
+                  "raw_value": 16
+                },
+                "time to build": {
+                  "accumulator_id": "4480",
+                  "raw_value": 38
+                },
+                "time to collect": {
+                  "accumulator_id": "4479",
+                  "raw_value": 1048
+                },
+                "number of output rows": {
+                  "accumulator_id": "4478",
+                  "raw_value": 101100
+                },
+                "data size": {
+                  "accumulator_id": "4477",
+                  "raw_value": 9493296
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": [],
+      "skipped_or_unsubmitted_stage_ids": [
+        145,
+        146,
+        148,
+        149,
+        150,
+        151,
+        152
+      ],
+      "submitted_stage_ids": [
+        140,
+        142,
+        143,
+        144,
+        147,
+        153
+      ],
+      "completed_stage_ids": [
+        140,
+        142,
+        143,
+        144,
+        147,
+        153
+      ]
+    },
+    {
+      "trial_id": "06_measured_r1_shuffle_hash",
+      "spark_job_ids": [
+        118,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127
+      ],
+      "spark_stage_ids": [
+        166,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189
+      ],
+      "sql_execution_ids": [
+        11
+      ],
+      "sql_descriptions": {
+        "11": "06_measured_r1_shuffle_hash"
+      },
+      "join_lines_from_latest_adaptive_plans": [
+        [
+          "* ShuffledHashJoin LeftOuter BuildRight (64)",
+          ":        +- * SortMergeJoin LeftOuter (53)",
+          ":           :- * SortMergeJoin LeftOuter (44)",
+          ":           :  :           +- * BroadcastHashJoin Inner BuildRight (31)",
+          ":           :  :              :- * BroadcastHashJoin Inner BuildRight (24)",
+          ":           :  :              :  :- * SortMergeJoin Inner (17)",
+          "ShuffledHashJoin LeftOuter BuildRight (98)",
+          ":  +- SortMergeJoin LeftOuter (93)",
+          ":     :- SortMergeJoin LeftOuter (88)",
+          ":     :  :     +- BroadcastHashJoin Inner BuildRight (81)",
+          ":     :  :        :- BroadcastHashJoin Inner BuildRight (77)",
+          ":     :  :        :  :- SortMergeJoin Inner (73)"
+        ]
+      ],
+      "broadcast_operators": [
+        {
+          "sql_execution_id": 11,
+          "operators": [
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "molecule_dictionary",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "5364",
+                  "raw_value": 356
+                },
+                "time to build": {
+                  "accumulator_id": "5363",
+                  "raw_value": 1259
+                },
+                "time to collect": {
+                  "accumulator_id": "5362",
+                  "raw_value": 1126
+                },
+                "number of output rows": {
+                  "accumulator_id": "5361",
+                  "raw_value": 2921148
+                },
+                "data size": {
+                  "accumulator_id": "5360",
+                  "raw_value": 295093376
+                }
+              }
+            },
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "target_dictionary",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "5373",
+                  "raw_value": 6
+                },
+                "time to build": {
+                  "accumulator_id": "5372",
+                  "raw_value": 7
+                },
+                "time to collect": {
+                  "accumulator_id": "5371",
+                  "raw_value": 758
+                },
+                "number of output rows": {
+                  "accumulator_id": "5370",
+                  "raw_value": 18552
+                },
+                "data size": {
+                  "accumulator_id": "5369",
+                  "raw_value": 3090008
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": [],
+      "skipped_or_unsubmitted_stage_ids": [
+        173,
+        174,
+        176,
+        177,
+        178,
+        179,
+        180,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188
+      ],
+      "submitted_stage_ids": [
+        166,
+        169,
+        170,
+        171,
+        172,
+        175,
+        181,
+        189
+      ],
+      "completed_stage_ids": [
+        166,
+        169,
+        170,
+        171,
+        172,
+        175,
+        181,
+        189
+      ]
+    },
+    {
+      "trial_id": "07_measured_r2_shuffle_hash",
+      "spark_job_ids": [
+        139,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148
+      ],
+      "spark_stage_ids": [
+        202,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225
+      ],
+      "sql_execution_ids": [
+        13
+      ],
+      "sql_descriptions": {
+        "13": "07_measured_r2_shuffle_hash"
+      },
+      "join_lines_from_latest_adaptive_plans": [
+        [
+          "* ShuffledHashJoin LeftOuter BuildRight (64)",
+          ":        +- * SortMergeJoin LeftOuter (53)",
+          ":           :- * SortMergeJoin LeftOuter (44)",
+          ":           :  :           +- * BroadcastHashJoin Inner BuildRight (31)",
+          ":           :  :              :- * BroadcastHashJoin Inner BuildRight (24)",
+          ":           :  :              :  :- * SortMergeJoin Inner (17)",
+          "ShuffledHashJoin LeftOuter BuildRight (98)",
+          ":  +- SortMergeJoin LeftOuter (93)",
+          ":     :- SortMergeJoin LeftOuter (88)",
+          ":     :  :     +- BroadcastHashJoin Inner BuildRight (81)",
+          ":     :  :        :- BroadcastHashJoin Inner BuildRight (77)",
+          ":     :  :        :  :- SortMergeJoin Inner (73)"
+        ]
+      ],
+      "broadcast_operators": [
+        {
+          "sql_execution_id": 13,
+          "operators": [
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "molecule_dictionary",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "6373",
+                  "raw_value": 340
+                },
+                "time to build": {
+                  "accumulator_id": "6372",
+                  "raw_value": 1215
+                },
+                "time to collect": {
+                  "accumulator_id": "6371",
+                  "raw_value": 985
+                },
+                "number of output rows": {
+                  "accumulator_id": "6370",
+                  "raw_value": 2921148
+                },
+                "data size": {
+                  "accumulator_id": "6369",
+                  "raw_value": 295093376
+                }
+              }
+            },
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "target_dictionary",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "6382",
+                  "raw_value": 49
+                },
+                "time to build": {
+                  "accumulator_id": "6381",
+                  "raw_value": 6
+                },
+                "time to collect": {
+                  "accumulator_id": "6380",
+                  "raw_value": 790
+                },
+                "number of output rows": {
+                  "accumulator_id": "6379",
+                  "raw_value": 18552
+                },
+                "data size": {
+                  "accumulator_id": "6378",
+                  "raw_value": 3090008
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": [],
+      "skipped_or_unsubmitted_stage_ids": [
+        209,
+        210,
+        212,
+        213,
+        214,
+        215,
+        216,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224
+      ],
+      "submitted_stage_ids": [
+        202,
+        205,
+        206,
+        207,
+        208,
+        211,
+        217,
+        225
+      ],
+      "completed_stage_ids": [
+        202,
+        205,
+        206,
+        207,
+        208,
+        211,
+        217,
+        225
+      ]
+    },
+    {
+      "trial_id": "08_measured_r2_broadcast",
+      "spark_job_ids": [
+        160,
+        164,
+        165,
+        166,
+        167,
+        168
+      ],
+      "spark_stage_ids": [
+        238,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253
+      ],
+      "sql_execution_ids": [
+        15
+      ],
+      "sql_descriptions": {
+        "15": "08_measured_r2_broadcast"
+      },
+      "join_lines_from_latest_adaptive_plans": [
+        [
+          "* BroadcastHashJoin LeftOuter BuildRight (60)",
+          ":- * SortMergeJoin LeftOuter (53)",
+          ":  :- * SortMergeJoin LeftOuter (44)",
+          ":  :  :           +- * BroadcastHashJoin Inner BuildRight (31)",
+          ":  :  :              :- * BroadcastHashJoin Inner BuildRight (24)",
+          ":  :  :              :  :- * SortMergeJoin Inner (17)",
+          "BroadcastHashJoin LeftOuter BuildRight (93)",
+          ":- SortMergeJoin LeftOuter (89)",
+          ":  :- SortMergeJoin LeftOuter (84)",
+          ":  :  :     +- BroadcastHashJoin Inner BuildRight (77)",
+          ":  :  :        :- BroadcastHashJoin Inner BuildRight (73)",
+          ":  :  :        :  :- SortMergeJoin Inner (69)"
+        ]
+      ],
+      "broadcast_operators": [
+        {
+          "sql_execution_id": 15,
+          "operators": [
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "molecule_dictionary",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "7347",
+                  "raw_value": 344
+                },
+                "time to build": {
+                  "accumulator_id": "7346",
+                  "raw_value": 1276
+                },
+                "time to collect": {
+                  "accumulator_id": "7345",
+                  "raw_value": 1139
+                },
+                "number of output rows": {
+                  "accumulator_id": "7344",
+                  "raw_value": 2921148
+                },
+                "data size": {
+                  "accumulator_id": "7343",
+                  "raw_value": 295093376
+                }
+              }
+            },
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "target_dictionary",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "7356",
+                  "raw_value": 4
+                },
+                "time to build": {
+                  "accumulator_id": "7355",
+                  "raw_value": 11
+                },
+                "time to collect": {
+                  "accumulator_id": "7354",
+                  "raw_value": 717
+                },
+                "number of output rows": {
+                  "accumulator_id": "7353",
+                  "raw_value": 18552
+                },
+                "data size": {
+                  "accumulator_id": "7352",
+                  "raw_value": 3090008
+                }
+              }
+            },
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "docs",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "7403",
+                  "raw_value": 9
+                },
+                "time to build": {
+                  "accumulator_id": "7402",
+                  "raw_value": 41
+                },
+                "time to collect": {
+                  "accumulator_id": "7401",
+                  "raw_value": 700
+                },
+                "number of output rows": {
+                  "accumulator_id": "7400",
+                  "raw_value": 101100
+                },
+                "data size": {
+                  "accumulator_id": "7399",
+                  "raw_value": 9493296
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": [],
+      "skipped_or_unsubmitted_stage_ids": [
+        245,
+        246,
+        248,
+        249,
+        250,
+        251,
+        252
+      ],
+      "submitted_stage_ids": [
+        238,
+        242,
+        243,
+        244,
+        247,
+        253
+      ],
+      "completed_stage_ids": [
+        238,
+        242,
+        243,
+        244,
+        247,
+        253
+      ]
+    },
+    {
+      "trial_id": "09_measured_r2_default",
+      "spark_job_ids": [
+        181,
+        184,
+        185,
+        186,
+        187,
+        188
+      ],
+      "spark_stage_ids": [
+        267,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281
+      ],
+      "sql_execution_ids": [
+        17
+      ],
+      "sql_descriptions": {
+        "17": "09_measured_r2_default"
+      },
+      "join_lines_from_latest_adaptive_plans": [
+        [
+          "* BroadcastHashJoin LeftOuter BuildRight (60)",
+          ":- * SortMergeJoin LeftOuter (53)",
+          ":  :- * SortMergeJoin LeftOuter (44)",
+          ":  :  :           +- * BroadcastHashJoin Inner BuildRight (31)",
+          ":  :  :              :- * BroadcastHashJoin Inner BuildRight (24)",
+          ":  :  :              :  :- * SortMergeJoin Inner (17)",
+          "BroadcastHashJoin LeftOuter BuildRight (93)",
+          ":- SortMergeJoin LeftOuter (89)",
+          ":  :- SortMergeJoin LeftOuter (84)",
+          ":  :  :     +- BroadcastHashJoin Inner BuildRight (77)",
+          ":  :  :        :- BroadcastHashJoin Inner BuildRight (73)",
+          ":  :  :        :  :- SortMergeJoin Inner (69)"
+        ]
+      ],
+      "broadcast_operators": [
+        {
+          "sql_execution_id": 17,
+          "operators": [
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "molecule_dictionary",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "8251",
+                  "raw_value": 345
+                },
+                "time to build": {
+                  "accumulator_id": "8250",
+                  "raw_value": 1297
+                },
+                "time to collect": {
+                  "accumulator_id": "8249",
+                  "raw_value": 1003
+                },
+                "number of output rows": {
+                  "accumulator_id": "8248",
+                  "raw_value": 2921148
+                },
+                "data size": {
+                  "accumulator_id": "8247",
+                  "raw_value": 295093376
+                }
+              }
+            },
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "target_dictionary",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "8260",
+                  "raw_value": 18
+                },
+                "time to build": {
+                  "accumulator_id": "8259",
+                  "raw_value": 7
+                },
+                "time to collect": {
+                  "accumulator_id": "8258",
+                  "raw_value": 164
+                },
+                "number of output rows": {
+                  "accumulator_id": "8257",
+                  "raw_value": 18552
+                },
+                "data size": {
+                  "accumulator_id": "8256",
+                  "raw_value": 3090008
+                }
+              }
+            },
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "docs",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "8307",
+                  "raw_value": 21
+                },
+                "time to build": {
+                  "accumulator_id": "8306",
+                  "raw_value": 84
+                },
+                "time to collect": {
+                  "accumulator_id": "8305",
+                  "raw_value": 907
+                },
+                "number of output rows": {
+                  "accumulator_id": "8304",
+                  "raw_value": 101100
+                },
+                "data size": {
+                  "accumulator_id": "8303",
+                  "raw_value": 9493296
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": [],
+      "skipped_or_unsubmitted_stage_ids": [
+        273,
+        274,
+        276,
+        277,
+        278,
+        279,
+        280
+      ],
+      "submitted_stage_ids": [
+        267,
+        270,
+        271,
+        272,
+        275,
+        281
+      ],
+      "completed_stage_ids": [
+        267,
+        270,
+        271,
+        272,
+        275,
+        281
+      ]
+    },
+    {
+      "trial_id": "10_measured_r3_default",
+      "spark_job_ids": [
+        200,
+        204,
+        205,
+        206,
+        207,
+        208
+      ],
+      "spark_stage_ids": [
+        294,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309
+      ],
+      "sql_execution_ids": [
+        19
+      ],
+      "sql_descriptions": {
+        "19": "10_measured_r3_default"
+      },
+      "join_lines_from_latest_adaptive_plans": [
+        [
+          "* BroadcastHashJoin LeftOuter BuildRight (60)",
+          ":- * SortMergeJoin LeftOuter (53)",
+          ":  :- * SortMergeJoin LeftOuter (44)",
+          ":  :  :           +- * BroadcastHashJoin Inner BuildRight (31)",
+          ":  :  :              :- * BroadcastHashJoin Inner BuildRight (24)",
+          ":  :  :              :  :- * SortMergeJoin Inner (17)",
+          "BroadcastHashJoin LeftOuter BuildRight (93)",
+          ":- SortMergeJoin LeftOuter (89)",
+          ":  :- SortMergeJoin LeftOuter (84)",
+          ":  :  :     +- BroadcastHashJoin Inner BuildRight (77)",
+          ":  :  :        :- BroadcastHashJoin Inner BuildRight (73)",
+          ":  :  :        :  :- SortMergeJoin Inner (69)"
+        ]
+      ],
+      "broadcast_operators": [
+        {
+          "sql_execution_id": 19,
+          "operators": [
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "molecule_dictionary",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "9155",
+                  "raw_value": 343
+                },
+                "time to build": {
+                  "accumulator_id": "9154",
+                  "raw_value": 1212
+                },
+                "time to collect": {
+                  "accumulator_id": "9153",
+                  "raw_value": 1090
+                },
+                "number of output rows": {
+                  "accumulator_id": "9152",
+                  "raw_value": 2921148
+                },
+                "data size": {
+                  "accumulator_id": "9151",
+                  "raw_value": 295093376
+                }
+              }
+            },
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "target_dictionary",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "9164",
+                  "raw_value": 10
+                },
+                "time to build": {
+                  "accumulator_id": "9163",
+                  "raw_value": 6
+                },
+                "time to collect": {
+                  "accumulator_id": "9162",
+                  "raw_value": 862
+                },
+                "number of output rows": {
+                  "accumulator_id": "9161",
+                  "raw_value": 18552
+                },
+                "data size": {
+                  "accumulator_id": "9160",
+                  "raw_value": 3090008
+                }
+              }
+            },
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "docs",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "9211",
+                  "raw_value": 67
+                },
+                "time to build": {
+                  "accumulator_id": "9210",
+                  "raw_value": 65
+                },
+                "time to collect": {
+                  "accumulator_id": "9209",
+                  "raw_value": 906
+                },
+                "number of output rows": {
+                  "accumulator_id": "9208",
+                  "raw_value": 101100
+                },
+                "data size": {
+                  "accumulator_id": "9207",
+                  "raw_value": 9493296
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": [],
+      "skipped_or_unsubmitted_stage_ids": [
+        301,
+        302,
+        304,
+        305,
+        306,
+        307,
+        308
+      ],
+      "submitted_stage_ids": [
+        294,
+        298,
+        299,
+        300,
+        303,
+        309
+      ],
+      "completed_stage_ids": [
+        294,
+        298,
+        299,
+        300,
+        303,
+        309
+      ]
+    },
+    {
+      "trial_id": "11_measured_r3_broadcast",
+      "spark_job_ids": [
+        220,
+        224,
+        225,
+        226,
+        227,
+        228
+      ],
+      "spark_stage_ids": [
+        322,
+        326,
+        327,
+        328,
+        329,
+        330,
+        331,
+        332,
+        333,
+        334,
+        335,
+        336,
+        337
+      ],
+      "sql_execution_ids": [
+        21
+      ],
+      "sql_descriptions": {
+        "21": "11_measured_r3_broadcast"
+      },
+      "join_lines_from_latest_adaptive_plans": [
+        [
+          "* BroadcastHashJoin LeftOuter BuildRight (60)",
+          ":- * SortMergeJoin LeftOuter (53)",
+          ":  :- * SortMergeJoin LeftOuter (44)",
+          ":  :  :           +- * BroadcastHashJoin Inner BuildRight (31)",
+          ":  :  :              :- * BroadcastHashJoin Inner BuildRight (24)",
+          ":  :  :              :  :- * SortMergeJoin Inner (17)",
+          "BroadcastHashJoin LeftOuter BuildRight (93)",
+          ":- SortMergeJoin LeftOuter (89)",
+          ":  :- SortMergeJoin LeftOuter (84)",
+          ":  :  :     +- BroadcastHashJoin Inner BuildRight (77)",
+          ":  :  :        :- BroadcastHashJoin Inner BuildRight (73)",
+          ":  :  :        :  :- SortMergeJoin Inner (69)"
+        ]
+      ],
+      "broadcast_operators": [
+        {
+          "sql_execution_id": 21,
+          "operators": [
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "molecule_dictionary",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "10059",
+                  "raw_value": 347
+                },
+                "time to build": {
+                  "accumulator_id": "10058",
+                  "raw_value": 1330
+                },
+                "time to collect": {
+                  "accumulator_id": "10057",
+                  "raw_value": 1052
+                },
+                "number of output rows": {
+                  "accumulator_id": "10056",
+                  "raw_value": 2921148
+                },
+                "data size": {
+                  "accumulator_id": "10055",
+                  "raw_value": 295093376
+                }
+              }
+            },
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "target_dictionary",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "10068",
+                  "raw_value": 20
+                },
+                "time to build": {
+                  "accumulator_id": "10067",
+                  "raw_value": 7
+                },
+                "time to collect": {
+                  "accumulator_id": "10066",
+                  "raw_value": 899
+                },
+                "number of output rows": {
+                  "accumulator_id": "10065",
+                  "raw_value": 18552
+                },
+                "data size": {
+                  "accumulator_id": "10064",
+                  "raw_value": 3090008
+                }
+              }
+            },
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "docs",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "10115",
+                  "raw_value": 11
+                },
+                "time to build": {
+                  "accumulator_id": "10114",
+                  "raw_value": 30
+                },
+                "time to collect": {
+                  "accumulator_id": "10113",
+                  "raw_value": 922
+                },
+                "number of output rows": {
+                  "accumulator_id": "10112",
+                  "raw_value": 101100
+                },
+                "data size": {
+                  "accumulator_id": "10111",
+                  "raw_value": 9493296
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": [],
+      "skipped_or_unsubmitted_stage_ids": [
+        329,
+        330,
+        332,
+        333,
+        334,
+        335,
+        336
+      ],
+      "submitted_stage_ids": [
+        322,
+        326,
+        327,
+        328,
+        331,
+        337
+      ],
+      "completed_stage_ids": [
+        322,
+        326,
+        327,
+        328,
+        331,
+        337
+      ]
+    },
+    {
+      "trial_id": "12_measured_r3_shuffle_hash",
+      "spark_job_ids": [
+        240,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249
+      ],
+      "spark_stage_ids": [
+        350,
+        353,
+        354,
+        355,
+        356,
+        357,
+        358,
+        359,
+        360,
+        361,
+        362,
+        363,
+        364,
+        365,
+        366,
+        367,
+        368,
+        369,
+        370,
+        371,
+        372,
+        373
+      ],
+      "sql_execution_ids": [
+        23
+      ],
+      "sql_descriptions": {
+        "23": "12_measured_r3_shuffle_hash"
+      },
+      "join_lines_from_latest_adaptive_plans": [
+        [
+          "* ShuffledHashJoin LeftOuter BuildRight (64)",
+          ":        +- * SortMergeJoin LeftOuter (53)",
+          ":           :- * SortMergeJoin LeftOuter (44)",
+          ":           :  :           +- * BroadcastHashJoin Inner BuildRight (31)",
+          ":           :  :              :- * BroadcastHashJoin Inner BuildRight (24)",
+          ":           :  :              :  :- * SortMergeJoin Inner (17)",
+          "ShuffledHashJoin LeftOuter BuildRight (98)",
+          ":  +- SortMergeJoin LeftOuter (93)",
+          ":     :- SortMergeJoin LeftOuter (88)",
+          ":     :  :     +- BroadcastHashJoin Inner BuildRight (81)",
+          ":     :  :        :- BroadcastHashJoin Inner BuildRight (77)",
+          ":     :  :        :  :- SortMergeJoin Inner (73)"
+        ]
+      ],
+      "broadcast_operators": [
+        {
+          "sql_execution_id": 23,
+          "operators": [
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "molecule_dictionary",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "10998",
+                  "raw_value": 343
+                },
+                "time to build": {
+                  "accumulator_id": "10997",
+                  "raw_value": 1290
+                },
+                "time to collect": {
+                  "accumulator_id": "10996",
+                  "raw_value": 960
+                },
+                "number of output rows": {
+                  "accumulator_id": "10995",
+                  "raw_value": 2921148
+                },
+                "data size": {
+                  "accumulator_id": "10994",
+                  "raw_value": 295093376
+                }
+              }
+            },
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "target_dictionary",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "11007",
+                  "raw_value": 4
+                },
+                "time to build": {
+                  "accumulator_id": "11006",
+                  "raw_value": 6
+                },
+                "time to collect": {
+                  "accumulator_id": "11005",
+                  "raw_value": 706
+                },
+                "number of output rows": {
+                  "accumulator_id": "11004",
+                  "raw_value": 18552
+                },
+                "data size": {
+                  "accumulator_id": "11003",
+                  "raw_value": 3090008
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": [],
+      "skipped_or_unsubmitted_stage_ids": [
+        357,
+        358,
+        360,
+        361,
+        362,
+        363,
+        364,
+        366,
+        367,
+        368,
+        369,
+        370,
+        371,
+        372
+      ],
+      "submitted_stage_ids": [
+        350,
+        353,
+        354,
+        355,
+        356,
+        359,
+        365,
+        373
+      ],
+      "completed_stage_ids": [
+        350,
+        353,
+        354,
+        355,
+        356,
+        359,
+        365,
+        373
+      ]
+    },
+    {
+      "trial_id": "13_measured_r4_shuffle_hash",
+      "spark_job_ids": [
+        261,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270
+      ],
+      "spark_stage_ids": [
+        386,
+        389,
+        390,
+        391,
+        392,
+        393,
+        394,
+        395,
+        396,
+        397,
+        398,
+        399,
+        400,
+        401,
+        402,
+        403,
+        404,
+        405,
+        406,
+        407,
+        408,
+        409
+      ],
+      "sql_execution_ids": [
+        25
+      ],
+      "sql_descriptions": {
+        "25": "13_measured_r4_shuffle_hash"
+      },
+      "join_lines_from_latest_adaptive_plans": [
+        [
+          "* ShuffledHashJoin LeftOuter BuildRight (64)",
+          ":        +- * SortMergeJoin LeftOuter (53)",
+          ":           :- * SortMergeJoin LeftOuter (44)",
+          ":           :  :           +- * BroadcastHashJoin Inner BuildRight (31)",
+          ":           :  :              :- * BroadcastHashJoin Inner BuildRight (24)",
+          ":           :  :              :  :- * SortMergeJoin Inner (17)",
+          "ShuffledHashJoin LeftOuter BuildRight (98)",
+          ":  +- SortMergeJoin LeftOuter (93)",
+          ":     :- SortMergeJoin LeftOuter (88)",
+          ":     :  :     +- BroadcastHashJoin Inner BuildRight (81)",
+          ":     :  :        :- BroadcastHashJoin Inner BuildRight (77)",
+          ":     :  :        :  :- SortMergeJoin Inner (73)"
+        ]
+      ],
+      "broadcast_operators": [
+        {
+          "sql_execution_id": 25,
+          "operators": [
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "molecule_dictionary",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "12007",
+                  "raw_value": 338
+                },
+                "time to build": {
+                  "accumulator_id": "12006",
+                  "raw_value": 1224
+                },
+                "time to collect": {
+                  "accumulator_id": "12005",
+                  "raw_value": 871
+                },
+                "number of output rows": {
+                  "accumulator_id": "12004",
+                  "raw_value": 2921148
+                },
+                "data size": {
+                  "accumulator_id": "12003",
+                  "raw_value": 295093376
+                }
+              }
+            },
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "target_dictionary",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "12016",
+                  "raw_value": 4
+                },
+                "time to build": {
+                  "accumulator_id": "12015",
+                  "raw_value": 8
+                },
+                "time to collect": {
+                  "accumulator_id": "12014",
+                  "raw_value": 835
+                },
+                "number of output rows": {
+                  "accumulator_id": "12013",
+                  "raw_value": 18552
+                },
+                "data size": {
+                  "accumulator_id": "12012",
+                  "raw_value": 3090008
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": [],
+      "skipped_or_unsubmitted_stage_ids": [
+        393,
+        394,
+        396,
+        397,
+        398,
+        399,
+        400,
+        402,
+        403,
+        404,
+        405,
+        406,
+        407,
+        408
+      ],
+      "submitted_stage_ids": [
+        386,
+        389,
+        390,
+        391,
+        392,
+        395,
+        401,
+        409
+      ],
+      "completed_stage_ids": [
+        386,
+        389,
+        390,
+        391,
+        392,
+        395,
+        401,
+        409
+      ]
+    },
+    {
+      "trial_id": "14_measured_r4_broadcast",
+      "spark_job_ids": [
+        282,
+        285,
+        287,
+        288,
+        289,
+        290
+      ],
+      "spark_stage_ids": [
+        422,
+        425,
+        427,
+        428,
+        429,
+        430,
+        431,
+        432,
+        433,
+        434,
+        435,
+        436,
+        437
+      ],
+      "sql_execution_ids": [
+        27
+      ],
+      "sql_descriptions": {
+        "27": "14_measured_r4_broadcast"
+      },
+      "join_lines_from_latest_adaptive_plans": [
+        [
+          "* BroadcastHashJoin LeftOuter BuildRight (60)",
+          ":- * SortMergeJoin LeftOuter (53)",
+          ":  :- * SortMergeJoin LeftOuter (44)",
+          ":  :  :           +- * BroadcastHashJoin Inner BuildRight (31)",
+          ":  :  :              :- * BroadcastHashJoin Inner BuildRight (24)",
+          ":  :  :              :  :- * SortMergeJoin Inner (17)",
+          "BroadcastHashJoin LeftOuter BuildRight (93)",
+          ":- SortMergeJoin LeftOuter (89)",
+          ":  :- SortMergeJoin LeftOuter (84)",
+          ":  :  :     +- BroadcastHashJoin Inner BuildRight (77)",
+          ":  :  :        :- BroadcastHashJoin Inner BuildRight (73)",
+          ":  :  :        :  :- SortMergeJoin Inner (69)"
+        ]
+      ],
+      "broadcast_operators": [
+        {
+          "sql_execution_id": 27,
+          "operators": [
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "molecule_dictionary",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "12981",
+                  "raw_value": 344
+                },
+                "time to build": {
+                  "accumulator_id": "12980",
+                  "raw_value": 1218
+                },
+                "time to collect": {
+                  "accumulator_id": "12979",
+                  "raw_value": 963
+                },
+                "number of output rows": {
+                  "accumulator_id": "12978",
+                  "raw_value": 2921148
+                },
+                "data size": {
+                  "accumulator_id": "12977",
+                  "raw_value": 295093376
+                }
+              }
+            },
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "target_dictionary",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "12990",
+                  "raw_value": 4
+                },
+                "time to build": {
+                  "accumulator_id": "12989",
+                  "raw_value": 5
+                },
+                "time to collect": {
+                  "accumulator_id": "12988",
+                  "raw_value": 1056
+                },
+                "number of output rows": {
+                  "accumulator_id": "12987",
+                  "raw_value": 18552
+                },
+                "data size": {
+                  "accumulator_id": "12986",
+                  "raw_value": 3090008
+                }
+              }
+            },
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "docs",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "13037",
+                  "raw_value": 11
+                },
+                "time to build": {
+                  "accumulator_id": "13036",
+                  "raw_value": 34
+                },
+                "time to collect": {
+                  "accumulator_id": "13035",
+                  "raw_value": 860
+                },
+                "number of output rows": {
+                  "accumulator_id": "13034",
+                  "raw_value": 101100
+                },
+                "data size": {
+                  "accumulator_id": "13033",
+                  "raw_value": 9493296
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": [],
+      "skipped_or_unsubmitted_stage_ids": [
+        429,
+        430,
+        432,
+        433,
+        434,
+        435,
+        436
+      ],
+      "submitted_stage_ids": [
+        422,
+        425,
+        427,
+        428,
+        431,
+        437
+      ],
+      "completed_stage_ids": [
+        422,
+        425,
+        427,
+        428,
+        431,
+        437
+      ]
+    },
+    {
+      "trial_id": "15_measured_r4_default",
+      "spark_job_ids": [
+        302,
+        303,
+        307,
+        308,
+        309,
+        310
+      ],
+      "spark_stage_ids": [
+        450,
+        451,
+        455,
+        456,
+        457,
+        458,
+        459,
+        460,
+        461,
+        462,
+        463,
+        464,
+        465
+      ],
+      "sql_execution_ids": [
+        29
+      ],
+      "sql_descriptions": {
+        "29": "15_measured_r4_default"
+      },
+      "join_lines_from_latest_adaptive_plans": [
+        [
+          "* BroadcastHashJoin LeftOuter BuildRight (60)",
+          ":- * SortMergeJoin LeftOuter (53)",
+          ":  :- * SortMergeJoin LeftOuter (44)",
+          ":  :  :           +- * BroadcastHashJoin Inner BuildRight (31)",
+          ":  :  :              :- * BroadcastHashJoin Inner BuildRight (24)",
+          ":  :  :              :  :- * SortMergeJoin Inner (17)",
+          "BroadcastHashJoin LeftOuter BuildRight (93)",
+          ":- SortMergeJoin LeftOuter (89)",
+          ":  :- SortMergeJoin LeftOuter (84)",
+          ":  :  :     +- BroadcastHashJoin Inner BuildRight (77)",
+          ":  :  :        :- BroadcastHashJoin Inner BuildRight (73)",
+          ":  :  :        :  :- SortMergeJoin Inner (69)"
+        ]
+      ],
+      "broadcast_operators": [
+        {
+          "sql_execution_id": 29,
+          "operators": [
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "molecule_dictionary",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "13885",
+                  "raw_value": 345
+                },
+                "time to build": {
+                  "accumulator_id": "13884",
+                  "raw_value": 1231
+                },
+                "time to collect": {
+                  "accumulator_id": "13883",
+                  "raw_value": 1096
+                },
+                "number of output rows": {
+                  "accumulator_id": "13882",
+                  "raw_value": 2921148
+                },
+                "data size": {
+                  "accumulator_id": "13881",
+                  "raw_value": 295093376
+                }
+              }
+            },
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "target_dictionary",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "13894",
+                  "raw_value": 5
+                },
+                "time to build": {
+                  "accumulator_id": "13893",
+                  "raw_value": 8
+                },
+                "time to collect": {
+                  "accumulator_id": "13892",
+                  "raw_value": 891
+                },
+                "number of output rows": {
+                  "accumulator_id": "13891",
+                  "raw_value": 18552
+                },
+                "data size": {
+                  "accumulator_id": "13890",
+                  "raw_value": 3090008
+                }
+              }
+            },
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "docs",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "13941",
+                  "raw_value": 9
+                },
+                "time to build": {
+                  "accumulator_id": "13940",
+                  "raw_value": 34
+                },
+                "time to collect": {
+                  "accumulator_id": "13939",
+                  "raw_value": 891
+                },
+                "number of output rows": {
+                  "accumulator_id": "13938",
+                  "raw_value": 101100
+                },
+                "data size": {
+                  "accumulator_id": "13937",
+                  "raw_value": 9493296
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": [],
+      "skipped_or_unsubmitted_stage_ids": [
+        457,
+        458,
+        460,
+        461,
+        462,
+        463,
+        464
+      ],
+      "submitted_stage_ids": [
+        450,
+        451,
+        455,
+        456,
+        459,
+        465
+      ],
+      "completed_stage_ids": [
+        450,
+        451,
+        455,
+        456,
+        459,
+        465
+      ]
+    },
+    {
+      "trial_id": "16_measured_r5_default",
+      "spark_job_ids": [
+        322,
+        326,
+        327,
+        328,
+        329,
+        330
+      ],
+      "spark_stage_ids": [
+        478,
+        482,
+        483,
+        484,
+        485,
+        486,
+        487,
+        488,
+        489,
+        490,
+        491,
+        492,
+        493
+      ],
+      "sql_execution_ids": [
+        31
+      ],
+      "sql_descriptions": {
+        "31": "16_measured_r5_default"
+      },
+      "join_lines_from_latest_adaptive_plans": [
+        [
+          "* BroadcastHashJoin LeftOuter BuildRight (60)",
+          ":- * SortMergeJoin LeftOuter (53)",
+          ":  :- * SortMergeJoin LeftOuter (44)",
+          ":  :  :           +- * BroadcastHashJoin Inner BuildRight (31)",
+          ":  :  :              :- * BroadcastHashJoin Inner BuildRight (24)",
+          ":  :  :              :  :- * SortMergeJoin Inner (17)",
+          "BroadcastHashJoin LeftOuter BuildRight (93)",
+          ":- SortMergeJoin LeftOuter (89)",
+          ":  :- SortMergeJoin LeftOuter (84)",
+          ":  :  :     +- BroadcastHashJoin Inner BuildRight (77)",
+          ":  :  :        :- BroadcastHashJoin Inner BuildRight (73)",
+          ":  :  :        :  :- SortMergeJoin Inner (69)"
+        ]
+      ],
+      "broadcast_operators": [
+        {
+          "sql_execution_id": 31,
+          "operators": [
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "molecule_dictionary",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "14789",
+                  "raw_value": 343
+                },
+                "time to build": {
+                  "accumulator_id": "14788",
+                  "raw_value": 1189
+                },
+                "time to collect": {
+                  "accumulator_id": "14787",
+                  "raw_value": 974
+                },
+                "number of output rows": {
+                  "accumulator_id": "14786",
+                  "raw_value": 2921148
+                },
+                "data size": {
+                  "accumulator_id": "14785",
+                  "raw_value": 295093376
+                }
+              }
+            },
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "target_dictionary",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "14798",
+                  "raw_value": 6
+                },
+                "time to build": {
+                  "accumulator_id": "14797",
+                  "raw_value": 5
+                },
+                "time to collect": {
+                  "accumulator_id": "14796",
+                  "raw_value": 835
+                },
+                "number of output rows": {
+                  "accumulator_id": "14795",
+                  "raw_value": 18552
+                },
+                "data size": {
+                  "accumulator_id": "14794",
+                  "raw_value": 3090008
+                }
+              }
+            },
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "docs",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "14845",
+                  "raw_value": 9
+                },
+                "time to build": {
+                  "accumulator_id": "14844",
+                  "raw_value": 36
+                },
+                "time to collect": {
+                  "accumulator_id": "14843",
+                  "raw_value": 907
+                },
+                "number of output rows": {
+                  "accumulator_id": "14842",
+                  "raw_value": 101100
+                },
+                "data size": {
+                  "accumulator_id": "14841",
+                  "raw_value": 9493296
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": [],
+      "skipped_or_unsubmitted_stage_ids": [
+        485,
+        486,
+        488,
+        489,
+        490,
+        491,
+        492
+      ],
+      "submitted_stage_ids": [
+        478,
+        482,
+        483,
+        484,
+        487,
+        493
+      ],
+      "completed_stage_ids": [
+        478,
+        482,
+        483,
+        484,
+        487,
+        493
+      ]
+    },
+    {
+      "trial_id": "17_measured_r5_broadcast",
+      "spark_job_ids": [
+        344,
+        346,
+        347,
+        348,
+        349,
+        350
+      ],
+      "spark_stage_ids": [
+        508,
+        510,
+        511,
+        512,
+        513,
+        514,
+        515,
+        516,
+        517,
+        518,
+        519,
+        520,
+        521
+      ],
+      "sql_execution_ids": [
+        33
+      ],
+      "sql_descriptions": {
+        "33": "17_measured_r5_broadcast"
+      },
+      "join_lines_from_latest_adaptive_plans": [
+        [
+          "* BroadcastHashJoin LeftOuter BuildRight (60)",
+          ":- * SortMergeJoin LeftOuter (53)",
+          ":  :- * SortMergeJoin LeftOuter (44)",
+          ":  :  :           +- * BroadcastHashJoin Inner BuildRight (31)",
+          ":  :  :              :- * BroadcastHashJoin Inner BuildRight (24)",
+          ":  :  :              :  :- * SortMergeJoin Inner (17)",
+          "BroadcastHashJoin LeftOuter BuildRight (93)",
+          ":- SortMergeJoin LeftOuter (89)",
+          ":  :- SortMergeJoin LeftOuter (84)",
+          ":  :  :     +- BroadcastHashJoin Inner BuildRight (77)",
+          ":  :  :        :- BroadcastHashJoin Inner BuildRight (73)",
+          ":  :  :        :  :- SortMergeJoin Inner (69)"
+        ]
+      ],
+      "broadcast_operators": [
+        {
+          "sql_execution_id": 33,
+          "operators": [
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "molecule_dictionary",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "15693",
+                  "raw_value": 361
+                },
+                "time to build": {
+                  "accumulator_id": "15692",
+                  "raw_value": 1303
+                },
+                "time to collect": {
+                  "accumulator_id": "15691",
+                  "raw_value": 329
+                },
+                "number of output rows": {
+                  "accumulator_id": "15690",
+                  "raw_value": 2921148
+                },
+                "data size": {
+                  "accumulator_id": "15689",
+                  "raw_value": 295093376
+                }
+              }
+            },
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "target_dictionary",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "15702",
+                  "raw_value": 3
+                },
+                "time to build": {
+                  "accumulator_id": "15701",
+                  "raw_value": 6
+                },
+                "time to collect": {
+                  "accumulator_id": "15700",
+                  "raw_value": 201
+                },
+                "number of output rows": {
+                  "accumulator_id": "15699",
+                  "raw_value": 18552
+                },
+                "data size": {
+                  "accumulator_id": "15698",
+                  "raw_value": 3090008
+                }
+              }
+            },
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "docs",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "15749",
+                  "raw_value": 9
+                },
+                "time to build": {
+                  "accumulator_id": "15748",
+                  "raw_value": 88
+                },
+                "time to collect": {
+                  "accumulator_id": "15747",
+                  "raw_value": 884
+                },
+                "number of output rows": {
+                  "accumulator_id": "15746",
+                  "raw_value": 101100
+                },
+                "data size": {
+                  "accumulator_id": "15745",
+                  "raw_value": 9493296
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": [],
+      "skipped_or_unsubmitted_stage_ids": [
+        513,
+        514,
+        516,
+        517,
+        518,
+        519,
+        520
+      ],
+      "submitted_stage_ids": [
+        508,
+        510,
+        511,
+        512,
+        515,
+        521
+      ],
+      "completed_stage_ids": [
+        508,
+        510,
+        511,
+        512,
+        515,
+        521
+      ]
+    },
+    {
+      "trial_id": "18_measured_r5_shuffle_hash",
+      "spark_job_ids": [
+        362,
+        365,
+        366,
+        367,
+        368,
+        369,
+        370,
+        371
+      ],
+      "spark_stage_ids": [
+        534,
+        537,
+        538,
+        539,
+        540,
+        541,
+        542,
+        543,
+        544,
+        545,
+        546,
+        547,
+        548,
+        549,
+        550,
+        551,
+        552,
+        553,
+        554,
+        555,
+        556,
+        557
+      ],
+      "sql_execution_ids": [
+        35
+      ],
+      "sql_descriptions": {
+        "35": "18_measured_r5_shuffle_hash"
+      },
+      "join_lines_from_latest_adaptive_plans": [
+        [
+          "* ShuffledHashJoin LeftOuter BuildRight (64)",
+          ":        +- * SortMergeJoin LeftOuter (53)",
+          ":           :- * SortMergeJoin LeftOuter (44)",
+          ":           :  :           +- * BroadcastHashJoin Inner BuildRight (31)",
+          ":           :  :              :- * BroadcastHashJoin Inner BuildRight (24)",
+          ":           :  :              :  :- * SortMergeJoin Inner (17)",
+          "ShuffledHashJoin LeftOuter BuildRight (98)",
+          ":  +- SortMergeJoin LeftOuter (93)",
+          ":     :- SortMergeJoin LeftOuter (88)",
+          ":     :  :     +- BroadcastHashJoin Inner BuildRight (81)",
+          ":     :  :        :- BroadcastHashJoin Inner BuildRight (77)",
+          ":     :  :        :  :- SortMergeJoin Inner (73)"
+        ]
+      ],
+      "broadcast_operators": [
+        {
+          "sql_execution_id": 35,
+          "operators": [
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "molecule_dictionary",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "16632",
+                  "raw_value": 343
+                },
+                "time to build": {
+                  "accumulator_id": "16631",
+                  "raw_value": 1321
+                },
+                "time to collect": {
+                  "accumulator_id": "16630",
+                  "raw_value": 1013
+                },
+                "number of output rows": {
+                  "accumulator_id": "16629",
+                  "raw_value": 2921148
+                },
+                "data size": {
+                  "accumulator_id": "16628",
+                  "raw_value": 295093376
+                }
+              }
+            },
+            {
+              "node_name": "BroadcastExchange",
+              "table_by_row_count": "target_dictionary",
+              "metrics": {
+                "time to broadcast": {
+                  "accumulator_id": "16641",
+                  "raw_value": 4
+                },
+                "time to build": {
+                  "accumulator_id": "16640",
+                  "raw_value": 8
+                },
+                "time to collect": {
+                  "accumulator_id": "16639",
+                  "raw_value": 812
+                },
+                "number of output rows": {
+                  "accumulator_id": "16638",
+                  "raw_value": 18552
+                },
+                "data size": {
+                  "accumulator_id": "16637",
+                  "raw_value": 3090008
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "warnings": [],
+      "skipped_or_unsubmitted_stage_ids": [
+        541,
+        542,
+        544,
+        545,
+        546,
+        547,
+        548,
+        550,
+        551,
+        552,
+        553,
+        554,
+        555,
+        556
+      ],
+      "submitted_stage_ids": [
+        534,
+        537,
+        538,
+        539,
+        540,
+        543,
+        549,
+        557
+      ],
+      "completed_stage_ids": [
+        534,
+        537,
+        538,
+        539,
+        540,
+        543,
+        549,
+        557
+      ]
+    }
+  ]
+}

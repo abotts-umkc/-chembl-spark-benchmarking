@@ -1,0 +1,15 @@
+{
+  "default": {
+    "runs": 5,
+    "median_seconds": 3.3001394970342517,
+    "min_seconds": 3.082276866072789,
+    "max_seconds": 3.798524167970754
+  },
+  "broadcast": {
+    "runs": 5,
+    "median_seconds": 3.6641975099919364,
+    "min_seconds": 3.4003725750371814,
+    "max_seconds": 4.007359988056123
+  },
+  "default_over_broadcast_ratio": 0.9006445444152693
+}

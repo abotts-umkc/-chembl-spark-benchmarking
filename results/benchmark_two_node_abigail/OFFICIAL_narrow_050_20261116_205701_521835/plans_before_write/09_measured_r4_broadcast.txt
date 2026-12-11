@@ -1,0 +1,134 @@
+== Parsed Logical Plan ==
+Join LeftOuter, (act_doc_id#5213L = doc_doc_id#5460L)
+:- Join LeftOuter, (act_molregno#5212L = property_molregno#5415L)
+:  :- Join LeftOuter, (act_molregno#5212L = structure_molregno#5378L)
+:  :  :- Join Inner, (assay_tid#5273L = target_tid#5359L)
+:  :  :  :- Join Inner, (act_molregno#5212L = mol_molregno#5337L)
+:  :  :  :  :- Join Inner, (act_assay_id#5211L = assay_assay_id#5272L)
+:  :  :  :  :  :- Project [activity_id#5146L AS act_activity_id#5210L, assay_id#5147L AS act_assay_id#5211L, molregno#5150L AS act_molregno#5212L, doc_id#5148L AS act_doc_id#5213L, standard_type#5155 AS act_standard_type#5214]
+:  :  :  :  :  :  +- Filter (pmod(xxhash64(activity_id#5146L, 42), cast(100 as bigint)) < cast(50 as bigint))
+:  :  :  :  :  :     +- Project [activity_id#5146L, assay_id#5147L, molregno#5150L, doc_id#5148L, standard_type#5155]
+:  :  :  :  :  :        +- Relation [activity_id#5146L,assay_id#5147L,doc_id#5148L,record_id#5149L,molregno#5150L,standard_relation#5151,standard_value#5152,standard_units#5153,standard_flag#5154L,standard_type#5155,activity_comment#5156,data_validity_comment#5157,potential_duplicate#5158L,pchembl_value#5159,bao_endpoint#5160,uo_units#5161,qudt_units#5162,toid#5163L,upper_value#5164,standard_upper_value#5165,src_id#5166L,type#5167,relation#5168,value#5169,... 5 more fields] parquet
+:  :  :  :  :  +- Project [assay_id#5220L AS assay_assay_id#5272L, tid#5232L AS assay_tid#5273L, assay_type#5223 AS assay_assay_type#5274]
+:  :  :  :  :     +- Project [assay_id#5220L, tid#5232L, assay_type#5223]
+:  :  :  :  :        +- Relation [assay_id#5220L,doc_id#5221L,description#5222,assay_type#5223,assay_test_type#5224,assay_category#5225,assay_organism#5226,assay_tax_id#5227L,assay_strain#5228,assay_tissue#5229,assay_cell_type#5230,assay_subcellular_fraction#5231,tid#5232L,relationship_type#5233,confidence_score#5234L,src_id#5235L,src_assay_id#5236,chembl_id#5237,cell_id#5238L,bao_format#5239,tissue_id#5240L,variant_id#5241L,aidx#5242,assay_group#5243] parquet
+:  :  :  :  +- Project [molregno#5278L AS mol_molregno#5337L, chembl_id#5280 AS mol_chembl_id#5338]
+:  :  :  :     +- Project [molregno#5278L, chembl_id#5280]
+:  :  :  :        +- Relation [molregno#5278L,pref_name#5279,chembl_id#5280,max_phase#5281,therapeutic_flag#5282L,dosed_ingredient#5283L,structure_type#5284,molecule_type#5285,first_approval#5286L,oral#5287L,parenteral#5288L,topical#5289L,black_box_warning#5290L,natural_product#5291L,first_in_class#5292L,chirality#5293L,prodrug#5294L,inorganic_flag#5295L,usan_year#5296L,availability_type#5297L,usan_stem#5298,polymer_flag#5299L,usan_substem#5300,usan_stem_definition#5301,... 4 more fields] parquet
+:  :  :  +- Project [tid#5341L AS target_tid#5359L, chembl_id#5346 AS target_chembl_id#5360, target_type#5342 AS target_target_type#5361]
+:  :  :     +- Project [tid#5341L, chembl_id#5346, target_type#5342]
+:  :  :        +- Relation [tid#5341L,target_type#5342,pref_name#5343,tax_id#5344L,organism#5345,chembl_id#5346,species_group_flag#5347L] parquet
+:  :  +- Project [molregno#5365L AS structure_molregno#5378L, standard_inchi_key#5368 AS structure_standard_inchi_key#5379]
+:  :     +- Project [molregno#5365L, standard_inchi_key#5368]
+:  :        +- Relation [molregno#5365L,molfile#5366,standard_inchi#5367,standard_inchi_key#5368,canonical_smiles#5369] parquet
+:  +- Project [molregno#5382L AS property_molregno#5415L, full_molformula#5395 AS property_full_molformula#5416]
+:     +- Project [molregno#5382L, full_molformula#5395]
+:        +- Relation [molregno#5382L,mw_freebase#5383,alogp#5384,hba#5385L,hbd#5386L,psa#5387,rtb#5388L,ro3_pass#5389,num_ro5_violations#5390L,full_mwt#5391,aromatic_rings#5392L,heavy_atoms#5393L,qed_weighted#5394,full_molformula#5395,np_likeness_score#5396] parquet
++- ResolvedHint (strategy=broadcast)
+   +- Project [doc_id#5419L AS doc_doc_id#5460L, doc_type#5430 AS doc_doc_type#5461]
+      +- Project [doc_id#5419L, doc_type#5430]
+         +- Relation [doc_id#5419L,journal#5420,year#5421L,volume#5422,issue#5423,first_page#5424,last_page#5425,pubmed_id#5426L,doi#5427,chembl_id#5428,title#5429,doc_type#5430,authors#5431,abstract#5432,patent_id#5433,ridx#5434,src_id#5435L,chembl_release_id#5436L,contact#5437] parquet
+
+== Analyzed Logical Plan ==
+act_activity_id: bigint, act_assay_id: bigint, act_molregno: bigint, act_doc_id: bigint, act_standard_type: string, assay_assay_id: bigint, assay_tid: bigint, assay_assay_type: string, mol_molregno: bigint, mol_chembl_id: string, target_tid: bigint, target_chembl_id: string, target_target_type: string, structure_molregno: bigint, structure_standard_inchi_key: string, property_molregno: bigint, property_full_molformula: string, doc_doc_id: bigint, doc_doc_type: string
+Join LeftOuter, (act_doc_id#5213L = doc_doc_id#5460L)
+:- Join LeftOuter, (act_molregno#5212L = property_molregno#5415L)
+:  :- Join LeftOuter, (act_molregno#5212L = structure_molregno#5378L)
+:  :  :- Join Inner, (assay_tid#5273L = target_tid#5359L)
+:  :  :  :- Join Inner, (act_molregno#5212L = mol_molregno#5337L)
+:  :  :  :  :- Join Inner, (act_assay_id#5211L = assay_assay_id#5272L)
+:  :  :  :  :  :- Project [activity_id#5146L AS act_activity_id#5210L, assay_id#5147L AS act_assay_id#5211L, molregno#5150L AS act_molregno#5212L, doc_id#5148L AS act_doc_id#5213L, standard_type#5155 AS act_standard_type#5214]
+:  :  :  :  :  :  +- Filter (pmod(xxhash64(activity_id#5146L, 42), cast(100 as bigint)) < cast(50 as bigint))
+:  :  :  :  :  :     +- Project [activity_id#5146L, assay_id#5147L, molregno#5150L, doc_id#5148L, standard_type#5155]
+:  :  :  :  :  :        +- Relation [activity_id#5146L,assay_id#5147L,doc_id#5148L,record_id#5149L,molregno#5150L,standard_relation#5151,standard_value#5152,standard_units#5153,standard_flag#5154L,standard_type#5155,activity_comment#5156,data_validity_comment#5157,potential_duplicate#5158L,pchembl_value#5159,bao_endpoint#5160,uo_units#5161,qudt_units#5162,toid#5163L,upper_value#5164,standard_upper_value#5165,src_id#5166L,type#5167,relation#5168,value#5169,... 5 more fields] parquet
+:  :  :  :  :  +- Project [assay_id#5220L AS assay_assay_id#5272L, tid#5232L AS assay_tid#5273L, assay_type#5223 AS assay_assay_type#5274]
+:  :  :  :  :     +- Project [assay_id#5220L, tid#5232L, assay_type#5223]
+:  :  :  :  :        +- Relation [assay_id#5220L,doc_id#5221L,description#5222,assay_type#5223,assay_test_type#5224,assay_category#5225,assay_organism#5226,assay_tax_id#5227L,assay_strain#5228,assay_tissue#5229,assay_cell_type#5230,assay_subcellular_fraction#5231,tid#5232L,relationship_type#5233,confidence_score#5234L,src_id#5235L,src_assay_id#5236,chembl_id#5237,cell_id#5238L,bao_format#5239,tissue_id#5240L,variant_id#5241L,aidx#5242,assay_group#5243] parquet
+:  :  :  :  +- Project [molregno#5278L AS mol_molregno#5337L, chembl_id#5280 AS mol_chembl_id#5338]
+:  :  :  :     +- Project [molregno#5278L, chembl_id#5280]
+:  :  :  :        +- Relation [molregno#5278L,pref_name#5279,chembl_id#5280,max_phase#5281,therapeutic_flag#5282L,dosed_ingredient#5283L,structure_type#5284,molecule_type#5285,first_approval#5286L,oral#5287L,parenteral#5288L,topical#5289L,black_box_warning#5290L,natural_product#5291L,first_in_class#5292L,chirality#5293L,prodrug#5294L,inorganic_flag#5295L,usan_year#5296L,availability_type#5297L,usan_stem#5298,polymer_flag#5299L,usan_substem#5300,usan_stem_definition#5301,... 4 more fields] parquet
+:  :  :  +- Project [tid#5341L AS target_tid#5359L, chembl_id#5346 AS target_chembl_id#5360, target_type#5342 AS target_target_type#5361]
+:  :  :     +- Project [tid#5341L, chembl_id#5346, target_type#5342]
+:  :  :        +- Relation [tid#5341L,target_type#5342,pref_name#5343,tax_id#5344L,organism#5345,chembl_id#5346,species_group_flag#5347L] parquet
+:  :  +- Project [molregno#5365L AS structure_molregno#5378L, standard_inchi_key#5368 AS structure_standard_inchi_key#5379]
+:  :     +- Project [molregno#5365L, standard_inchi_key#5368]
+:  :        +- Relation [molregno#5365L,molfile#5366,standard_inchi#5367,standard_inchi_key#5368,canonical_smiles#5369] parquet
+:  +- Project [molregno#5382L AS property_molregno#5415L, full_molformula#5395 AS property_full_molformula#5416]
+:     +- Project [molregno#5382L, full_molformula#5395]
+:        +- Relation [molregno#5382L,mw_freebase#5383,alogp#5384,hba#5385L,hbd#5386L,psa#5387,rtb#5388L,ro3_pass#5389,num_ro5_violations#5390L,full_mwt#5391,aromatic_rings#5392L,heavy_atoms#5393L,qed_weighted#5394,full_molformula#5395,np_likeness_score#5396] parquet
++- ResolvedHint (strategy=broadcast)
+   +- Project [doc_id#5419L AS doc_doc_id#5460L, doc_type#5430 AS doc_doc_type#5461]
+      +- Project [doc_id#5419L, doc_type#5430]
+         +- Relation [doc_id#5419L,journal#5420,year#5421L,volume#5422,issue#5423,first_page#5424,last_page#5425,pubmed_id#5426L,doi#5427,chembl_id#5428,title#5429,doc_type#5430,authors#5431,abstract#5432,patent_id#5433,ridx#5434,src_id#5435L,chembl_release_id#5436L,contact#5437] parquet
+
+== Optimized Logical Plan ==
+Join LeftOuter, (act_doc_id#5213L = doc_doc_id#5460L), rightHint=(strategy=broadcast)
+:- Join LeftOuter, (act_molregno#5212L = property_molregno#5415L)
+:  :- Join LeftOuter, (act_molregno#5212L = structure_molregno#5378L)
+:  :  :- Join Inner, (assay_tid#5273L = target_tid#5359L)
+:  :  :  :- Join Inner, (act_molregno#5212L = mol_molregno#5337L)
+:  :  :  :  :- Join Inner, (act_assay_id#5211L = assay_assay_id#5272L)
+:  :  :  :  :  :- Project [activity_id#5146L AS act_activity_id#5210L, assay_id#5147L AS act_assay_id#5211L, molregno#5150L AS act_molregno#5212L, doc_id#5148L AS act_doc_id#5213L, standard_type#5155 AS act_standard_type#5214]
+:  :  :  :  :  :  +- Filter ((pmod(xxhash64(activity_id#5146L, 42), 100) < 50) AND (isnotnull(assay_id#5147L) AND isnotnull(molregno#5150L)))
+:  :  :  :  :  :     +- Relation [activity_id#5146L,assay_id#5147L,doc_id#5148L,record_id#5149L,molregno#5150L,standard_relation#5151,standard_value#5152,standard_units#5153,standard_flag#5154L,standard_type#5155,activity_comment#5156,data_validity_comment#5157,potential_duplicate#5158L,pchembl_value#5159,bao_endpoint#5160,uo_units#5161,qudt_units#5162,toid#5163L,upper_value#5164,standard_upper_value#5165,src_id#5166L,type#5167,relation#5168,value#5169,... 5 more fields] parquet
+:  :  :  :  :  +- Project [assay_id#5220L AS assay_assay_id#5272L, tid#5232L AS assay_tid#5273L, assay_type#5223 AS assay_assay_type#5274]
+:  :  :  :  :     +- Filter (isnotnull(assay_id#5220L) AND isnotnull(tid#5232L))
+:  :  :  :  :        +- Relation [assay_id#5220L,doc_id#5221L,description#5222,assay_type#5223,assay_test_type#5224,assay_category#5225,assay_organism#5226,assay_tax_id#5227L,assay_strain#5228,assay_tissue#5229,assay_cell_type#5230,assay_subcellular_fraction#5231,tid#5232L,relationship_type#5233,confidence_score#5234L,src_id#5235L,src_assay_id#5236,chembl_id#5237,cell_id#5238L,bao_format#5239,tissue_id#5240L,variant_id#5241L,aidx#5242,assay_group#5243] parquet
+:  :  :  :  +- Project [molregno#5278L AS mol_molregno#5337L, chembl_id#5280 AS mol_chembl_id#5338]
+:  :  :  :     +- Filter isnotnull(molregno#5278L)
+:  :  :  :        +- Relation [molregno#5278L,pref_name#5279,chembl_id#5280,max_phase#5281,therapeutic_flag#5282L,dosed_ingredient#5283L,structure_type#5284,molecule_type#5285,first_approval#5286L,oral#5287L,parenteral#5288L,topical#5289L,black_box_warning#5290L,natural_product#5291L,first_in_class#5292L,chirality#5293L,prodrug#5294L,inorganic_flag#5295L,usan_year#5296L,availability_type#5297L,usan_stem#5298,polymer_flag#5299L,usan_substem#5300,usan_stem_definition#5301,... 4 more fields] parquet
+:  :  :  +- Project [tid#5341L AS target_tid#5359L, chembl_id#5346 AS target_chembl_id#5360, target_type#5342 AS target_target_type#5361]
+:  :  :     +- Filter isnotnull(tid#5341L)
+:  :  :        +- Relation [tid#5341L,target_type#5342,pref_name#5343,tax_id#5344L,organism#5345,chembl_id#5346,species_group_flag#5347L] parquet
+:  :  +- Project [molregno#5365L AS structure_molregno#5378L, standard_inchi_key#5368 AS structure_standard_inchi_key#5379]
+:  :     +- Filter isnotnull(molregno#5365L)
+:  :        +- Relation [molregno#5365L,molfile#5366,standard_inchi#5367,standard_inchi_key#5368,canonical_smiles#5369] parquet
+:  +- Project [molregno#5382L AS property_molregno#5415L, full_molformula#5395 AS property_full_molformula#5416]
+:     +- Filter isnotnull(molregno#5382L)
+:        +- Relation [molregno#5382L,mw_freebase#5383,alogp#5384,hba#5385L,hbd#5386L,psa#5387,rtb#5388L,ro3_pass#5389,num_ro5_violations#5390L,full_mwt#5391,aromatic_rings#5392L,heavy_atoms#5393L,qed_weighted#5394,full_molformula#5395,np_likeness_score#5396] parquet
++- Project [doc_id#5419L AS doc_doc_id#5460L, doc_type#5430 AS doc_doc_type#5461]
+   +- Filter isnotnull(doc_id#5419L)
+      +- Relation [doc_id#5419L,journal#5420,year#5421L,volume#5422,issue#5423,first_page#5424,last_page#5425,pubmed_id#5426L,doi#5427,chembl_id#5428,title#5429,doc_type#5430,authors#5431,abstract#5432,patent_id#5433,ridx#5434,src_id#5435L,chembl_release_id#5436L,contact#5437] parquet
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- BroadcastHashJoin [act_doc_id#5213L], [doc_doc_id#5460L], LeftOuter, BuildRight, false
+   :- SortMergeJoin [act_molregno#5212L], [property_molregno#5415L], LeftOuter
+   :  :- SortMergeJoin [act_molregno#5212L], [structure_molregno#5378L], LeftOuter
+   :  :  :- Sort [act_molregno#5212L ASC NULLS FIRST], false, 0
+   :  :  :  +- Exchange hashpartitioning(act_molregno#5212L, 128), ENSURE_REQUIREMENTS, [plan_id=7449]
+   :  :  :     +- BroadcastHashJoin [assay_tid#5273L], [target_tid#5359L], Inner, BuildRight, false
+   :  :  :        :- BroadcastHashJoin [act_molregno#5212L], [mol_molregno#5337L], Inner, BuildRight, false
+   :  :  :        :  :- SortMergeJoin [act_assay_id#5211L], [assay_assay_id#5272L], Inner
+   :  :  :        :  :  :- Sort [act_assay_id#5211L ASC NULLS FIRST], false, 0
+   :  :  :        :  :  :  +- Exchange hashpartitioning(act_assay_id#5211L, 128), ENSURE_REQUIREMENTS, [plan_id=7436]
+   :  :  :        :  :  :     +- Project [activity_id#5146L AS act_activity_id#5210L, assay_id#5147L AS act_assay_id#5211L, molregno#5150L AS act_molregno#5212L, doc_id#5148L AS act_doc_id#5213L, standard_type#5155 AS act_standard_type#5214]
+   :  :  :        :  :  :        +- Filter (((pmod(xxhash64(activity_id#5146L, 42), 100) < 50) AND isnotnull(assay_id#5147L)) AND isnotnull(molregno#5150L))
+   :  :  :        :  :  :           +- FileScan parquet [activity_id#5146L,assay_id#5147L,doc_id#5148L,molregno#5150L,standard_type#5155] Batched: true, DataFilters: [(pmod(xxhash64(activity_id#5146L, 42), 100) < 50), isnotnull(assay_id#5147L), isnotnull(molregno..., Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/cluster/pixstor/home/albdmc/chembl_project/data/parquet_benchmar..., PartitionFilters: [], PushedFilters: [IsNotNull(assay_id), IsNotNull(molregno)], ReadSchema: struct<activity_id:bigint,assay_id:bigint,doc_id:bigint,molregno:bigint,standard_type:string>
+   :  :  :        :  :  +- Sort [assay_assay_id#5272L ASC NULLS FIRST], false, 0
+   :  :  :        :  :     +- Exchange hashpartitioning(assay_assay_id#5272L, 128), ENSURE_REQUIREMENTS, [plan_id=7437]
+   :  :  :        :  :        +- Project [assay_id#5220L AS assay_assay_id#5272L, tid#5232L AS assay_tid#5273L, assay_type#5223 AS assay_assay_type#5274]
+   :  :  :        :  :           +- Filter (isnotnull(assay_id#5220L) AND isnotnull(tid#5232L))
+   :  :  :        :  :              +- FileScan parquet [assay_id#5220L,assay_type#5223,tid#5232L] Batched: true, DataFilters: [isnotnull(assay_id#5220L), isnotnull(tid#5232L)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/cluster/pixstor/home/albdmc/chembl_project/data/parquet_benchmar..., PartitionFilters: [], PushedFilters: [IsNotNull(assay_id), IsNotNull(tid)], ReadSchema: struct<assay_id:bigint,assay_type:string,tid:bigint>
+   :  :  :        :  +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=7442]
+   :  :  :        :     +- Project [molregno#5278L AS mol_molregno#5337L, chembl_id#5280 AS mol_chembl_id#5338]
+   :  :  :        :        +- Filter isnotnull(molregno#5278L)
+   :  :  :        :           +- FileScan parquet [molregno#5278L,chembl_id#5280] Batched: true, DataFilters: [isnotnull(molregno#5278L)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/cluster/pixstor/home/albdmc/chembl_project/data/parquet_benchmar..., PartitionFilters: [], PushedFilters: [IsNotNull(molregno)], ReadSchema: struct<molregno:bigint,chembl_id:string>
+   :  :  :        +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=7445]
+   :  :  :           +- Project [tid#5341L AS target_tid#5359L, chembl_id#5346 AS target_chembl_id#5360, target_type#5342 AS target_target_type#5361]
+   :  :  :              +- Filter isnotnull(tid#5341L)
+   :  :  :                 +- FileScan parquet [tid#5341L,target_type#5342,chembl_id#5346] Batched: true, DataFilters: [isnotnull(tid#5341L)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/cluster/pixstor/home/albdmc/chembl_project/data/parquet_benchmar..., PartitionFilters: [], PushedFilters: [IsNotNull(tid)], ReadSchema: struct<tid:bigint,target_type:string,chembl_id:string>
+   :  :  +- Sort [structure_molregno#5378L ASC NULLS FIRST], false, 0
+   :  :     +- Exchange hashpartitioning(structure_molregno#5378L, 128), ENSURE_REQUIREMENTS, [plan_id=7450]
+   :  :        +- Project [molregno#5365L AS structure_molregno#5378L, standard_inchi_key#5368 AS structure_standard_inchi_key#5379]
+   :  :           +- Filter isnotnull(molregno#5365L)
+   :  :              +- FileScan parquet [molregno#5365L,standard_inchi_key#5368] Batched: true, DataFilters: [isnotnull(molregno#5365L)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/cluster/pixstor/home/albdmc/chembl_project/data/parquet_benchmar..., PartitionFilters: [], PushedFilters: [IsNotNull(molregno)], ReadSchema: struct<molregno:bigint,standard_inchi_key:string>
+   :  +- Sort [property_molregno#5415L ASC NULLS FIRST], false, 0
+   :     +- Exchange hashpartitioning(property_molregno#5415L, 128), ENSURE_REQUIREMENTS, [plan_id=7456]
+   :        +- Project [molregno#5382L AS property_molregno#5415L, full_molformula#5395 AS property_full_molformula#5416]
+   :           +- Filter isnotnull(molregno#5382L)
+   :              +- FileScan parquet [molregno#5382L,full_molformula#5395] Batched: true, DataFilters: [isnotnull(molregno#5382L)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/cluster/pixstor/home/albdmc/chembl_project/data/parquet_benchmar..., PartitionFilters: [], PushedFilters: [IsNotNull(molregno)], ReadSchema: struct<molregno:bigint,full_molformula:string>
+   +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=7460]
+      +- Project [doc_id#5419L AS doc_doc_id#5460L, doc_type#5430 AS doc_doc_type#5461]
+         +- Filter isnotnull(doc_id#5419L)
+            +- FileScan parquet [doc_id#5419L,doc_type#5430] Batched: true, DataFilters: [isnotnull(doc_id#5419L)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/cluster/pixstor/home/albdmc/chembl_project/data/parquet_benchmar..., PartitionFilters: [], PushedFilters: [IsNotNull(doc_id)], ReadSchema: struct<doc_id:bigint,doc_type:string>

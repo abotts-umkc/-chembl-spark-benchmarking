@@ -1,0 +1,552 @@
+== Physical Plan ==
+Execute InsertIntoHadoopFsRelationCommand (103)
++- AdaptiveSparkPlan (102)
+   +- == Final Plan ==
+      SortMergeJoin(skew=true) LeftOuter (64)
+      :- Sort (55)
+      :  +- AQEShuffleRead (54)
+      :     +- ShuffleQueryStage (53), Statistics(sizeInBytes=100.2 GiB, rowCount=2.45E+7)
+      :        +- Exchange (52)
+      :           +- SortMergeJoin LeftOuter (51)
+      :              :- * SortMergeJoin LeftOuter (43)
+      :              :  :- * BroadcastHashJoin Inner BuildRight (35)
+      :              :  :  :- * SortMergeJoin Inner (28)
+      :              :  :  :  :- * Sort (20)
+      :              :  :  :  :  +- ShuffleQueryStage (19), Statistics(sizeInBytes=21.1 GiB, rowCount=2.45E+7)
+      :              :  :  :  :     +- Exchange (18)
+      :              :  :  :  :        +- * SortMergeJoin Inner (17)
+      :              :  :  :  :           :- * Sort (8)
+      :              :  :  :  :           :  +- AQEShuffleRead (7)
+      :              :  :  :  :           :     +- ShuffleQueryStage (6), Statistics(sizeInBytes=8.6 GiB, rowCount=2.45E+7)
+      :              :  :  :  :           :        +- Exchange (5)
+      :              :  :  :  :           :           +- * Project (4)
+      :              :  :  :  :           :              +- * Filter (3)
+      :              :  :  :  :           :                 +- * ColumnarToRow (2)
+      :              :  :  :  :           :                    +- Scan parquet  (1)
+      :              :  :  :  :           +- * Sort (16)
+      :              :  :  :  :              +- AQEShuffleRead (15)
+      :              :  :  :  :                 +- ShuffleQueryStage (14), Statistics(sizeInBytes=786.4 MiB, rowCount=1.97E+6)
+      :              :  :  :  :                    +- Exchange (13)
+      :              :  :  :  :                       +- * Project (12)
+      :              :  :  :  :                          +- * Filter (11)
+      :              :  :  :  :                             +- * ColumnarToRow (10)
+      :              :  :  :  :                                +- Scan parquet  (9)
+      :              :  :  :  +- * Sort (27)
+      :              :  :  :     +- ShuffleQueryStage (26), Statistics(sizeInBytes=747.5 MiB, rowCount=2.92E+6)
+      :              :  :  :        +- Exchange (25)
+      :              :  :  :           +- * Project (24)
+      :              :  :  :              +- * Filter (23)
+      :              :  :  :                 +- * ColumnarToRow (22)
+      :              :  :  :                    +- Scan parquet  (21)
+      :              :  :  +- BroadcastQueryStage (34), Statistics(sizeInBytes=4.9 MiB, rowCount=1.86E+4)
+      :              :  :     +- BroadcastExchange (33)
+      :              :  :        +- * Project (32)
+      :              :  :           +- * Filter (31)
+      :              :  :              +- * ColumnarToRow (30)
+      :              :  :                 +- Scan parquet  (29)
+      :              :  +- * Sort (42)
+      :              :     +- ShuffleQueryStage (41), Statistics(sizeInBytes=8.2 GiB, rowCount=2.90E+6)
+      :              :        +- Exchange (40)
+      :              :           +- * Project (39)
+      :              :              +- * Filter (38)
+      :              :                 +- * ColumnarToRow (37)
+      :              :                    +- Scan parquet  (36)
+      :              +- * Sort (50)
+      :                 +- ShuffleQueryStage (49), Statistics(sizeInBytes=548.9 MiB, rowCount=2.90E+6)
+      :                    +- Exchange (48)
+      :                       +- * Project (47)
+      :                          +- * Filter (46)
+      :                             +- * ColumnarToRow (45)
+      :                                +- Scan parquet  (44)
+      +- * Sort (63)
+         +- AQEShuffleRead (62)
+            +- ShuffleQueryStage (61), Statistics(sizeInBytes=123.4 MiB, rowCount=1.01E+5)
+               +- Exchange (60)
+                  +- * Project (59)
+                     +- * Filter (58)
+                        +- * ColumnarToRow (57)
+                           +- Scan parquet  (56)
+   +- == Initial Plan ==
+      SortMergeJoin LeftOuter (101)
+      :- Sort (96)
+      :  +- Exchange (95)
+      :     +- SortMergeJoin LeftOuter (94)
+      :        :- SortMergeJoin LeftOuter (89)
+      :        :  :- BroadcastHashJoin Inner BuildRight (84)
+      :        :  :  :- SortMergeJoin Inner (80)
+      :        :  :  :  :- Sort (75)
+      :        :  :  :  :  +- Exchange (74)
+      :        :  :  :  :     +- SortMergeJoin Inner (73)
+      :        :  :  :  :        :- Sort (68)
+      :        :  :  :  :        :  +- Exchange (67)
+      :        :  :  :  :        :     +- Project (66)
+      :        :  :  :  :        :        +- Filter (65)
+      :        :  :  :  :        :           +- Scan parquet  (1)
+      :        :  :  :  :        +- Sort (72)
+      :        :  :  :  :           +- Exchange (71)
+      :        :  :  :  :              +- Project (70)
+      :        :  :  :  :                 +- Filter (69)
+      :        :  :  :  :                    +- Scan parquet  (9)
+      :        :  :  :  +- Sort (79)
+      :        :  :  :     +- Exchange (78)
+      :        :  :  :        +- Project (77)
+      :        :  :  :           +- Filter (76)
+      :        :  :  :              +- Scan parquet  (21)
+      :        :  :  +- BroadcastExchange (83)
+      :        :  :     +- Project (82)
+      :        :  :        +- Filter (81)
+      :        :  :           +- Scan parquet  (29)
+      :        :  +- Sort (88)
+      :        :     +- Exchange (87)
+      :        :        +- Project (86)
+      :        :           +- Filter (85)
+      :        :              +- Scan parquet  (36)
+      :        +- Sort (93)
+      :           +- Exchange (92)
+      :              +- Project (91)
+      :                 +- Filter (90)
+      :                    +- Scan parquet  (44)
+      +- Sort (100)
+         +- Exchange (99)
+            +- Project (98)
+               +- Filter (97)
+                  +- Scan parquet  (56)
+
+
+(1) Scan parquet 
+Output [29]: [activity_id#0L, assay_id#1L, doc_id#2L, record_id#3L, molregno#4L, standard_relation#5, standard_value#6, standard_units#7, standard_flag#8L, standard_type#9, activity_comment#10, data_validity_comment#11, potential_duplicate#12L, pchembl_value#13, bao_endpoint#14, uo_units#15, qudt_units#16, toid#17L, upper_value#18, standard_upper_value#19, src_id#20L, type#21, relation#22, value#23, units#24, text_value#25, standard_text_value#26, action_type#27, modality#28]
+Batched: true
+Location: InMemoryFileIndex [file:/home/albdmc/chembl_project/data/parquet_benchmark_v1/activities]
+PushedFilters: [IsNotNull(assay_id), IsNotNull(molregno)]
+ReadSchema: struct<activity_id:bigint,assay_id:bigint,doc_id:bigint,record_id:bigint,molregno:bigint,standard_relation:string,standard_value:string,standard_units:string,standard_flag:bigint,standard_type:string,activity_comment:string,data_validity_comment:string,potential_duplicate:bigint,pchembl_value:string,bao_endpoint:string,uo_units:string,qudt_units:string,toid:bigint,upper_value:string,standard_upper_value:string,src_id:bigint,type:string,relation:string,value:string,units:string,text_value:string,standard_text_value:string,action_type:string,modality:string>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [29]: [activity_id#0L, assay_id#1L, doc_id#2L, record_id#3L, molregno#4L, standard_relation#5, standard_value#6, standard_units#7, standard_flag#8L, standard_type#9, activity_comment#10, data_validity_comment#11, potential_duplicate#12L, pchembl_value#13, bao_endpoint#14, uo_units#15, qudt_units#16, toid#17L, upper_value#18, standard_upper_value#19, src_id#20L, type#21, relation#22, value#23, units#24, text_value#25, standard_text_value#26, action_type#27, modality#28]
+
+(3) Filter [codegen id : 1]
+Input [29]: [activity_id#0L, assay_id#1L, doc_id#2L, record_id#3L, molregno#4L, standard_relation#5, standard_value#6, standard_units#7, standard_flag#8L, standard_type#9, activity_comment#10, data_validity_comment#11, potential_duplicate#12L, pchembl_value#13, bao_endpoint#14, uo_units#15, qudt_units#16, toid#17L, upper_value#18, standard_upper_value#19, src_id#20L, type#21, relation#22, value#23, units#24, text_value#25, standard_text_value#26, action_type#27, modality#28]
+Condition : (isnotnull(assay_id#1L) AND isnotnull(molregno#4L))
+
+(4) Project [codegen id : 1]
+Output [29]: [activity_id#0L AS act_activity_id#58L, assay_id#1L AS act_assay_id#59L, doc_id#2L AS act_doc_id#60L, record_id#3L AS act_record_id#61L, molregno#4L AS act_molregno#62L, standard_relation#5 AS act_standard_relation#63, standard_value#6 AS act_standard_value#64, standard_units#7 AS act_standard_units#65, standard_flag#8L AS act_standard_flag#66L, standard_type#9 AS act_standard_type#67, activity_comment#10 AS act_activity_comment#68, data_validity_comment#11 AS act_data_validity_comment#69, potential_duplicate#12L AS act_potential_duplicate#70L, pchembl_value#13 AS act_pchembl_value#71, bao_endpoint#14 AS act_bao_endpoint#72, uo_units#15 AS act_uo_units#73, qudt_units#16 AS act_qudt_units#74, toid#17L AS act_toid#75L, upper_value#18 AS act_upper_value#76, standard_upper_value#19 AS act_standard_upper_value#77, src_id#20L AS act_src_id#78L, type#21 AS act_type#79, relation#22 AS act_relation#80, value#23 AS act_value#81, units#24 AS act_units#82, text_value#25 AS act_text_value#83, standard_text_value#26 AS act_standard_text_value#84, action_type#27 AS act_action_type#85, modality#28 AS act_modality#86]
+Input [29]: [activity_id#0L, assay_id#1L, doc_id#2L, record_id#3L, molregno#4L, standard_relation#5, standard_value#6, standard_units#7, standard_flag#8L, standard_type#9, activity_comment#10, data_validity_comment#11, potential_duplicate#12L, pchembl_value#13, bao_endpoint#14, uo_units#15, qudt_units#16, toid#17L, upper_value#18, standard_upper_value#19, src_id#20L, type#21, relation#22, value#23, units#24, text_value#25, standard_text_value#26, action_type#27, modality#28]
+
+(5) Exchange
+Input [29]: [act_activity_id#58L, act_assay_id#59L, act_doc_id#60L, act_record_id#61L, act_molregno#62L, act_standard_relation#63, act_standard_value#64, act_standard_units#65, act_standard_flag#66L, act_standard_type#67, act_activity_comment#68, act_data_validity_comment#69, act_potential_duplicate#70L, act_pchembl_value#71, act_bao_endpoint#72, act_uo_units#73, act_qudt_units#74, act_toid#75L, act_upper_value#76, act_standard_upper_value#77, act_src_id#78L, act_type#79, act_relation#80, act_value#81, act_units#82, act_text_value#83, act_standard_text_value#84, act_action_type#85, act_modality#86]
+Arguments: hashpartitioning(act_assay_id#59L, 128), ENSURE_REQUIREMENTS, [plan_id=194]
+
+(6) ShuffleQueryStage
+Output [29]: [act_activity_id#58L, act_assay_id#59L, act_doc_id#60L, act_record_id#61L, act_molregno#62L, act_standard_relation#63, act_standard_value#64, act_standard_units#65, act_standard_flag#66L, act_standard_type#67, act_activity_comment#68, act_data_validity_comment#69, act_potential_duplicate#70L, act_pchembl_value#71, act_bao_endpoint#72, act_uo_units#73, act_qudt_units#74, act_toid#75L, act_upper_value#76, act_standard_upper_value#77, act_src_id#78L, act_type#79, act_relation#80, act_value#81, act_units#82, act_text_value#83, act_standard_text_value#84, act_action_type#85, act_modality#86]
+Arguments: 0
+
+(7) AQEShuffleRead
+Input [29]: [act_activity_id#58L, act_assay_id#59L, act_doc_id#60L, act_record_id#61L, act_molregno#62L, act_standard_relation#63, act_standard_value#64, act_standard_units#65, act_standard_flag#66L, act_standard_type#67, act_activity_comment#68, act_data_validity_comment#69, act_potential_duplicate#70L, act_pchembl_value#71, act_bao_endpoint#72, act_uo_units#73, act_qudt_units#74, act_toid#75L, act_upper_value#76, act_standard_upper_value#77, act_src_id#78L, act_type#79, act_relation#80, act_value#81, act_units#82, act_text_value#83, act_standard_text_value#84, act_action_type#85, act_modality#86]
+Arguments: coalesced
+
+(8) Sort [codegen id : 8]
+Input [29]: [act_activity_id#58L, act_assay_id#59L, act_doc_id#60L, act_record_id#61L, act_molregno#62L, act_standard_relation#63, act_standard_value#64, act_standard_units#65, act_standard_flag#66L, act_standard_type#67, act_activity_comment#68, act_data_validity_comment#69, act_potential_duplicate#70L, act_pchembl_value#71, act_bao_endpoint#72, act_uo_units#73, act_qudt_units#74, act_toid#75L, act_upper_value#76, act_standard_upper_value#77, act_src_id#78L, act_type#79, act_relation#80, act_value#81, act_units#82, act_text_value#83, act_standard_text_value#84, act_action_type#85, act_modality#86]
+Arguments: [act_assay_id#59L ASC NULLS FIRST], false, 0
+
+(9) Scan parquet 
+Output [24]: [assay_id#117L, doc_id#118L, description#119, assay_type#120, assay_test_type#121, assay_category#122, assay_organism#123, assay_tax_id#124L, assay_strain#125, assay_tissue#126, assay_cell_type#127, assay_subcellular_fraction#128, tid#129L, relationship_type#130, confidence_score#131L, src_id#132L, src_assay_id#133, chembl_id#134, cell_id#135L, bao_format#136, tissue_id#137L, variant_id#138L, aidx#139, assay_group#140]
+Batched: true
+Location: InMemoryFileIndex [file:/home/albdmc/chembl_project/data/parquet_benchmark_v1/assays]
+PushedFilters: [IsNotNull(assay_id), IsNotNull(tid)]
+ReadSchema: struct<assay_id:bigint,doc_id:bigint,description:string,assay_type:string,assay_test_type:string,assay_category:string,assay_organism:string,assay_tax_id:bigint,assay_strain:string,assay_tissue:string,assay_cell_type:string,assay_subcellular_fraction:string,tid:bigint,relationship_type:string,confidence_score:bigint,src_id:bigint,src_assay_id:string,chembl_id:string,cell_id:bigint,bao_format:string,tissue_id:bigint,variant_id:bigint,aidx:string,assay_group:string>
+
+(10) ColumnarToRow [codegen id : 2]
+Input [24]: [assay_id#117L, doc_id#118L, description#119, assay_type#120, assay_test_type#121, assay_category#122, assay_organism#123, assay_tax_id#124L, assay_strain#125, assay_tissue#126, assay_cell_type#127, assay_subcellular_fraction#128, tid#129L, relationship_type#130, confidence_score#131L, src_id#132L, src_assay_id#133, chembl_id#134, cell_id#135L, bao_format#136, tissue_id#137L, variant_id#138L, aidx#139, assay_group#140]
+
+(11) Filter [codegen id : 2]
+Input [24]: [assay_id#117L, doc_id#118L, description#119, assay_type#120, assay_test_type#121, assay_category#122, assay_organism#123, assay_tax_id#124L, assay_strain#125, assay_tissue#126, assay_cell_type#127, assay_subcellular_fraction#128, tid#129L, relationship_type#130, confidence_score#131L, src_id#132L, src_assay_id#133, chembl_id#134, cell_id#135L, bao_format#136, tissue_id#137L, variant_id#138L, aidx#139, assay_group#140]
+Condition : (isnotnull(assay_id#117L) AND isnotnull(tid#129L))
+
+(12) Project [codegen id : 2]
+Output [24]: [assay_id#117L AS assay_assay_id#165L, doc_id#118L AS assay_doc_id#166L, description#119 AS assay_description#167, assay_type#120 AS assay_assay_type#168, assay_test_type#121 AS assay_assay_test_type#169, assay_category#122 AS assay_assay_category#170, assay_organism#123 AS assay_assay_organism#171, assay_tax_id#124L AS assay_assay_tax_id#172L, assay_strain#125 AS assay_assay_strain#173, assay_tissue#126 AS assay_assay_tissue#174, assay_cell_type#127 AS assay_assay_cell_type#175, assay_subcellular_fraction#128 AS assay_assay_subcellular_fraction#176, tid#129L AS assay_tid#177L, relationship_type#130 AS assay_relationship_type#178, confidence_score#131L AS assay_confidence_score#179L, src_id#132L AS assay_src_id#180L, src_assay_id#133 AS assay_src_assay_id#181, chembl_id#134 AS assay_chembl_id#182, cell_id#135L AS assay_cell_id#183L, bao_format#136 AS assay_bao_format#184, tissue_id#137L AS assay_tissue_id#185L, variant_id#138L AS assay_variant_id#186L, aidx#139 AS assay_aidx#187, assay_group#140 AS assay_assay_group#188]
+Input [24]: [assay_id#117L, doc_id#118L, description#119, assay_type#120, assay_test_type#121, assay_category#122, assay_organism#123, assay_tax_id#124L, assay_strain#125, assay_tissue#126, assay_cell_type#127, assay_subcellular_fraction#128, tid#129L, relationship_type#130, confidence_score#131L, src_id#132L, src_assay_id#133, chembl_id#134, cell_id#135L, bao_format#136, tissue_id#137L, variant_id#138L, aidx#139, assay_group#140]
+
+(13) Exchange
+Input [24]: [assay_assay_id#165L, assay_doc_id#166L, assay_description#167, assay_assay_type#168, assay_assay_test_type#169, assay_assay_category#170, assay_assay_organism#171, assay_assay_tax_id#172L, assay_assay_strain#173, assay_assay_tissue#174, assay_assay_cell_type#175, assay_assay_subcellular_fraction#176, assay_tid#177L, assay_relationship_type#178, assay_confidence_score#179L, assay_src_id#180L, assay_src_assay_id#181, assay_chembl_id#182, assay_cell_id#183L, assay_bao_format#184, assay_tissue_id#185L, assay_variant_id#186L, assay_aidx#187, assay_assay_group#188]
+Arguments: hashpartitioning(assay_assay_id#165L, 128), ENSURE_REQUIREMENTS, [plan_id=215]
+
+(14) ShuffleQueryStage
+Output [24]: [assay_assay_id#165L, assay_doc_id#166L, assay_description#167, assay_assay_type#168, assay_assay_test_type#169, assay_assay_category#170, assay_assay_organism#171, assay_assay_tax_id#172L, assay_assay_strain#173, assay_assay_tissue#174, assay_assay_cell_type#175, assay_assay_subcellular_fraction#176, assay_tid#177L, assay_relationship_type#178, assay_confidence_score#179L, assay_src_id#180L, assay_src_assay_id#181, assay_chembl_id#182, assay_cell_id#183L, assay_bao_format#184, assay_tissue_id#185L, assay_variant_id#186L, assay_aidx#187, assay_assay_group#188]
+Arguments: 1
+
+(15) AQEShuffleRead
+Input [24]: [assay_assay_id#165L, assay_doc_id#166L, assay_description#167, assay_assay_type#168, assay_assay_test_type#169, assay_assay_category#170, assay_assay_organism#171, assay_assay_tax_id#172L, assay_assay_strain#173, assay_assay_tissue#174, assay_assay_cell_type#175, assay_assay_subcellular_fraction#176, assay_tid#177L, assay_relationship_type#178, assay_confidence_score#179L, assay_src_id#180L, assay_src_assay_id#181, assay_chembl_id#182, assay_cell_id#183L, assay_bao_format#184, assay_tissue_id#185L, assay_variant_id#186L, assay_aidx#187, assay_assay_group#188]
+Arguments: coalesced
+
+(16) Sort [codegen id : 9]
+Input [24]: [assay_assay_id#165L, assay_doc_id#166L, assay_description#167, assay_assay_type#168, assay_assay_test_type#169, assay_assay_category#170, assay_assay_organism#171, assay_assay_tax_id#172L, assay_assay_strain#173, assay_assay_tissue#174, assay_assay_cell_type#175, assay_assay_subcellular_fraction#176, assay_tid#177L, assay_relationship_type#178, assay_confidence_score#179L, assay_src_id#180L, assay_src_assay_id#181, assay_chembl_id#182, assay_cell_id#183L, assay_bao_format#184, assay_tissue_id#185L, assay_variant_id#186L, assay_aidx#187, assay_assay_group#188]
+Arguments: [assay_assay_id#165L ASC NULLS FIRST], false, 0
+
+(17) SortMergeJoin [codegen id : 10]
+Left keys [1]: [act_assay_id#59L]
+Right keys [1]: [assay_assay_id#165L]
+Join condition: None
+
+(18) Exchange
+Input [53]: [act_activity_id#58L, act_assay_id#59L, act_doc_id#60L, act_record_id#61L, act_molregno#62L, act_standard_relation#63, act_standard_value#64, act_standard_units#65, act_standard_flag#66L, act_standard_type#67, act_activity_comment#68, act_data_validity_comment#69, act_potential_duplicate#70L, act_pchembl_value#71, act_bao_endpoint#72, act_uo_units#73, act_qudt_units#74, act_toid#75L, act_upper_value#76, act_standard_upper_value#77, act_src_id#78L, act_type#79, act_relation#80, act_value#81, act_units#82, act_text_value#83, act_standard_text_value#84, act_action_type#85, act_modality#86, assay_assay_id#165L, assay_doc_id#166L, assay_description#167, assay_assay_type#168, assay_assay_test_type#169, assay_assay_category#170, assay_assay_organism#171, assay_assay_tax_id#172L, assay_assay_strain#173, assay_assay_tissue#174, assay_assay_cell_type#175, assay_assay_subcellular_fraction#176, assay_tid#177L, assay_relationship_type#178, assay_confidence_score#179L, assay_src_id#180L, assay_src_assay_id#181, assay_chembl_id#182, assay_cell_id#183L, assay_bao_format#184, assay_tissue_id#185L, assay_variant_id#186L, assay_aidx#187, assay_assay_group#188]
+Arguments: hashpartitioning(act_molregno#62L, 128), ENSURE_REQUIREMENTS, [plan_id=557]
+
+(19) ShuffleQueryStage
+Output [53]: [act_activity_id#58L, act_assay_id#59L, act_doc_id#60L, act_record_id#61L, act_molregno#62L, act_standard_relation#63, act_standard_value#64, act_standard_units#65, act_standard_flag#66L, act_standard_type#67, act_activity_comment#68, act_data_validity_comment#69, act_potential_duplicate#70L, act_pchembl_value#71, act_bao_endpoint#72, act_uo_units#73, act_qudt_units#74, act_toid#75L, act_upper_value#76, act_standard_upper_value#77, act_src_id#78L, act_type#79, act_relation#80, act_value#81, act_units#82, act_text_value#83, act_standard_text_value#84, act_action_type#85, act_modality#86, assay_assay_id#165L, assay_doc_id#166L, assay_description#167, assay_assay_type#168, assay_assay_test_type#169, assay_assay_category#170, assay_assay_organism#171, assay_assay_tax_id#172L, assay_assay_strain#173, assay_assay_tissue#174, assay_assay_cell_type#175, assay_assay_subcellular_fraction#176, assay_tid#177L, assay_relationship_type#178, assay_confidence_score#179L, assay_src_id#180L, assay_src_assay_id#181, assay_chembl_id#182, assay_cell_id#183L, assay_bao_format#184, assay_tissue_id#185L, assay_variant_id#186L, assay_aidx#187, assay_assay_group#188]
+Arguments: 7
+
+(20) Sort [codegen id : 11]
+Input [53]: [act_activity_id#58L, act_assay_id#59L, act_doc_id#60L, act_record_id#61L, act_molregno#62L, act_standard_relation#63, act_standard_value#64, act_standard_units#65, act_standard_flag#66L, act_standard_type#67, act_activity_comment#68, act_data_validity_comment#69, act_potential_duplicate#70L, act_pchembl_value#71, act_bao_endpoint#72, act_uo_units#73, act_qudt_units#74, act_toid#75L, act_upper_value#76, act_standard_upper_value#77, act_src_id#78L, act_type#79, act_relation#80, act_value#81, act_units#82, act_text_value#83, act_standard_text_value#84, act_action_type#85, act_modality#86, assay_assay_id#165L, assay_doc_id#166L, assay_description#167, assay_assay_type#168, assay_assay_test_type#169, assay_assay_category#170, assay_assay_organism#171, assay_assay_tax_id#172L, assay_assay_strain#173, assay_assay_tissue#174, assay_assay_cell_type#175, assay_assay_subcellular_fraction#176, assay_tid#177L, assay_relationship_type#178, assay_confidence_score#179L, assay_src_id#180L, assay_src_assay_id#181, assay_chembl_id#182, assay_cell_id#183L, assay_bao_format#184, assay_tissue_id#185L, assay_variant_id#186L, assay_aidx#187, assay_assay_group#188]
+Arguments: [act_molregno#62L ASC NULLS FIRST], false, 0
+
+(21) Scan parquet 
+Output [28]: [molregno#214L, pref_name#215, chembl_id#216, max_phase#217, therapeutic_flag#218L, dosed_ingredient#219L, structure_type#220, molecule_type#221, first_approval#222L, oral#223L, parenteral#224L, topical#225L, black_box_warning#226L, natural_product#227L, first_in_class#228L, chirality#229L, prodrug#230L, inorganic_flag#231L, usan_year#232L, availability_type#233L, usan_stem#234, polymer_flag#235L, usan_substem#236, usan_stem_definition#237, withdrawn_flag#238L, chemical_probe#239L, orphan#240L, veterinary#241L]
+Batched: true
+Location: InMemoryFileIndex [file:/home/albdmc/chembl_project/data/parquet_benchmark_v1/molecule_dictionary]
+PushedFilters: [IsNotNull(molregno)]
+ReadSchema: struct<molregno:bigint,pref_name:string,chembl_id:string,max_phase:string,therapeutic_flag:bigint,dosed_ingredient:bigint,structure_type:string,molecule_type:string,first_approval:bigint,oral:bigint,parenteral:bigint,topical:bigint,black_box_warning:bigint,natural_product:bigint,first_in_class:bigint,chirality:bigint,prodrug:bigint,inorganic_flag:bigint,usan_year:bigint,availability_type:bigint,usan_stem:string,polymer_flag:bigint,usan_substem:string,usan_stem_definition:string,withdrawn_flag:bigint,chemical_probe:bigint,orphan:bigint,veterinary:bigint>
+
+(22) ColumnarToRow [codegen id : 3]
+Input [28]: [molregno#214L, pref_name#215, chembl_id#216, max_phase#217, therapeutic_flag#218L, dosed_ingredient#219L, structure_type#220, molecule_type#221, first_approval#222L, oral#223L, parenteral#224L, topical#225L, black_box_warning#226L, natural_product#227L, first_in_class#228L, chirality#229L, prodrug#230L, inorganic_flag#231L, usan_year#232L, availability_type#233L, usan_stem#234, polymer_flag#235L, usan_substem#236, usan_stem_definition#237, withdrawn_flag#238L, chemical_probe#239L, orphan#240L, veterinary#241L]
+
+(23) Filter [codegen id : 3]
+Input [28]: [molregno#214L, pref_name#215, chembl_id#216, max_phase#217, therapeutic_flag#218L, dosed_ingredient#219L, structure_type#220, molecule_type#221, first_approval#222L, oral#223L, parenteral#224L, topical#225L, black_box_warning#226L, natural_product#227L, first_in_class#228L, chirality#229L, prodrug#230L, inorganic_flag#231L, usan_year#232L, availability_type#233L, usan_stem#234, polymer_flag#235L, usan_substem#236, usan_stem_definition#237, withdrawn_flag#238L, chemical_probe#239L, orphan#240L, veterinary#241L]
+Condition : isnotnull(molregno#214L)
+
+(24) Project [codegen id : 3]
+Output [28]: [molregno#214L AS mol_molregno#270L, pref_name#215 AS mol_pref_name#271, chembl_id#216 AS mol_chembl_id#272, max_phase#217 AS mol_max_phase#273, therapeutic_flag#218L AS mol_therapeutic_flag#274L, dosed_ingredient#219L AS mol_dosed_ingredient#275L, structure_type#220 AS mol_structure_type#276, molecule_type#221 AS mol_molecule_type#277, first_approval#222L AS mol_first_approval#278L, oral#223L AS mol_oral#279L, parenteral#224L AS mol_parenteral#280L, topical#225L AS mol_topical#281L, black_box_warning#226L AS mol_black_box_warning#282L, natural_product#227L AS mol_natural_product#283L, first_in_class#228L AS mol_first_in_class#284L, chirality#229L AS mol_chirality#285L, prodrug#230L AS mol_prodrug#286L, inorganic_flag#231L AS mol_inorganic_flag#287L, usan_year#232L AS mol_usan_year#288L, availability_type#233L AS mol_availability_type#289L, usan_stem#234 AS mol_usan_stem#290, polymer_flag#235L AS mol_polymer_flag#291L, usan_substem#236 AS mol_usan_substem#292, usan_stem_definition#237 AS mol_usan_stem_definition#293, withdrawn_flag#238L AS mol_withdrawn_flag#294L, chemical_probe#239L AS mol_chemical_probe#295L, orphan#240L AS mol_orphan#296L, veterinary#241L AS mol_veterinary#297L]
+Input [28]: [molregno#214L, pref_name#215, chembl_id#216, max_phase#217, therapeutic_flag#218L, dosed_ingredient#219L, structure_type#220, molecule_type#221, first_approval#222L, oral#223L, parenteral#224L, topical#225L, black_box_warning#226L, natural_product#227L, first_in_class#228L, chirality#229L, prodrug#230L, inorganic_flag#231L, usan_year#232L, availability_type#233L, usan_stem#234, polymer_flag#235L, usan_substem#236, usan_stem_definition#237, withdrawn_flag#238L, chemical_probe#239L, orphan#240L, veterinary#241L]
+
+(25) Exchange
+Input [28]: [mol_molregno#270L, mol_pref_name#271, mol_chembl_id#272, mol_max_phase#273, mol_therapeutic_flag#274L, mol_dosed_ingredient#275L, mol_structure_type#276, mol_molecule_type#277, mol_first_approval#278L, mol_oral#279L, mol_parenteral#280L, mol_topical#281L, mol_black_box_warning#282L, mol_natural_product#283L, mol_first_in_class#284L, mol_chirality#285L, mol_prodrug#286L, mol_inorganic_flag#287L, mol_usan_year#288L, mol_availability_type#289L, mol_usan_stem#290, mol_polymer_flag#291L, mol_usan_substem#292, mol_usan_stem_definition#293, mol_withdrawn_flag#294L, mol_chemical_probe#295L, mol_orphan#296L, mol_veterinary#297L]
+Arguments: hashpartitioning(mol_molregno#270L, 128), ENSURE_REQUIREMENTS, [plan_id=239]
+
+(26) ShuffleQueryStage
+Output [28]: [mol_molregno#270L, mol_pref_name#271, mol_chembl_id#272, mol_max_phase#273, mol_therapeutic_flag#274L, mol_dosed_ingredient#275L, mol_structure_type#276, mol_molecule_type#277, mol_first_approval#278L, mol_oral#279L, mol_parenteral#280L, mol_topical#281L, mol_black_box_warning#282L, mol_natural_product#283L, mol_first_in_class#284L, mol_chirality#285L, mol_prodrug#286L, mol_inorganic_flag#287L, mol_usan_year#288L, mol_availability_type#289L, mol_usan_stem#290, mol_polymer_flag#291L, mol_usan_substem#292, mol_usan_stem_definition#293, mol_withdrawn_flag#294L, mol_chemical_probe#295L, mol_orphan#296L, mol_veterinary#297L]
+Arguments: 2
+
+(27) Sort [codegen id : 12]
+Input [28]: [mol_molregno#270L, mol_pref_name#271, mol_chembl_id#272, mol_max_phase#273, mol_therapeutic_flag#274L, mol_dosed_ingredient#275L, mol_structure_type#276, mol_molecule_type#277, mol_first_approval#278L, mol_oral#279L, mol_parenteral#280L, mol_topical#281L, mol_black_box_warning#282L, mol_natural_product#283L, mol_first_in_class#284L, mol_chirality#285L, mol_prodrug#286L, mol_inorganic_flag#287L, mol_usan_year#288L, mol_availability_type#289L, mol_usan_stem#290, mol_polymer_flag#291L, mol_usan_substem#292, mol_usan_stem_definition#293, mol_withdrawn_flag#294L, mol_chemical_probe#295L, mol_orphan#296L, mol_veterinary#297L]
+Arguments: [mol_molregno#270L ASC NULLS FIRST], false, 0
+
+(28) SortMergeJoin [codegen id : 13]
+Left keys [1]: [act_molregno#62L]
+Right keys [1]: [mol_molregno#270L]
+Join condition: None
+
+(29) Scan parquet 
+Output [7]: [tid#327L, target_type#328, pref_name#329, tax_id#330L, organism#331, chembl_id#332, species_group_flag#333L]
+Batched: true
+Location: InMemoryFileIndex [file:/home/albdmc/chembl_project/data/parquet_benchmark_v1/target_dictionary]
+PushedFilters: [IsNotNull(tid)]
+ReadSchema: struct<tid:bigint,target_type:string,pref_name:string,tax_id:bigint,organism:string,chembl_id:string,species_group_flag:bigint>
+
+(30) ColumnarToRow [codegen id : 4]
+Input [7]: [tid#327L, target_type#328, pref_name#329, tax_id#330L, organism#331, chembl_id#332, species_group_flag#333L]
+
+(31) Filter [codegen id : 4]
+Input [7]: [tid#327L, target_type#328, pref_name#329, tax_id#330L, organism#331, chembl_id#332, species_group_flag#333L]
+Condition : isnotnull(tid#327L)
+
+(32) Project [codegen id : 4]
+Output [7]: [tid#327L AS target_tid#341L, target_type#328 AS target_target_type#342, pref_name#329 AS target_pref_name#343, tax_id#330L AS target_tax_id#344L, organism#331 AS target_organism#345, chembl_id#332 AS target_chembl_id#346, species_group_flag#333L AS target_species_group_flag#347L]
+Input [7]: [tid#327L, target_type#328, pref_name#329, tax_id#330L, organism#331, chembl_id#332, species_group_flag#333L]
+
+(33) BroadcastExchange
+Input [7]: [target_tid#341L, target_target_type#342, target_pref_name#343, target_tax_id#344L, target_organism#345, target_chembl_id#346, target_species_group_flag#347L]
+Arguments: HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=261]
+
+(34) BroadcastQueryStage
+Output [7]: [target_tid#341L, target_target_type#342, target_pref_name#343, target_tax_id#344L, target_organism#345, target_chembl_id#346, target_species_group_flag#347L]
+Arguments: 3
+
+(35) BroadcastHashJoin [codegen id : 13]
+Left keys [1]: [assay_tid#177L]
+Right keys [1]: [target_tid#341L]
+Join condition: None
+
+(36) Scan parquet 
+Output [5]: [molregno#356L, molfile#357, standard_inchi#358, standard_inchi_key#359, canonical_smiles#360]
+Batched: true
+Location: InMemoryFileIndex [file:/home/albdmc/chembl_project/data/parquet_benchmark_v1/compound_structures]
+PushedFilters: [IsNotNull(molregno)]
+ReadSchema: struct<molregno:bigint,molfile:string,standard_inchi:string,standard_inchi_key:string,canonical_smiles:string>
+
+(37) ColumnarToRow [codegen id : 5]
+Input [5]: [molregno#356L, molfile#357, standard_inchi#358, standard_inchi_key#359, canonical_smiles#360]
+
+(38) Filter [codegen id : 5]
+Input [5]: [molregno#356L, molfile#357, standard_inchi#358, standard_inchi_key#359, canonical_smiles#360]
+Condition : isnotnull(molregno#356L)
+
+(39) Project [codegen id : 5]
+Output [5]: [molregno#356L AS structure_molregno#366L, molfile#357 AS structure_molfile#367, standard_inchi#358 AS structure_standard_inchi#368, standard_inchi_key#359 AS structure_standard_inchi_key#369, canonical_smiles#360 AS structure_canonical_smiles#370]
+Input [5]: [molregno#356L, molfile#357, standard_inchi#358, standard_inchi_key#359, canonical_smiles#360]
+
+(40) Exchange
+Input [5]: [structure_molregno#366L, structure_molfile#367, structure_standard_inchi#368, structure_standard_inchi_key#369, structure_canonical_smiles#370]
+Arguments: hashpartitioning(structure_molregno#366L, 128), ENSURE_REQUIREMENTS, [plan_id=281]
+
+(41) ShuffleQueryStage
+Output [5]: [structure_molregno#366L, structure_molfile#367, structure_standard_inchi#368, structure_standard_inchi_key#369, structure_canonical_smiles#370]
+Arguments: 4
+
+(42) Sort [codegen id : 14]
+Input [5]: [structure_molregno#366L, structure_molfile#367, structure_standard_inchi#368, structure_standard_inchi_key#369, structure_canonical_smiles#370]
+Arguments: [structure_molregno#366L ASC NULLS FIRST], false, 0
+
+(43) SortMergeJoin [codegen id : 15]
+Left keys [1]: [act_molregno#62L]
+Right keys [1]: [structure_molregno#366L]
+Join condition: None
+
+(44) Scan parquet 
+Output [15]: [molregno#377L, mw_freebase#378, alogp#379, hba#380L, hbd#381L, psa#382, rtb#383L, ro3_pass#384, num_ro5_violations#385L, full_mwt#386, aromatic_rings#387L, heavy_atoms#388L, qed_weighted#389, full_molformula#390, np_likeness_score#391]
+Batched: true
+Location: InMemoryFileIndex [file:/home/albdmc/chembl_project/data/parquet_benchmark_v1/compound_properties]
+PushedFilters: [IsNotNull(molregno)]
+ReadSchema: struct<molregno:bigint,mw_freebase:string,alogp:string,hba:bigint,hbd:bigint,psa:string,rtb:bigint,ro3_pass:string,num_ro5_violations:bigint,full_mwt:string,aromatic_rings:bigint,heavy_atoms:bigint,qed_weighted:string,full_molformula:string,np_likeness_score:string>
+
+(45) ColumnarToRow [codegen id : 6]
+Input [15]: [molregno#377L, mw_freebase#378, alogp#379, hba#380L, hbd#381L, psa#382, rtb#383L, ro3_pass#384, num_ro5_violations#385L, full_mwt#386, aromatic_rings#387L, heavy_atoms#388L, qed_weighted#389, full_molformula#390, np_likeness_score#391]
+
+(46) Filter [codegen id : 6]
+Input [15]: [molregno#377L, mw_freebase#378, alogp#379, hba#380L, hbd#381L, psa#382, rtb#383L, ro3_pass#384, num_ro5_violations#385L, full_mwt#386, aromatic_rings#387L, heavy_atoms#388L, qed_weighted#389, full_molformula#390, np_likeness_score#391]
+Condition : isnotnull(molregno#377L)
+
+(47) Project [codegen id : 6]
+Output [15]: [molregno#377L AS property_molregno#407L, mw_freebase#378 AS property_mw_freebase#408, alogp#379 AS property_alogp#409, hba#380L AS property_hba#410L, hbd#381L AS property_hbd#411L, psa#382 AS property_psa#412, rtb#383L AS property_rtb#413L, ro3_pass#384 AS property_ro3_pass#414, num_ro5_violations#385L AS property_num_ro5_violations#415L, full_mwt#386 AS property_full_mwt#416, aromatic_rings#387L AS property_aromatic_rings#417L, heavy_atoms#388L AS property_heavy_atoms#418L, qed_weighted#389 AS property_qed_weighted#419, full_molformula#390 AS property_full_molformula#420, np_likeness_score#391 AS property_np_likeness_score#421]
+Input [15]: [molregno#377L, mw_freebase#378, alogp#379, hba#380L, hbd#381L, psa#382, rtb#383L, ro3_pass#384, num_ro5_violations#385L, full_mwt#386, aromatic_rings#387L, heavy_atoms#388L, qed_weighted#389, full_molformula#390, np_likeness_score#391]
+
+(48) Exchange
+Input [15]: [property_molregno#407L, property_mw_freebase#408, property_alogp#409, property_hba#410L, property_hbd#411L, property_psa#412, property_rtb#413L, property_ro3_pass#414, property_num_ro5_violations#415L, property_full_mwt#416, property_aromatic_rings#417L, property_heavy_atoms#418L, property_qed_weighted#419, property_full_molformula#420, property_np_likeness_score#421]
+Arguments: hashpartitioning(property_molregno#407L, 128), ENSURE_REQUIREMENTS, [plan_id=303]
+
+(49) ShuffleQueryStage
+Output [15]: [property_molregno#407L, property_mw_freebase#408, property_alogp#409, property_hba#410L, property_hbd#411L, property_psa#412, property_rtb#413L, property_ro3_pass#414, property_num_ro5_violations#415L, property_full_mwt#416, property_aromatic_rings#417L, property_heavy_atoms#418L, property_qed_weighted#419, property_full_molformula#420, property_np_likeness_score#421]
+Arguments: 5
+
+(50) Sort [codegen id : 16]
+Input [15]: [property_molregno#407L, property_mw_freebase#408, property_alogp#409, property_hba#410L, property_hbd#411L, property_psa#412, property_rtb#413L, property_ro3_pass#414, property_num_ro5_violations#415L, property_full_mwt#416, property_aromatic_rings#417L, property_heavy_atoms#418L, property_qed_weighted#419, property_full_molformula#420, property_np_likeness_score#421]
+Arguments: [property_molregno#407L ASC NULLS FIRST], false, 0
+
+(51) SortMergeJoin
+Left keys [1]: [act_molregno#62L]
+Right keys [1]: [property_molregno#407L]
+Join condition: None
+
+(52) Exchange
+Input [108]: [act_activity_id#58L, act_assay_id#59L, act_doc_id#60L, act_record_id#61L, act_molregno#62L, act_standard_relation#63, act_standard_value#64, act_standard_units#65, act_standard_flag#66L, act_standard_type#67, act_activity_comment#68, act_data_validity_comment#69, act_potential_duplicate#70L, act_pchembl_value#71, act_bao_endpoint#72, act_uo_units#73, act_qudt_units#74, act_toid#75L, act_upper_value#76, act_standard_upper_value#77, act_src_id#78L, act_type#79, act_relation#80, act_value#81, act_units#82, act_text_value#83, act_standard_text_value#84, act_action_type#85, act_modality#86, assay_assay_id#165L, assay_doc_id#166L, assay_description#167, assay_assay_type#168, assay_assay_test_type#169, assay_assay_category#170, assay_assay_organism#171, assay_assay_tax_id#172L, assay_assay_strain#173, assay_assay_tissue#174, assay_assay_cell_type#175, assay_assay_subcellular_fraction#176, assay_tid#177L, assay_relationship_type#178, assay_confidence_score#179L, assay_src_id#180L, assay_src_assay_id#181, assay_chembl_id#182, assay_cell_id#183L, assay_bao_format#184, assay_tissue_id#185L, assay_variant_id#186L, assay_aidx#187, assay_assay_group#188, mol_molregno#270L, mol_pref_name#271, mol_chembl_id#272, mol_max_phase#273, mol_therapeutic_flag#274L, mol_dosed_ingredient#275L, mol_structure_type#276, mol_molecule_type#277, mol_first_approval#278L, mol_oral#279L, mol_parenteral#280L, mol_topical#281L, mol_black_box_warning#282L, mol_natural_product#283L, mol_first_in_class#284L, mol_chirality#285L, mol_prodrug#286L, mol_inorganic_flag#287L, mol_usan_year#288L, mol_availability_type#289L, mol_usan_stem#290, mol_polymer_flag#291L, mol_usan_substem#292, mol_usan_stem_definition#293, mol_withdrawn_flag#294L, mol_chemical_probe#295L, mol_orphan#296L, mol_veterinary#297L, target_tid#341L, target_target_type#342, target_pref_name#343, target_tax_id#344L, target_organism#345, target_chembl_id#346, target_species_group_flag#347L, structure_molregno#366L, structure_molfile#367, structure_standard_inchi#368, structure_standard_inchi_key#369, structure_canonical_smiles#370, property_molregno#407L, property_mw_freebase#408, property_alogp#409, property_hba#410L, property_hbd#411L, property_psa#412, property_rtb#413L, property_ro3_pass#414, property_num_ro5_violations#415L, property_full_mwt#416, property_aromatic_rings#417L, property_heavy_atoms#418L, property_qed_weighted#419, property_full_molformula#420, property_np_likeness_score#421]
+Arguments: hashpartitioning(act_doc_id#60L, 128), ENSURE_REQUIREMENTS, [plan_id=844]
+
+(53) ShuffleQueryStage
+Output [108]: [act_activity_id#58L, act_assay_id#59L, act_doc_id#60L, act_record_id#61L, act_molregno#62L, act_standard_relation#63, act_standard_value#64, act_standard_units#65, act_standard_flag#66L, act_standard_type#67, act_activity_comment#68, act_data_validity_comment#69, act_potential_duplicate#70L, act_pchembl_value#71, act_bao_endpoint#72, act_uo_units#73, act_qudt_units#74, act_toid#75L, act_upper_value#76, act_standard_upper_value#77, act_src_id#78L, act_type#79, act_relation#80, act_value#81, act_units#82, act_text_value#83, act_standard_text_value#84, act_action_type#85, act_modality#86, assay_assay_id#165L, assay_doc_id#166L, assay_description#167, assay_assay_type#168, assay_assay_test_type#169, assay_assay_category#170, assay_assay_organism#171, assay_assay_tax_id#172L, assay_assay_strain#173, assay_assay_tissue#174, assay_assay_cell_type#175, assay_assay_subcellular_fraction#176, assay_tid#177L, assay_relationship_type#178, assay_confidence_score#179L, assay_src_id#180L, assay_src_assay_id#181, assay_chembl_id#182, assay_cell_id#183L, assay_bao_format#184, assay_tissue_id#185L, assay_variant_id#186L, assay_aidx#187, assay_assay_group#188, mol_molregno#270L, mol_pref_name#271, mol_chembl_id#272, mol_max_phase#273, mol_therapeutic_flag#274L, mol_dosed_ingredient#275L, mol_structure_type#276, mol_molecule_type#277, mol_first_approval#278L, mol_oral#279L, mol_parenteral#280L, mol_topical#281L, mol_black_box_warning#282L, mol_natural_product#283L, mol_first_in_class#284L, mol_chirality#285L, mol_prodrug#286L, mol_inorganic_flag#287L, mol_usan_year#288L, mol_availability_type#289L, mol_usan_stem#290, mol_polymer_flag#291L, mol_usan_substem#292, mol_usan_stem_definition#293, mol_withdrawn_flag#294L, mol_chemical_probe#295L, mol_orphan#296L, mol_veterinary#297L, target_tid#341L, target_target_type#342, target_pref_name#343, target_tax_id#344L, target_organism#345, target_chembl_id#346, target_species_group_flag#347L, structure_molregno#366L, structure_molfile#367, structure_standard_inchi#368, structure_standard_inchi_key#369, structure_canonical_smiles#370, property_molregno#407L, property_mw_freebase#408, property_alogp#409, property_hba#410L, property_hbd#411L, property_psa#412, property_rtb#413L, property_ro3_pass#414, property_num_ro5_violations#415L, property_full_mwt#416, property_aromatic_rings#417L, property_heavy_atoms#418L, property_qed_weighted#419, property_full_molformula#420, property_np_likeness_score#421]
+Arguments: 8
+
+(54) AQEShuffleRead
+Input [108]: [act_activity_id#58L, act_assay_id#59L, act_doc_id#60L, act_record_id#61L, act_molregno#62L, act_standard_relation#63, act_standard_value#64, act_standard_units#65, act_standard_flag#66L, act_standard_type#67, act_activity_comment#68, act_data_validity_comment#69, act_potential_duplicate#70L, act_pchembl_value#71, act_bao_endpoint#72, act_uo_units#73, act_qudt_units#74, act_toid#75L, act_upper_value#76, act_standard_upper_value#77, act_src_id#78L, act_type#79, act_relation#80, act_value#81, act_units#82, act_text_value#83, act_standard_text_value#84, act_action_type#85, act_modality#86, assay_assay_id#165L, assay_doc_id#166L, assay_description#167, assay_assay_type#168, assay_assay_test_type#169, assay_assay_category#170, assay_assay_organism#171, assay_assay_tax_id#172L, assay_assay_strain#173, assay_assay_tissue#174, assay_assay_cell_type#175, assay_assay_subcellular_fraction#176, assay_tid#177L, assay_relationship_type#178, assay_confidence_score#179L, assay_src_id#180L, assay_src_assay_id#181, assay_chembl_id#182, assay_cell_id#183L, assay_bao_format#184, assay_tissue_id#185L, assay_variant_id#186L, assay_aidx#187, assay_assay_group#188, mol_molregno#270L, mol_pref_name#271, mol_chembl_id#272, mol_max_phase#273, mol_therapeutic_flag#274L, mol_dosed_ingredient#275L, mol_structure_type#276, mol_molecule_type#277, mol_first_approval#278L, mol_oral#279L, mol_parenteral#280L, mol_topical#281L, mol_black_box_warning#282L, mol_natural_product#283L, mol_first_in_class#284L, mol_chirality#285L, mol_prodrug#286L, mol_inorganic_flag#287L, mol_usan_year#288L, mol_availability_type#289L, mol_usan_stem#290, mol_polymer_flag#291L, mol_usan_substem#292, mol_usan_stem_definition#293, mol_withdrawn_flag#294L, mol_chemical_probe#295L, mol_orphan#296L, mol_veterinary#297L, target_tid#341L, target_target_type#342, target_pref_name#343, target_tax_id#344L, target_organism#345, target_chembl_id#346, target_species_group_flag#347L, structure_molregno#366L, structure_molfile#367, structure_standard_inchi#368, structure_standard_inchi_key#369, structure_canonical_smiles#370, property_molregno#407L, property_mw_freebase#408, property_alogp#409, property_hba#410L, property_hbd#411L, property_psa#412, property_rtb#413L, property_ro3_pass#414, property_num_ro5_violations#415L, property_full_mwt#416, property_aromatic_rings#417L, property_heavy_atoms#418L, property_qed_weighted#419, property_full_molformula#420, property_np_likeness_score#421]
+Arguments: skewed
+
+(55) Sort
+Input [108]: [act_activity_id#58L, act_assay_id#59L, act_doc_id#60L, act_record_id#61L, act_molregno#62L, act_standard_relation#63, act_standard_value#64, act_standard_units#65, act_standard_flag#66L, act_standard_type#67, act_activity_comment#68, act_data_validity_comment#69, act_potential_duplicate#70L, act_pchembl_value#71, act_bao_endpoint#72, act_uo_units#73, act_qudt_units#74, act_toid#75L, act_upper_value#76, act_standard_upper_value#77, act_src_id#78L, act_type#79, act_relation#80, act_value#81, act_units#82, act_text_value#83, act_standard_text_value#84, act_action_type#85, act_modality#86, assay_assay_id#165L, assay_doc_id#166L, assay_description#167, assay_assay_type#168, assay_assay_test_type#169, assay_assay_category#170, assay_assay_organism#171, assay_assay_tax_id#172L, assay_assay_strain#173, assay_assay_tissue#174, assay_assay_cell_type#175, assay_assay_subcellular_fraction#176, assay_tid#177L, assay_relationship_type#178, assay_confidence_score#179L, assay_src_id#180L, assay_src_assay_id#181, assay_chembl_id#182, assay_cell_id#183L, assay_bao_format#184, assay_tissue_id#185L, assay_variant_id#186L, assay_aidx#187, assay_assay_group#188, mol_molregno#270L, mol_pref_name#271, mol_chembl_id#272, mol_max_phase#273, mol_therapeutic_flag#274L, mol_dosed_ingredient#275L, mol_structure_type#276, mol_molecule_type#277, mol_first_approval#278L, mol_oral#279L, mol_parenteral#280L, mol_topical#281L, mol_black_box_warning#282L, mol_natural_product#283L, mol_first_in_class#284L, mol_chirality#285L, mol_prodrug#286L, mol_inorganic_flag#287L, mol_usan_year#288L, mol_availability_type#289L, mol_usan_stem#290, mol_polymer_flag#291L, mol_usan_substem#292, mol_usan_stem_definition#293, mol_withdrawn_flag#294L, mol_chemical_probe#295L, mol_orphan#296L, mol_veterinary#297L, target_tid#341L, target_target_type#342, target_pref_name#343, target_tax_id#344L, target_organism#345, target_chembl_id#346, target_species_group_flag#347L, structure_molregno#366L, structure_molfile#367, structure_standard_inchi#368, structure_standard_inchi_key#369, structure_canonical_smiles#370, property_molregno#407L, property_mw_freebase#408, property_alogp#409, property_hba#410L, property_hbd#411L, property_psa#412, property_rtb#413L, property_ro3_pass#414, property_num_ro5_violations#415L, property_full_mwt#416, property_aromatic_rings#417L, property_heavy_atoms#418L, property_qed_weighted#419, property_full_molformula#420, property_np_likeness_score#421]
+Arguments: [act_doc_id#60L ASC NULLS FIRST], false, 0
+
+(56) Scan parquet 
+Output [19]: [doc_id#438L, journal#439, year#440L, volume#441, issue#442, first_page#443, last_page#444, pubmed_id#445L, doi#446, chembl_id#447, title#448, doc_type#449, authors#450, abstract#451, patent_id#452, ridx#453, src_id#454L, chembl_release_id#455L, contact#456]
+Batched: true
+Location: InMemoryFileIndex [file:/home/albdmc/chembl_project/data/parquet_benchmark_v1/docs]
+PushedFilters: [IsNotNull(doc_id)]
+ReadSchema: struct<doc_id:bigint,journal:string,year:bigint,volume:string,issue:string,first_page:string,last_page:string,pubmed_id:bigint,doi:string,chembl_id:string,title:string,doc_type:string,authors:string,abstract:string,patent_id:string,ridx:string,src_id:bigint,chembl_release_id:bigint,contact:string>
+
+(57) ColumnarToRow [codegen id : 7]
+Input [19]: [doc_id#438L, journal#439, year#440L, volume#441, issue#442, first_page#443, last_page#444, pubmed_id#445L, doi#446, chembl_id#447, title#448, doc_type#449, authors#450, abstract#451, patent_id#452, ridx#453, src_id#454L, chembl_release_id#455L, contact#456]
+
+(58) Filter [codegen id : 7]
+Input [19]: [doc_id#438L, journal#439, year#440L, volume#441, issue#442, first_page#443, last_page#444, pubmed_id#445L, doi#446, chembl_id#447, title#448, doc_type#449, authors#450, abstract#451, patent_id#452, ridx#453, src_id#454L, chembl_release_id#455L, contact#456]
+Condition : isnotnull(doc_id#438L)
+
+(59) Project [codegen id : 7]
+Output [19]: [doc_id#438L AS doc_doc_id#476L, journal#439 AS doc_journal#477, year#440L AS doc_year#478L, volume#441 AS doc_volume#479, issue#442 AS doc_issue#480, first_page#443 AS doc_first_page#481, last_page#444 AS doc_last_page#482, pubmed_id#445L AS doc_pubmed_id#483L, doi#446 AS doc_doi#484, chembl_id#447 AS doc_chembl_id#485, title#448 AS doc_title#486, doc_type#449 AS doc_doc_type#487, authors#450 AS doc_authors#488, abstract#451 AS doc_abstract#489, patent_id#452 AS doc_patent_id#490, ridx#453 AS doc_ridx#491, src_id#454L AS doc_src_id#492L, chembl_release_id#455L AS doc_chembl_release_id#493L, contact#456 AS doc_contact#494]
+Input [19]: [doc_id#438L, journal#439, year#440L, volume#441, issue#442, first_page#443, last_page#444, pubmed_id#445L, doi#446, chembl_id#447, title#448, doc_type#449, authors#450, abstract#451, patent_id#452, ridx#453, src_id#454L, chembl_release_id#455L, contact#456]
+
+(60) Exchange
+Input [19]: [doc_doc_id#476L, doc_journal#477, doc_year#478L, doc_volume#479, doc_issue#480, doc_first_page#481, doc_last_page#482, doc_pubmed_id#483L, doc_doi#484, doc_chembl_id#485, doc_title#486, doc_doc_type#487, doc_authors#488, doc_abstract#489, doc_patent_id#490, doc_ridx#491, doc_src_id#492L, doc_chembl_release_id#493L, doc_contact#494]
+Arguments: hashpartitioning(doc_doc_id#476L, 128), ENSURE_REQUIREMENTS, [plan_id=334]
+
+(61) ShuffleQueryStage
+Output [19]: [doc_doc_id#476L, doc_journal#477, doc_year#478L, doc_volume#479, doc_issue#480, doc_first_page#481, doc_last_page#482, doc_pubmed_id#483L, doc_doi#484, doc_chembl_id#485, doc_title#486, doc_doc_type#487, doc_authors#488, doc_abstract#489, doc_patent_id#490, doc_ridx#491, doc_src_id#492L, doc_chembl_release_id#493L, doc_contact#494]
+Arguments: 6
+
+(62) AQEShuffleRead
+Input [19]: [doc_doc_id#476L, doc_journal#477, doc_year#478L, doc_volume#479, doc_issue#480, doc_first_page#481, doc_last_page#482, doc_pubmed_id#483L, doc_doi#484, doc_chembl_id#485, doc_title#486, doc_doc_type#487, doc_authors#488, doc_abstract#489, doc_patent_id#490, doc_ridx#491, doc_src_id#492L, doc_chembl_release_id#493L, doc_contact#494]
+
+(63) Sort [codegen id : 17]
+Input [19]: [doc_doc_id#476L, doc_journal#477, doc_year#478L, doc_volume#479, doc_issue#480, doc_first_page#481, doc_last_page#482, doc_pubmed_id#483L, doc_doi#484, doc_chembl_id#485, doc_title#486, doc_doc_type#487, doc_authors#488, doc_abstract#489, doc_patent_id#490, doc_ridx#491, doc_src_id#492L, doc_chembl_release_id#493L, doc_contact#494]
+Arguments: [doc_doc_id#476L ASC NULLS FIRST], false, 0
+
+(64) SortMergeJoin(skew=true)
+Left keys [1]: [act_doc_id#60L]
+Right keys [1]: [doc_doc_id#476L]
+Join condition: None
+
+(65) Filter
+Input [29]: [activity_id#0L, assay_id#1L, doc_id#2L, record_id#3L, molregno#4L, standard_relation#5, standard_value#6, standard_units#7, standard_flag#8L, standard_type#9, activity_comment#10, data_validity_comment#11, potential_duplicate#12L, pchembl_value#13, bao_endpoint#14, uo_units#15, qudt_units#16, toid#17L, upper_value#18, standard_upper_value#19, src_id#20L, type#21, relation#22, value#23, units#24, text_value#25, standard_text_value#26, action_type#27, modality#28]
+Condition : (isnotnull(assay_id#1L) AND isnotnull(molregno#4L))
+
+(66) Project
+Output [29]: [activity_id#0L AS act_activity_id#58L, assay_id#1L AS act_assay_id#59L, doc_id#2L AS act_doc_id#60L, record_id#3L AS act_record_id#61L, molregno#4L AS act_molregno#62L, standard_relation#5 AS act_standard_relation#63, standard_value#6 AS act_standard_value#64, standard_units#7 AS act_standard_units#65, standard_flag#8L AS act_standard_flag#66L, standard_type#9 AS act_standard_type#67, activity_comment#10 AS act_activity_comment#68, data_validity_comment#11 AS act_data_validity_comment#69, potential_duplicate#12L AS act_potential_duplicate#70L, pchembl_value#13 AS act_pchembl_value#71, bao_endpoint#14 AS act_bao_endpoint#72, uo_units#15 AS act_uo_units#73, qudt_units#16 AS act_qudt_units#74, toid#17L AS act_toid#75L, upper_value#18 AS act_upper_value#76, standard_upper_value#19 AS act_standard_upper_value#77, src_id#20L AS act_src_id#78L, type#21 AS act_type#79, relation#22 AS act_relation#80, value#23 AS act_value#81, units#24 AS act_units#82, text_value#25 AS act_text_value#83, standard_text_value#26 AS act_standard_text_value#84, action_type#27 AS act_action_type#85, modality#28 AS act_modality#86]
+Input [29]: [activity_id#0L, assay_id#1L, doc_id#2L, record_id#3L, molregno#4L, standard_relation#5, standard_value#6, standard_units#7, standard_flag#8L, standard_type#9, activity_comment#10, data_validity_comment#11, potential_duplicate#12L, pchembl_value#13, bao_endpoint#14, uo_units#15, qudt_units#16, toid#17L, upper_value#18, standard_upper_value#19, src_id#20L, type#21, relation#22, value#23, units#24, text_value#25, standard_text_value#26, action_type#27, modality#28]
+
+(67) Exchange
+Input [29]: [act_activity_id#58L, act_assay_id#59L, act_doc_id#60L, act_record_id#61L, act_molregno#62L, act_standard_relation#63, act_standard_value#64, act_standard_units#65, act_standard_flag#66L, act_standard_type#67, act_activity_comment#68, act_data_validity_comment#69, act_potential_duplicate#70L, act_pchembl_value#71, act_bao_endpoint#72, act_uo_units#73, act_qudt_units#74, act_toid#75L, act_upper_value#76, act_standard_upper_value#77, act_src_id#78L, act_type#79, act_relation#80, act_value#81, act_units#82, act_text_value#83, act_standard_text_value#84, act_action_type#85, act_modality#86]
+Arguments: hashpartitioning(act_assay_id#59L, 128), ENSURE_REQUIREMENTS, [plan_id=85]
+
+(68) Sort
+Input [29]: [act_activity_id#58L, act_assay_id#59L, act_doc_id#60L, act_record_id#61L, act_molregno#62L, act_standard_relation#63, act_standard_value#64, act_standard_units#65, act_standard_flag#66L, act_standard_type#67, act_activity_comment#68, act_data_validity_comment#69, act_potential_duplicate#70L, act_pchembl_value#71, act_bao_endpoint#72, act_uo_units#73, act_qudt_units#74, act_toid#75L, act_upper_value#76, act_standard_upper_value#77, act_src_id#78L, act_type#79, act_relation#80, act_value#81, act_units#82, act_text_value#83, act_standard_text_value#84, act_action_type#85, act_modality#86]
+Arguments: [act_assay_id#59L ASC NULLS FIRST], false, 0
+
+(69) Filter
+Input [24]: [assay_id#117L, doc_id#118L, description#119, assay_type#120, assay_test_type#121, assay_category#122, assay_organism#123, assay_tax_id#124L, assay_strain#125, assay_tissue#126, assay_cell_type#127, assay_subcellular_fraction#128, tid#129L, relationship_type#130, confidence_score#131L, src_id#132L, src_assay_id#133, chembl_id#134, cell_id#135L, bao_format#136, tissue_id#137L, variant_id#138L, aidx#139, assay_group#140]
+Condition : (isnotnull(assay_id#117L) AND isnotnull(tid#129L))
+
+(70) Project
+Output [24]: [assay_id#117L AS assay_assay_id#165L, doc_id#118L AS assay_doc_id#166L, description#119 AS assay_description#167, assay_type#120 AS assay_assay_type#168, assay_test_type#121 AS assay_assay_test_type#169, assay_category#122 AS assay_assay_category#170, assay_organism#123 AS assay_assay_organism#171, assay_tax_id#124L AS assay_assay_tax_id#172L, assay_strain#125 AS assay_assay_strain#173, assay_tissue#126 AS assay_assay_tissue#174, assay_cell_type#127 AS assay_assay_cell_type#175, assay_subcellular_fraction#128 AS assay_assay_subcellular_fraction#176, tid#129L AS assay_tid#177L, relationship_type#130 AS assay_relationship_type#178, confidence_score#131L AS assay_confidence_score#179L, src_id#132L AS assay_src_id#180L, src_assay_id#133 AS assay_src_assay_id#181, chembl_id#134 AS assay_chembl_id#182, cell_id#135L AS assay_cell_id#183L, bao_format#136 AS assay_bao_format#184, tissue_id#137L AS assay_tissue_id#185L, variant_id#138L AS assay_variant_id#186L, aidx#139 AS assay_aidx#187, assay_group#140 AS assay_assay_group#188]
+Input [24]: [assay_id#117L, doc_id#118L, description#119, assay_type#120, assay_test_type#121, assay_category#122, assay_organism#123, assay_tax_id#124L, assay_strain#125, assay_tissue#126, assay_cell_type#127, assay_subcellular_fraction#128, tid#129L, relationship_type#130, confidence_score#131L, src_id#132L, src_assay_id#133, chembl_id#134, cell_id#135L, bao_format#136, tissue_id#137L, variant_id#138L, aidx#139, assay_group#140]
+
+(71) Exchange
+Input [24]: [assay_assay_id#165L, assay_doc_id#166L, assay_description#167, assay_assay_type#168, assay_assay_test_type#169, assay_assay_category#170, assay_assay_organism#171, assay_assay_tax_id#172L, assay_assay_strain#173, assay_assay_tissue#174, assay_assay_cell_type#175, assay_assay_subcellular_fraction#176, assay_tid#177L, assay_relationship_type#178, assay_confidence_score#179L, assay_src_id#180L, assay_src_assay_id#181, assay_chembl_id#182, assay_cell_id#183L, assay_bao_format#184, assay_tissue_id#185L, assay_variant_id#186L, assay_aidx#187, assay_assay_group#188]
+Arguments: hashpartitioning(assay_assay_id#165L, 128), ENSURE_REQUIREMENTS, [plan_id=86]
+
+(72) Sort
+Input [24]: [assay_assay_id#165L, assay_doc_id#166L, assay_description#167, assay_assay_type#168, assay_assay_test_type#169, assay_assay_category#170, assay_assay_organism#171, assay_assay_tax_id#172L, assay_assay_strain#173, assay_assay_tissue#174, assay_assay_cell_type#175, assay_assay_subcellular_fraction#176, assay_tid#177L, assay_relationship_type#178, assay_confidence_score#179L, assay_src_id#180L, assay_src_assay_id#181, assay_chembl_id#182, assay_cell_id#183L, assay_bao_format#184, assay_tissue_id#185L, assay_variant_id#186L, assay_aidx#187, assay_assay_group#188]
+Arguments: [assay_assay_id#165L ASC NULLS FIRST], false, 0
+
+(73) SortMergeJoin
+Left keys [1]: [act_assay_id#59L]
+Right keys [1]: [assay_assay_id#165L]
+Join condition: None
+
+(74) Exchange
+Input [53]: [act_activity_id#58L, act_assay_id#59L, act_doc_id#60L, act_record_id#61L, act_molregno#62L, act_standard_relation#63, act_standard_value#64, act_standard_units#65, act_standard_flag#66L, act_standard_type#67, act_activity_comment#68, act_data_validity_comment#69, act_potential_duplicate#70L, act_pchembl_value#71, act_bao_endpoint#72, act_uo_units#73, act_qudt_units#74, act_toid#75L, act_upper_value#76, act_standard_upper_value#77, act_src_id#78L, act_type#79, act_relation#80, act_value#81, act_units#82, act_text_value#83, act_standard_text_value#84, act_action_type#85, act_modality#86, assay_assay_id#165L, assay_doc_id#166L, assay_description#167, assay_assay_type#168, assay_assay_test_type#169, assay_assay_category#170, assay_assay_organism#171, assay_assay_tax_id#172L, assay_assay_strain#173, assay_assay_tissue#174, assay_assay_cell_type#175, assay_assay_subcellular_fraction#176, assay_tid#177L, assay_relationship_type#178, assay_confidence_score#179L, assay_src_id#180L, assay_src_assay_id#181, assay_chembl_id#182, assay_cell_id#183L, assay_bao_format#184, assay_tissue_id#185L, assay_variant_id#186L, assay_aidx#187, assay_assay_group#188]
+Arguments: hashpartitioning(act_molregno#62L, 128), ENSURE_REQUIREMENTS, [plan_id=92]
+
+(75) Sort
+Input [53]: [act_activity_id#58L, act_assay_id#59L, act_doc_id#60L, act_record_id#61L, act_molregno#62L, act_standard_relation#63, act_standard_value#64, act_standard_units#65, act_standard_flag#66L, act_standard_type#67, act_activity_comment#68, act_data_validity_comment#69, act_potential_duplicate#70L, act_pchembl_value#71, act_bao_endpoint#72, act_uo_units#73, act_qudt_units#74, act_toid#75L, act_upper_value#76, act_standard_upper_value#77, act_src_id#78L, act_type#79, act_relation#80, act_value#81, act_units#82, act_text_value#83, act_standard_text_value#84, act_action_type#85, act_modality#86, assay_assay_id#165L, assay_doc_id#166L, assay_description#167, assay_assay_type#168, assay_assay_test_type#169, assay_assay_category#170, assay_assay_organism#171, assay_assay_tax_id#172L, assay_assay_strain#173, assay_assay_tissue#174, assay_assay_cell_type#175, assay_assay_subcellular_fraction#176, assay_tid#177L, assay_relationship_type#178, assay_confidence_score#179L, assay_src_id#180L, assay_src_assay_id#181, assay_chembl_id#182, assay_cell_id#183L, assay_bao_format#184, assay_tissue_id#185L, assay_variant_id#186L, assay_aidx#187, assay_assay_group#188]
+Arguments: [act_molregno#62L ASC NULLS FIRST], false, 0
+
+(76) Filter
+Input [28]: [molregno#214L, pref_name#215, chembl_id#216, max_phase#217, therapeutic_flag#218L, dosed_ingredient#219L, structure_type#220, molecule_type#221, first_approval#222L, oral#223L, parenteral#224L, topical#225L, black_box_warning#226L, natural_product#227L, first_in_class#228L, chirality#229L, prodrug#230L, inorganic_flag#231L, usan_year#232L, availability_type#233L, usan_stem#234, polymer_flag#235L, usan_substem#236, usan_stem_definition#237, withdrawn_flag#238L, chemical_probe#239L, orphan#240L, veterinary#241L]
+Condition : isnotnull(molregno#214L)
+
+(77) Project
+Output [28]: [molregno#214L AS mol_molregno#270L, pref_name#215 AS mol_pref_name#271, chembl_id#216 AS mol_chembl_id#272, max_phase#217 AS mol_max_phase#273, therapeutic_flag#218L AS mol_therapeutic_flag#274L, dosed_ingredient#219L AS mol_dosed_ingredient#275L, structure_type#220 AS mol_structure_type#276, molecule_type#221 AS mol_molecule_type#277, first_approval#222L AS mol_first_approval#278L, oral#223L AS mol_oral#279L, parenteral#224L AS mol_parenteral#280L, topical#225L AS mol_topical#281L, black_box_warning#226L AS mol_black_box_warning#282L, natural_product#227L AS mol_natural_product#283L, first_in_class#228L AS mol_first_in_class#284L, chirality#229L AS mol_chirality#285L, prodrug#230L AS mol_prodrug#286L, inorganic_flag#231L AS mol_inorganic_flag#287L, usan_year#232L AS mol_usan_year#288L, availability_type#233L AS mol_availability_type#289L, usan_stem#234 AS mol_usan_stem#290, polymer_flag#235L AS mol_polymer_flag#291L, usan_substem#236 AS mol_usan_substem#292, usan_stem_definition#237 AS mol_usan_stem_definition#293, withdrawn_flag#238L AS mol_withdrawn_flag#294L, chemical_probe#239L AS mol_chemical_probe#295L, orphan#240L AS mol_orphan#296L, veterinary#241L AS mol_veterinary#297L]
+Input [28]: [molregno#214L, pref_name#215, chembl_id#216, max_phase#217, therapeutic_flag#218L, dosed_ingredient#219L, structure_type#220, molecule_type#221, first_approval#222L, oral#223L, parenteral#224L, topical#225L, black_box_warning#226L, natural_product#227L, first_in_class#228L, chirality#229L, prodrug#230L, inorganic_flag#231L, usan_year#232L, availability_type#233L, usan_stem#234, polymer_flag#235L, usan_substem#236, usan_stem_definition#237, withdrawn_flag#238L, chemical_probe#239L, orphan#240L, veterinary#241L]
+
+(78) Exchange
+Input [28]: [mol_molregno#270L, mol_pref_name#271, mol_chembl_id#272, mol_max_phase#273, mol_therapeutic_flag#274L, mol_dosed_ingredient#275L, mol_structure_type#276, mol_molecule_type#277, mol_first_approval#278L, mol_oral#279L, mol_parenteral#280L, mol_topical#281L, mol_black_box_warning#282L, mol_natural_product#283L, mol_first_in_class#284L, mol_chirality#285L, mol_prodrug#286L, mol_inorganic_flag#287L, mol_usan_year#288L, mol_availability_type#289L, mol_usan_stem#290, mol_polymer_flag#291L, mol_usan_substem#292, mol_usan_stem_definition#293, mol_withdrawn_flag#294L, mol_chemical_probe#295L, mol_orphan#296L, mol_veterinary#297L]
+Arguments: hashpartitioning(mol_molregno#270L, 128), ENSURE_REQUIREMENTS, [plan_id=93]
+
+(79) Sort
+Input [28]: [mol_molregno#270L, mol_pref_name#271, mol_chembl_id#272, mol_max_phase#273, mol_therapeutic_flag#274L, mol_dosed_ingredient#275L, mol_structure_type#276, mol_molecule_type#277, mol_first_approval#278L, mol_oral#279L, mol_parenteral#280L, mol_topical#281L, mol_black_box_warning#282L, mol_natural_product#283L, mol_first_in_class#284L, mol_chirality#285L, mol_prodrug#286L, mol_inorganic_flag#287L, mol_usan_year#288L, mol_availability_type#289L, mol_usan_stem#290, mol_polymer_flag#291L, mol_usan_substem#292, mol_usan_stem_definition#293, mol_withdrawn_flag#294L, mol_chemical_probe#295L, mol_orphan#296L, mol_veterinary#297L]
+Arguments: [mol_molregno#270L ASC NULLS FIRST], false, 0
+
+(80) SortMergeJoin
+Left keys [1]: [act_molregno#62L]
+Right keys [1]: [mol_molregno#270L]
+Join condition: None
+
+(81) Filter
+Input [7]: [tid#327L, target_type#328, pref_name#329, tax_id#330L, organism#331, chembl_id#332, species_group_flag#333L]
+Condition : isnotnull(tid#327L)
+
+(82) Project
+Output [7]: [tid#327L AS target_tid#341L, target_type#328 AS target_target_type#342, pref_name#329 AS target_pref_name#343, tax_id#330L AS target_tax_id#344L, organism#331 AS target_organism#345, chembl_id#332 AS target_chembl_id#346, species_group_flag#333L AS target_species_group_flag#347L]
+Input [7]: [tid#327L, target_type#328, pref_name#329, tax_id#330L, organism#331, chembl_id#332, species_group_flag#333L]
+
+(83) BroadcastExchange
+Input [7]: [target_tid#341L, target_target_type#342, target_pref_name#343, target_tax_id#344L, target_organism#345, target_chembl_id#346, target_species_group_flag#347L]
+Arguments: HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=98]
+
+(84) BroadcastHashJoin
+Left keys [1]: [assay_tid#177L]
+Right keys [1]: [target_tid#341L]
+Join condition: None
+
+(85) Filter
+Input [5]: [molregno#356L, molfile#357, standard_inchi#358, standard_inchi_key#359, canonical_smiles#360]
+Condition : isnotnull(molregno#356L)
+
+(86) Project
+Output [5]: [molregno#356L AS structure_molregno#366L, molfile#357 AS structure_molfile#367, standard_inchi#358 AS structure_standard_inchi#368, standard_inchi_key#359 AS structure_standard_inchi_key#369, canonical_smiles#360 AS structure_canonical_smiles#370]
+Input [5]: [molregno#356L, molfile#357, standard_inchi#358, standard_inchi_key#359, canonical_smiles#360]
+
+(87) Exchange
+Input [5]: [structure_molregno#366L, structure_molfile#367, structure_standard_inchi#368, structure_standard_inchi_key#369, structure_canonical_smiles#370]
+Arguments: hashpartitioning(structure_molregno#366L, 128), ENSURE_REQUIREMENTS, [plan_id=102]
+
+(88) Sort
+Input [5]: [structure_molregno#366L, structure_molfile#367, structure_standard_inchi#368, structure_standard_inchi_key#369, structure_canonical_smiles#370]
+Arguments: [structure_molregno#366L ASC NULLS FIRST], false, 0
+
+(89) SortMergeJoin
+Left keys [1]: [act_molregno#62L]
+Right keys [1]: [structure_molregno#366L]
+Join condition: None
+
+(90) Filter
+Input [15]: [molregno#377L, mw_freebase#378, alogp#379, hba#380L, hbd#381L, psa#382, rtb#383L, ro3_pass#384, num_ro5_violations#385L, full_mwt#386, aromatic_rings#387L, heavy_atoms#388L, qed_weighted#389, full_molformula#390, np_likeness_score#391]
+Condition : isnotnull(molregno#377L)
+
+(91) Project
+Output [15]: [molregno#377L AS property_molregno#407L, mw_freebase#378 AS property_mw_freebase#408, alogp#379 AS property_alogp#409, hba#380L AS property_hba#410L, hbd#381L AS property_hbd#411L, psa#382 AS property_psa#412, rtb#383L AS property_rtb#413L, ro3_pass#384 AS property_ro3_pass#414, num_ro5_violations#385L AS property_num_ro5_violations#415L, full_mwt#386 AS property_full_mwt#416, aromatic_rings#387L AS property_aromatic_rings#417L, heavy_atoms#388L AS property_heavy_atoms#418L, qed_weighted#389 AS property_qed_weighted#419, full_molformula#390 AS property_full_molformula#420, np_likeness_score#391 AS property_np_likeness_score#421]
+Input [15]: [molregno#377L, mw_freebase#378, alogp#379, hba#380L, hbd#381L, psa#382, rtb#383L, ro3_pass#384, num_ro5_violations#385L, full_mwt#386, aromatic_rings#387L, heavy_atoms#388L, qed_weighted#389, full_molformula#390, np_likeness_score#391]
+
+(92) Exchange
+Input [15]: [property_molregno#407L, property_mw_freebase#408, property_alogp#409, property_hba#410L, property_hbd#411L, property_psa#412, property_rtb#413L, property_ro3_pass#414, property_num_ro5_violations#415L, property_full_mwt#416, property_aromatic_rings#417L, property_heavy_atoms#418L, property_qed_weighted#419, property_full_molformula#420, property_np_likeness_score#421]
+Arguments: hashpartitioning(property_molregno#407L, 128), ENSURE_REQUIREMENTS, [plan_id=107]
+
+(93) Sort
+Input [15]: [property_molregno#407L, property_mw_freebase#408, property_alogp#409, property_hba#410L, property_hbd#411L, property_psa#412, property_rtb#413L, property_ro3_pass#414, property_num_ro5_violations#415L, property_full_mwt#416, property_aromatic_rings#417L, property_heavy_atoms#418L, property_qed_weighted#419, property_full_molformula#420, property_np_likeness_score#421]
+Arguments: [property_molregno#407L ASC NULLS FIRST], false, 0
+
+(94) SortMergeJoin
+Left keys [1]: [act_molregno#62L]
+Right keys [1]: [property_molregno#407L]
+Join condition: None
+
+(95) Exchange
+Input [108]: [act_activity_id#58L, act_assay_id#59L, act_doc_id#60L, act_record_id#61L, act_molregno#62L, act_standard_relation#63, act_standard_value#64, act_standard_units#65, act_standard_flag#66L, act_standard_type#67, act_activity_comment#68, act_data_validity_comment#69, act_potential_duplicate#70L, act_pchembl_value#71, act_bao_endpoint#72, act_uo_units#73, act_qudt_units#74, act_toid#75L, act_upper_value#76, act_standard_upper_value#77, act_src_id#78L, act_type#79, act_relation#80, act_value#81, act_units#82, act_text_value#83, act_standard_text_value#84, act_action_type#85, act_modality#86, assay_assay_id#165L, assay_doc_id#166L, assay_description#167, assay_assay_type#168, assay_assay_test_type#169, assay_assay_category#170, assay_assay_organism#171, assay_assay_tax_id#172L, assay_assay_strain#173, assay_assay_tissue#174, assay_assay_cell_type#175, assay_assay_subcellular_fraction#176, assay_tid#177L, assay_relationship_type#178, assay_confidence_score#179L, assay_src_id#180L, assay_src_assay_id#181, assay_chembl_id#182, assay_cell_id#183L, assay_bao_format#184, assay_tissue_id#185L, assay_variant_id#186L, assay_aidx#187, assay_assay_group#188, mol_molregno#270L, mol_pref_name#271, mol_chembl_id#272, mol_max_phase#273, mol_therapeutic_flag#274L, mol_dosed_ingredient#275L, mol_structure_type#276, mol_molecule_type#277, mol_first_approval#278L, mol_oral#279L, mol_parenteral#280L, mol_topical#281L, mol_black_box_warning#282L, mol_natural_product#283L, mol_first_in_class#284L, mol_chirality#285L, mol_prodrug#286L, mol_inorganic_flag#287L, mol_usan_year#288L, mol_availability_type#289L, mol_usan_stem#290, mol_polymer_flag#291L, mol_usan_substem#292, mol_usan_stem_definition#293, mol_withdrawn_flag#294L, mol_chemical_probe#295L, mol_orphan#296L, mol_veterinary#297L, target_tid#341L, target_target_type#342, target_pref_name#343, target_tax_id#344L, target_organism#345, target_chembl_id#346, target_species_group_flag#347L, structure_molregno#366L, structure_molfile#367, structure_standard_inchi#368, structure_standard_inchi_key#369, structure_canonical_smiles#370, property_molregno#407L, property_mw_freebase#408, property_alogp#409, property_hba#410L, property_hbd#411L, property_psa#412, property_rtb#413L, property_ro3_pass#414, property_num_ro5_violations#415L, property_full_mwt#416, property_aromatic_rings#417L, property_heavy_atoms#418L, property_qed_weighted#419, property_full_molformula#420, property_np_likeness_score#421]
+Arguments: hashpartitioning(act_doc_id#60L, 128), ENSURE_REQUIREMENTS, [plan_id=112]
+
+(96) Sort
+Input [108]: [act_activity_id#58L, act_assay_id#59L, act_doc_id#60L, act_record_id#61L, act_molregno#62L, act_standard_relation#63, act_standard_value#64, act_standard_units#65, act_standard_flag#66L, act_standard_type#67, act_activity_comment#68, act_data_validity_comment#69, act_potential_duplicate#70L, act_pchembl_value#71, act_bao_endpoint#72, act_uo_units#73, act_qudt_units#74, act_toid#75L, act_upper_value#76, act_standard_upper_value#77, act_src_id#78L, act_type#79, act_relation#80, act_value#81, act_units#82, act_text_value#83, act_standard_text_value#84, act_action_type#85, act_modality#86, assay_assay_id#165L, assay_doc_id#166L, assay_description#167, assay_assay_type#168, assay_assay_test_type#169, assay_assay_category#170, assay_assay_organism#171, assay_assay_tax_id#172L, assay_assay_strain#173, assay_assay_tissue#174, assay_assay_cell_type#175, assay_assay_subcellular_fraction#176, assay_tid#177L, assay_relationship_type#178, assay_confidence_score#179L, assay_src_id#180L, assay_src_assay_id#181, assay_chembl_id#182, assay_cell_id#183L, assay_bao_format#184, assay_tissue_id#185L, assay_variant_id#186L, assay_aidx#187, assay_assay_group#188, mol_molregno#270L, mol_pref_name#271, mol_chembl_id#272, mol_max_phase#273, mol_therapeutic_flag#274L, mol_dosed_ingredient#275L, mol_structure_type#276, mol_molecule_type#277, mol_first_approval#278L, mol_oral#279L, mol_parenteral#280L, mol_topical#281L, mol_black_box_warning#282L, mol_natural_product#283L, mol_first_in_class#284L, mol_chirality#285L, mol_prodrug#286L, mol_inorganic_flag#287L, mol_usan_year#288L, mol_availability_type#289L, mol_usan_stem#290, mol_polymer_flag#291L, mol_usan_substem#292, mol_usan_stem_definition#293, mol_withdrawn_flag#294L, mol_chemical_probe#295L, mol_orphan#296L, mol_veterinary#297L, target_tid#341L, target_target_type#342, target_pref_name#343, target_tax_id#344L, target_organism#345, target_chembl_id#346, target_species_group_flag#347L, structure_molregno#366L, structure_molfile#367, structure_standard_inchi#368, structure_standard_inchi_key#369, structure_canonical_smiles#370, property_molregno#407L, property_mw_freebase#408, property_alogp#409, property_hba#410L, property_hbd#411L, property_psa#412, property_rtb#413L, property_ro3_pass#414, property_num_ro5_violations#415L, property_full_mwt#416, property_aromatic_rings#417L, property_heavy_atoms#418L, property_qed_weighted#419, property_full_molformula#420, property_np_likeness_score#421]
+Arguments: [act_doc_id#60L ASC NULLS FIRST], false, 0
+
+(97) Filter
+Input [19]: [doc_id#438L, journal#439, year#440L, volume#441, issue#442, first_page#443, last_page#444, pubmed_id#445L, doi#446, chembl_id#447, title#448, doc_type#449, authors#450, abstract#451, patent_id#452, ridx#453, src_id#454L, chembl_release_id#455L, contact#456]
+Condition : isnotnull(doc_id#438L)
+
+(98) Project
+Output [19]: [doc_id#438L AS doc_doc_id#476L, journal#439 AS doc_journal#477, year#440L AS doc_year#478L, volume#441 AS doc_volume#479, issue#442 AS doc_issue#480, first_page#443 AS doc_first_page#481, last_page#444 AS doc_last_page#482, pubmed_id#445L AS doc_pubmed_id#483L, doi#446 AS doc_doi#484, chembl_id#447 AS doc_chembl_id#485, title#448 AS doc_title#486, doc_type#449 AS doc_doc_type#487, authors#450 AS doc_authors#488, abstract#451 AS doc_abstract#489, patent_id#452 AS doc_patent_id#490, ridx#453 AS doc_ridx#491, src_id#454L AS doc_src_id#492L, chembl_release_id#455L AS doc_chembl_release_id#493L, contact#456 AS doc_contact#494]
+Input [19]: [doc_id#438L, journal#439, year#440L, volume#441, issue#442, first_page#443, last_page#444, pubmed_id#445L, doi#446, chembl_id#447, title#448, doc_type#449, authors#450, abstract#451, patent_id#452, ridx#453, src_id#454L, chembl_release_id#455L, contact#456]
+
+(99) Exchange
+Input [19]: [doc_doc_id#476L, doc_journal#477, doc_year#478L, doc_volume#479, doc_issue#480, doc_first_page#481, doc_last_page#482, doc_pubmed_id#483L, doc_doi#484, doc_chembl_id#485, doc_title#486, doc_doc_type#487, doc_authors#488, doc_abstract#489, doc_patent_id#490, doc_ridx#491, doc_src_id#492L, doc_chembl_release_id#493L, doc_contact#494]
+Arguments: hashpartitioning(doc_doc_id#476L, 128), ENSURE_REQUIREMENTS, [plan_id=113]
+
+(100) Sort
+Input [19]: [doc_doc_id#476L, doc_journal#477, doc_year#478L, doc_volume#479, doc_issue#480, doc_first_page#481, doc_last_page#482, doc_pubmed_id#483L, doc_doi#484, doc_chembl_id#485, doc_title#486, doc_doc_type#487, doc_authors#488, doc_abstract#489, doc_patent_id#490, doc_ridx#491, doc_src_id#492L, doc_chembl_release_id#493L, doc_contact#494]
+Arguments: [doc_doc_id#476L ASC NULLS FIRST], false, 0
+
+(101) SortMergeJoin
+Left keys [1]: [act_doc_id#60L]
+Right keys [1]: [doc_doc_id#476L]
+Join condition: None
+
+(102) AdaptiveSparkPlan
+Output [127]: [act_activity_id#58L, act_assay_id#59L, act_doc_id#60L, act_record_id#61L, act_molregno#62L, act_standard_relation#63, act_standard_value#64, act_standard_units#65, act_standard_flag#66L, act_standard_type#67, act_activity_comment#68, act_data_validity_comment#69, act_potential_duplicate#70L, act_pchembl_value#71, act_bao_endpoint#72, act_uo_units#73, act_qudt_units#74, act_toid#75L, act_upper_value#76, act_standard_upper_value#77, act_src_id#78L, act_type#79, act_relation#80, act_value#81, act_units#82, act_text_value#83, act_standard_text_value#84, act_action_type#85, act_modality#86, assay_assay_id#165L, assay_doc_id#166L, assay_description#167, assay_assay_type#168, assay_assay_test_type#169, assay_assay_category#170, assay_assay_organism#171, assay_assay_tax_id#172L, assay_assay_strain#173, assay_assay_tissue#174, assay_assay_cell_type#175, assay_assay_subcellular_fraction#176, assay_tid#177L, assay_relationship_type#178, assay_confidence_score#179L, assay_src_id#180L, assay_src_assay_id#181, assay_chembl_id#182, assay_cell_id#183L, assay_bao_format#184, assay_tissue_id#185L, assay_variant_id#186L, assay_aidx#187, assay_assay_group#188, mol_molregno#270L, mol_pref_name#271, mol_chembl_id#272, mol_max_phase#273, mol_therapeutic_flag#274L, mol_dosed_ingredient#275L, mol_structure_type#276, mol_molecule_type#277, mol_first_approval#278L, mol_oral#279L, mol_parenteral#280L, mol_topical#281L, mol_black_box_warning#282L, mol_natural_product#283L, mol_first_in_class#284L, mol_chirality#285L, mol_prodrug#286L, mol_inorganic_flag#287L, mol_usan_year#288L, mol_availability_type#289L, mol_usan_stem#290, mol_polymer_flag#291L, mol_usan_substem#292, mol_usan_stem_definition#293, mol_withdrawn_flag#294L, mol_chemical_probe#295L, mol_orphan#296L, mol_veterinary#297L, target_tid#341L, target_target_type#342, target_pref_name#343, target_tax_id#344L, target_organism#345, target_chembl_id#346, target_species_group_flag#347L, structure_molregno#366L, structure_molfile#367, structure_standard_inchi#368, structure_standard_inchi_key#369, structure_canonical_smiles#370, property_molregno#407L, property_mw_freebase#408, property_alogp#409, property_hba#410L, property_hbd#411L, property_psa#412, property_rtb#413L, property_ro3_pass#414, property_num_ro5_violations#415L, property_full_mwt#416, property_aromatic_rings#417L, property_heavy_atoms#418L, property_qed_weighted#419, property_full_molformula#420, property_np_likeness_score#421, doc_doc_id#476L, doc_journal#477, doc_year#478L, doc_volume#479, doc_issue#480, doc_first_page#481, doc_last_page#482, doc_pubmed_id#483L, doc_doi#484, doc_chembl_id#485, doc_title#486, doc_doc_type#487, doc_authors#488, doc_abstract#489, doc_patent_id#490, doc_ridx#491, doc_src_id#492L, doc_chembl_release_id#493L, doc_contact#494]
+Arguments: isFinalPlan=true
+
+(103) Execute InsertIntoHadoopFsRelationCommand
+Input [127]: [act_activity_id#58L, act_assay_id#59L, act_doc_id#60L, act_record_id#61L, act_molregno#62L, act_standard_relation#63, act_standard_value#64, act_standard_units#65, act_standard_flag#66L, act_standard_type#67, act_activity_comment#68, act_data_validity_comment#69, act_potential_duplicate#70L, act_pchembl_value#71, act_bao_endpoint#72, act_uo_units#73, act_qudt_units#74, act_toid#75L, act_upper_value#76, act_standard_upper_value#77, act_src_id#78L, act_type#79, act_relation#80, act_value#81, act_units#82, act_text_value#83, act_standard_text_value#84, act_action_type#85, act_modality#86, assay_assay_id#165L, assay_doc_id#166L, assay_description#167, assay_assay_type#168, assay_assay_test_type#169, assay_assay_category#170, assay_assay_organism#171, assay_assay_tax_id#172L, assay_assay_strain#173, assay_assay_tissue#174, assay_assay_cell_type#175, assay_assay_subcellular_fraction#176, assay_tid#177L, assay_relationship_type#178, assay_confidence_score#179L, assay_src_id#180L, assay_src_assay_id#181, assay_chembl_id#182, assay_cell_id#183L, assay_bao_format#184, assay_tissue_id#185L, assay_variant_id#186L, assay_aidx#187, assay_assay_group#188, mol_molregno#270L, mol_pref_name#271, mol_chembl_id#272, mol_max_phase#273, mol_therapeutic_flag#274L, mol_dosed_ingredient#275L, mol_structure_type#276, mol_molecule_type#277, mol_first_approval#278L, mol_oral#279L, mol_parenteral#280L, mol_topical#281L, mol_black_box_warning#282L, mol_natural_product#283L, mol_first_in_class#284L, mol_chirality#285L, mol_prodrug#286L, mol_inorganic_flag#287L, mol_usan_year#288L, mol_availability_type#289L, mol_usan_stem#290, mol_polymer_flag#291L, mol_usan_substem#292, mol_usan_stem_definition#293, mol_withdrawn_flag#294L, mol_chemical_probe#295L, mol_orphan#296L, mol_veterinary#297L, target_tid#341L, target_target_type#342, target_pref_name#343, target_tax_id#344L, target_organism#345, target_chembl_id#346, target_species_group_flag#347L, structure_molregno#366L, structure_molfile#367, structure_standard_inchi#368, structure_standard_inchi_key#369, structure_canonical_smiles#370, property_molregno#407L, property_mw_freebase#408, property_alogp#409, property_hba#410L, property_hbd#411L, property_psa#412, property_rtb#413L, property_ro3_pass#414, property_num_ro5_violations#415L, property_full_mwt#416, property_aromatic_rings#417L, property_heavy_atoms#418L, property_qed_weighted#419, property_full_molformula#420, property_np_likeness_score#421, doc_doc_id#476L, doc_journal#477, doc_year#478L, doc_volume#479, doc_issue#480, doc_first_page#481, doc_last_page#482, doc_pubmed_id#483L, doc_doi#484, doc_chembl_id#485, doc_title#486, doc_doc_type#487, doc_authors#488, doc_abstract#489, doc_patent_id#490, doc_ridx#491, doc_src_id#492L, doc_chembl_release_id#493L, doc_contact#494]
+Arguments: file:/home/albdmc/chembl_project/results/enrichment_full_20261025_033810/enriched, false, Parquet, [compression=snappy, path=/home/albdmc/chembl_project/results/enrichment_full_20261025_033810/enriched], ErrorIfExists, [act_activity_id, act_assay_id, act_doc_id, act_record_id, act_molregno, act_standard_relation, act_standard_value, act_standard_units, act_standard_flag, act_standard_type, act_activity_comment, act_data_validity_comment, act_potential_duplicate, act_pchembl_value, act_bao_endpoint, act_uo_units, act_qudt_units, act_toid, act_upper_value, act_standard_upper_value, act_src_id, act_type, act_relation, act_value, act_units, act_text_value, act_standard_text_value, act_action_type, act_modality, assay_assay_id, assay_doc_id, assay_description, assay_assay_type, assay_assay_test_type, assay_assay_category, assay_assay_organism, assay_assay_tax_id, assay_assay_strain, assay_assay_tissue, assay_assay_cell_type, assay_assay_subcellular_fraction, assay_tid, assay_relationship_type, assay_confidence_score, assay_src_id, assay_src_assay_id, assay_chembl_id, assay_cell_id, assay_bao_format, assay_tissue_id, assay_variant_id, assay_aidx, assay_assay_group, mol_molregno, mol_pref_name, mol_chembl_id, mol_max_phase, mol_therapeutic_flag, mol_dosed_ingredient, mol_structure_type, mol_molecule_type, mol_first_approval, mol_oral, mol_parenteral, mol_topical, mol_black_box_warning, mol_natural_product, mol_first_in_class, mol_chirality, mol_prodrug, mol_inorganic_flag, mol_usan_year, mol_availability_type, mol_usan_stem, mol_polymer_flag, mol_usan_substem, mol_usan_stem_definition, mol_withdrawn_flag, mol_chemical_probe, mol_orphan, mol_veterinary, target_tid, target_target_type, target_pref_name, target_tax_id, target_organism, target_chembl_id, target_species_group_flag, structure_molregno, structure_molfile, structure_standard_inchi, structure_standard_inchi_key, structure_canonical_smiles, property_molregno, property_mw_freebase, property_alogp, property_hba, property_hbd, property_psa, property_rtb, property_ro3_pass, property_num_ro5_violations, property_full_mwt, property_aromatic_rings, property_heavy_atoms, property_qed_weighted, property_full_molformula, property_np_likeness_score, doc_doc_id, doc_journal, doc_year, doc_volume, doc_issue, doc_first_page, doc_last_page, doc_pubmed_id, doc_doi, doc_chembl_id, doc_title, doc_doc_type, doc_authors, doc_abstract, doc_patent_id, doc_ridx, doc_src_id, doc_chembl_release_id, doc_contact]
+

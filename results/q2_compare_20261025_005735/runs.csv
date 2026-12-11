@@ -1,0 +1,13 @@
+variant,round,warmup,seconds,output_rows,matches_baseline
+default,0,True,8.874226821935736,6351,True
+broadcast,0,True,4.425800517085008,6351,True
+broadcast,1,False,3.609323175973259,6351,True
+default,1,False,3.3001394970342517,6351,True
+default,2,False,3.798524167970754,6351,True
+broadcast,2,False,3.6641975099919364,6351,True
+broadcast,3,False,3.4003725750371814,6351,True
+default,3,False,3.098646391998045,6351,True
+default,4,False,3.6724779210053384,6351,True
+broadcast,4,False,3.7278718020534143,6351,True
+broadcast,5,False,4.007359988056123,6351,True
+default,5,False,3.082276866072789,6351,True

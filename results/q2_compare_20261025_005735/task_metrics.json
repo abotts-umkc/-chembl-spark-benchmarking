@@ -1,0 +1,422 @@
+[
+  {
+    "group": "007a7c19-187a-4109-8bbd-9400d9cd6bad",
+    "shuffle_read_bytes": 0,
+    "shuffle_write_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 1,
+    "median_task_ms": 54,
+    "max_task_ms": 54
+  },
+  {
+    "group": "09042413-16e6-4244-8095-f22821926130",
+    "shuffle_read_bytes": 0,
+    "shuffle_write_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 1,
+    "median_task_ms": 16,
+    "max_task_ms": 16
+  },
+  {
+    "group": "1c3374ce-e6ba-4d67-b49a-b883a5d88f79",
+    "shuffle_read_bytes": 0,
+    "shuffle_write_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 6,
+    "median_task_ms": 194.5,
+    "max_task_ms": 216
+  },
+  {
+    "group": "267480e5-4ca1-4a31-acee-83222d5e5170",
+    "shuffle_read_bytes": 0,
+    "shuffle_write_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 8,
+    "median_task_ms": 397.5,
+    "max_task_ms": 986
+  },
+  {
+    "group": "340113da-ffe6-4386-95fa-c08eb3df6ca8",
+    "shuffle_read_bytes": 0,
+    "shuffle_write_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 8,
+    "median_task_ms": 61.5,
+    "max_task_ms": 73
+  },
+  {
+    "group": "35ed4775-1dc6-4f5a-a222-91f9474776d6",
+    "shuffle_read_bytes": 0,
+    "shuffle_write_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 6,
+    "median_task_ms": 180.5,
+    "max_task_ms": 205
+  },
+  {
+    "group": "52701f05-ca00-47f2-9408-c293f55f43fd",
+    "shuffle_read_bytes": 0,
+    "shuffle_write_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 1,
+    "median_task_ms": 46,
+    "max_task_ms": 46
+  },
+  {
+    "group": "589cf0b5-6eb3-42fe-adbe-b7233273923e",
+    "shuffle_read_bytes": 0,
+    "shuffle_write_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 1,
+    "median_task_ms": 18,
+    "max_task_ms": 18
+  },
+  {
+    "group": "5989a6d9-2e6d-4f6c-a27f-7bc709912740",
+    "shuffle_read_bytes": 0,
+    "shuffle_write_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 8,
+    "median_task_ms": 86.5,
+    "max_task_ms": 119
+  },
+  {
+    "group": "64457c19-ca9d-48fb-b105-510671e62012",
+    "shuffle_read_bytes": 0,
+    "shuffle_write_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 8,
+    "median_task_ms": 49.5,
+    "max_task_ms": 122
+  },
+  {
+    "group": "670acd35-7ce5-44af-a7f9-2da98d2fe1b2",
+    "shuffle_read_bytes": 0,
+    "shuffle_write_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 8,
+    "median_task_ms": 78.0,
+    "max_task_ms": 106
+  },
+  {
+    "group": "6c6d4210-0c08-43a3-811f-ac6aaadf2dca",
+    "shuffle_read_bytes": 0,
+    "shuffle_write_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 1,
+    "median_task_ms": 14,
+    "max_task_ms": 14
+  },
+  {
+    "group": "70b85ae4-ebc6-4ab4-9027-ef48abff6dbd",
+    "shuffle_read_bytes": 0,
+    "shuffle_write_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 8,
+    "median_task_ms": 66.0,
+    "max_task_ms": 123
+  },
+  {
+    "group": "77ef56fb-88de-4865-9342-e25babbe0461",
+    "shuffle_read_bytes": 0,
+    "shuffle_write_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 8,
+    "median_task_ms": 87.0,
+    "max_task_ms": 112
+  },
+  {
+    "group": "7df31f68-967c-41cf-a8bf-3f2848dc9035",
+    "shuffle_read_bytes": 0,
+    "shuffle_write_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 8,
+    "median_task_ms": 80.0,
+    "max_task_ms": 144
+  },
+  {
+    "group": "80ccd263-9561-4403-a13e-39790236c175",
+    "shuffle_read_bytes": 0,
+    "shuffle_write_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 1,
+    "median_task_ms": 23,
+    "max_task_ms": 23
+  },
+  {
+    "group": "85b72bbc-e730-4cfb-a49e-a9fd46481347",
+    "shuffle_read_bytes": 0,
+    "shuffle_write_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 6,
+    "median_task_ms": 303.0,
+    "max_task_ms": 338
+  },
+  {
+    "group": "8bb2ab0c-d6fd-4831-ad47-727b7ec1c570",
+    "shuffle_read_bytes": 0,
+    "shuffle_write_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 1,
+    "median_task_ms": 41,
+    "max_task_ms": 41
+  },
+  {
+    "group": "8c10abb0-ebec-4784-a82f-1b700363293b",
+    "shuffle_read_bytes": 0,
+    "shuffle_write_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 8,
+    "median_task_ms": 120.0,
+    "max_task_ms": 175
+  },
+  {
+    "group": "9d412489-d04e-4f54-a3cc-0cad989e60f3",
+    "shuffle_read_bytes": 0,
+    "shuffle_write_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 1,
+    "median_task_ms": 18,
+    "max_task_ms": 18
+  },
+  {
+    "group": "af78e1f2-3909-4cae-8117-29826e0563bc",
+    "shuffle_read_bytes": 0,
+    "shuffle_write_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 1,
+    "median_task_ms": 32,
+    "max_task_ms": 32
+  },
+  {
+    "group": "bd3b55e7-1aec-4b16-912c-fbf392c57dbe",
+    "shuffle_read_bytes": 0,
+    "shuffle_write_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 8,
+    "median_task_ms": 74.5,
+    "max_task_ms": 133
+  },
+  {
+    "group": "broadcast_round_0",
+    "shuffle_read_bytes": 58014793,
+    "shuffle_write_bytes": 58014793,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 19,
+    "median_task_ms": 638,
+    "max_task_ms": 1589
+  },
+  {
+    "group": "broadcast_round_1",
+    "shuffle_read_bytes": 58014793,
+    "shuffle_write_bytes": 58014793,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 19,
+    "median_task_ms": 364,
+    "max_task_ms": 1351
+  },
+  {
+    "group": "broadcast_round_2",
+    "shuffle_read_bytes": 58014793,
+    "shuffle_write_bytes": 58014793,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 19,
+    "median_task_ms": 307,
+    "max_task_ms": 1381
+  },
+  {
+    "group": "broadcast_round_3",
+    "shuffle_read_bytes": 58014793,
+    "shuffle_write_bytes": 58014793,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 19,
+    "median_task_ms": 273,
+    "max_task_ms": 1109
+  },
+  {
+    "group": "broadcast_round_4",
+    "shuffle_read_bytes": 58014793,
+    "shuffle_write_bytes": 58014793,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 19,
+    "median_task_ms": 350,
+    "max_task_ms": 1490
+  },
+  {
+    "group": "broadcast_round_5",
+    "shuffle_read_bytes": 58014793,
+    "shuffle_write_bytes": 58014793,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 19,
+    "median_task_ms": 358,
+    "max_task_ms": 1690
+  },
+  {
+    "group": "c1747333-ee25-4e43-b37c-b9efa05e7fa0",
+    "shuffle_read_bytes": 0,
+    "shuffle_write_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 8,
+    "median_task_ms": 73.5,
+    "max_task_ms": 165
+  },
+  {
+    "group": "c63fd0f3-6d7d-4ca1-9830-f5403be91875",
+    "shuffle_read_bytes": 0,
+    "shuffle_write_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 1,
+    "median_task_ms": 28,
+    "max_task_ms": 28
+  },
+  {
+    "group": "d3416812-3255-4589-a948-4e0360589f47",
+    "shuffle_read_bytes": 0,
+    "shuffle_write_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 8,
+    "median_task_ms": 361.0,
+    "max_task_ms": 425
+  },
+  {
+    "group": "d576aea0-ce8a-4e96-bf0a-ec44ec4d2116",
+    "shuffle_read_bytes": 0,
+    "shuffle_write_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 1,
+    "median_task_ms": 540,
+    "max_task_ms": 540
+  },
+  {
+    "group": "default_round_0",
+    "shuffle_read_bytes": 117841391,
+    "shuffle_write_bytes": 117841391,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 33,
+    "median_task_ms": 1321,
+    "max_task_ms": 2470
+  },
+  {
+    "group": "default_round_1",
+    "shuffle_read_bytes": 117841391,
+    "shuffle_write_bytes": 117841391,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 33,
+    "median_task_ms": 370,
+    "max_task_ms": 860
+  },
+  {
+    "group": "default_round_2",
+    "shuffle_read_bytes": 117841391,
+    "shuffle_write_bytes": 117841391,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 33,
+    "median_task_ms": 465,
+    "max_task_ms": 989
+  },
+  {
+    "group": "default_round_3",
+    "shuffle_read_bytes": 117841391,
+    "shuffle_write_bytes": 117841391,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 33,
+    "median_task_ms": 314,
+    "max_task_ms": 820
+  },
+  {
+    "group": "default_round_4",
+    "shuffle_read_bytes": 117841391,
+    "shuffle_write_bytes": 117841391,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 33,
+    "median_task_ms": 371,
+    "max_task_ms": 878
+  },
+  {
+    "group": "default_round_5",
+    "shuffle_read_bytes": 117841391,
+    "shuffle_write_bytes": 117841391,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 33,
+    "median_task_ms": 335,
+    "max_task_ms": 930
+  },
+  {
+    "group": "dff882ba-9031-4eed-b797-0cb5a8ee79eb",
+    "shuffle_read_bytes": 0,
+    "shuffle_write_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 6,
+    "median_task_ms": 199.5,
+    "max_task_ms": 207
+  },
+  {
+    "group": "e7522982-3906-4674-84cd-e68d7f413e6f",
+    "shuffle_read_bytes": 0,
+    "shuffle_write_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 6,
+    "median_task_ms": 212.0,
+    "max_task_ms": 234
+  },
+  {
+    "group": "f671c834-e745-41fc-a703-af5949ccabc2",
+    "shuffle_read_bytes": 0,
+    "shuffle_write_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 6,
+    "median_task_ms": 326.5,
+    "max_task_ms": 361
+  },
+  {
+    "group": "f8d55064-fb2f-429a-bbf8-f4da8e6fabb4",
+    "shuffle_read_bytes": 0,
+    "shuffle_write_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "successful_tasks": 1,
+    "median_task_ms": 24,
+    "max_task_ms": 24
+  }
+]

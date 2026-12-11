@@ -1,0 +1,134 @@
+[
+  {
+    "group": "broadcast_round_0",
+    "shuffle_read_bytes": 58014793,
+    "shuffle_write_bytes": 58014793,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "executor_run_ms": 18997,
+    "successful_tasks": 34,
+    "median_task_ms": 409.0,
+    "max_task_ms": 1589
+  },
+  {
+    "group": "broadcast_round_1",
+    "shuffle_read_bytes": 58014793,
+    "shuffle_write_bytes": 58014793,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "executor_run_ms": 14120,
+    "successful_tasks": 34,
+    "median_task_ms": 315.0,
+    "max_task_ms": 1351
+  },
+  {
+    "group": "broadcast_round_2",
+    "shuffle_read_bytes": 58014793,
+    "shuffle_write_bytes": 58014793,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "executor_run_ms": 13284,
+    "successful_tasks": 34,
+    "median_task_ms": 213.0,
+    "max_task_ms": 1381
+  },
+  {
+    "group": "broadcast_round_3",
+    "shuffle_read_bytes": 58014793,
+    "shuffle_write_bytes": 58014793,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "executor_run_ms": 11010,
+    "successful_tasks": 34,
+    "median_task_ms": 204.5,
+    "max_task_ms": 1109
+  },
+  {
+    "group": "broadcast_round_4",
+    "shuffle_read_bytes": 58014793,
+    "shuffle_write_bytes": 58014793,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "executor_run_ms": 13961,
+    "successful_tasks": 34,
+    "median_task_ms": 201.5,
+    "max_task_ms": 1490
+  },
+  {
+    "group": "broadcast_round_5",
+    "shuffle_read_bytes": 58014793,
+    "shuffle_write_bytes": 58014793,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "executor_run_ms": 16060,
+    "successful_tasks": 34,
+    "median_task_ms": 232.5,
+    "max_task_ms": 1690
+  },
+  {
+    "group": "default_round_0",
+    "shuffle_read_bytes": 117841391,
+    "shuffle_write_bytes": 117841391,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "executor_run_ms": 44640,
+    "successful_tasks": 42,
+    "median_task_ms": 1130.0,
+    "max_task_ms": 2470
+  },
+  {
+    "group": "default_round_1",
+    "shuffle_read_bytes": 117841391,
+    "shuffle_write_bytes": 117841391,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "executor_run_ms": 14725,
+    "successful_tasks": 42,
+    "median_task_ms": 330.0,
+    "max_task_ms": 860
+  },
+  {
+    "group": "default_round_2",
+    "shuffle_read_bytes": 117841391,
+    "shuffle_write_bytes": 117841391,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "executor_run_ms": 18605,
+    "successful_tasks": 42,
+    "median_task_ms": 434.0,
+    "max_task_ms": 989
+  },
+  {
+    "group": "default_round_3",
+    "shuffle_read_bytes": 117841391,
+    "shuffle_write_bytes": 117841391,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "executor_run_ms": 13260,
+    "successful_tasks": 42,
+    "median_task_ms": 275.0,
+    "max_task_ms": 820
+  },
+  {
+    "group": "default_round_4",
+    "shuffle_read_bytes": 117841391,
+    "shuffle_write_bytes": 117841391,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "executor_run_ms": 16781,
+    "successful_tasks": 42,
+    "median_task_ms": 287.0,
+    "max_task_ms": 878
+  },
+  {
+    "group": "default_round_5",
+    "shuffle_read_bytes": 117841391,
+    "shuffle_write_bytes": 117841391,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "executor_run_ms": 14147,
+    "successful_tasks": 42,
+    "median_task_ms": 281.5,
+    "max_task_ms": 930
+  }
+]

@@ -1,0 +1,125 @@
+{
+  "activities": {
+    "rows": 24527044,
+    "text_columns": {
+      "activity_comment": {
+        "non_null_rows": 12021857,
+        "utf8_bytes": 159679666,
+        "max_bytes": 459
+      },
+      "text_value": {
+        "non_null_rows": 1250133,
+        "utf8_bytes": 11804124,
+        "max_bytes": 100
+      },
+      "standard_text_value": {
+        "non_null_rows": 1250133,
+        "utf8_bytes": 11928170,
+        "max_bytes": 100
+      }
+    }
+  },
+  "assays": {
+    "rows": 1970438,
+    "text_columns": {
+      "description": {
+        "non_null_rows": 1970397,
+        "utf8_bytes": 259646746,
+        "max_bytes": 3981
+      }
+    }
+  },
+  "molecule_dictionary": {
+    "rows": 2921148,
+    "text_columns": {
+      "pref_name": {
+        "non_null_rows": 49099,
+        "utf8_bytes": 797786,
+        "max_bytes": 241
+      }
+    }
+  },
+  "target_dictionary": {
+    "rows": 18552,
+    "text_columns": {
+      "pref_name": {
+        "non_null_rows": 18552,
+        "utf8_bytes": 525918,
+        "max_bytes": 171
+      }
+    }
+  },
+  "compound_structures": {
+    "rows": 2897819,
+    "text_columns": {
+      "molfile": {
+        "non_null_rows": 2897819,
+        "utf8_bytes": 7866700034,
+        "max_bytes": 74255
+      },
+      "standard_inchi": {
+        "non_null_rows": 2897809,
+        "utf8_bytes": 476277949,
+        "max_bytes": 3822
+      },
+      "canonical_smiles": {
+        "non_null_rows": 2897819,
+        "utf8_bytes": 170639250,
+        "max_bytes": 2401
+      }
+    }
+  },
+  "compound_properties": {
+    "rows": 2901464,
+    "text_columns": {}
+  },
+  "docs": {
+    "rows": 101100,
+    "text_columns": {
+      "title": {
+        "non_null_rows": 101034,
+        "utf8_bytes": 11312996,
+        "max_bytes": 479
+      },
+      "abstract": {
+        "non_null_rows": 86950,
+        "utf8_bytes": 81083825,
+        "max_bytes": 4858
+      },
+      "authors": {
+        "non_null_rows": 93763,
+        "utf8_bytes": 8258868,
+        "max_bytes": 1380
+      }
+    }
+  },
+  "target_components": {
+    "rows": 17284,
+    "text_columns": {}
+  },
+  "component_sequences": {
+    "rows": 12986,
+    "text_columns": {
+      "sequence": {
+        "non_null_rows": 12915,
+        "utf8_bytes": 7650643,
+        "max_bytes": 34350
+      }
+    }
+  },
+  "activity_properties": {
+    "rows": 12213211,
+    "text_columns": {
+      "text_value": {
+        "non_null_rows": 4222088,
+        "utf8_bytes": 113022877,
+        "max_bytes": 1206
+      },
+      "standard_text_value": {
+        "non_null_rows": 4222088,
+        "utf8_bytes": 113022859,
+        "max_bytes": 1206
+      }
+    }
+  }
+}

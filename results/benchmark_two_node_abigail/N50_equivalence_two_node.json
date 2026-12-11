@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "size_pct": 50,
+  "width": "narrow",
+  "columns_compared": 19,
+  "method": "Full 19-column JSON row serialization with nulls + SHA-256; signed multiset grouping preserving duplicates",
+  "caveat": "Cryptographic row fingerprint comparison; SHA-256 collisions are theoretically possible",
+  "input_root": "/cluster/pixstor/home/albdmc/chembl_project/data/parquet_benchmark_v1",
+  "spark_version": "3.3.1",
+  "spark_master": "spark://c136.mgmt.hellbender:7077",
+  "checked_utc": "2026-11-17T02:54:37.613317+00:00",
+  "mismatch_examples": []
+}

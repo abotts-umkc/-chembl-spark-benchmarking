@@ -1,0 +1,1 @@
+trial_id,width,size_pct,strategy,phase,round,elapsed_s,output_rows,expected_rows,output_columns,parquet_bytes,part_files,status,application_id,job_group,output_path,error

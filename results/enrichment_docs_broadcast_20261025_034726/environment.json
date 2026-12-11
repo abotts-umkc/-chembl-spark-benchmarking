@@ -1,0 +1,11 @@
+{
+  "spark_version": "3.3.1",
+  "master": "local[8]",
+  "application_id": "local-1792918047537",
+  "slurm_job_id": "19302744",
+  "settings": {
+    "spark.sql.shuffle.partitions": "128",
+    "spark.sql.adaptive.enabled": "true",
+    "spark.sql.autoBroadcastJoinThreshold": "10485760b"
+  }
+}

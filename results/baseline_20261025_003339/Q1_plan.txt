@@ -1,0 +1,59 @@
+== Parsed Logical Plan ==
+'Aggregate ['assay_type], ['assay_type, count(1) AS activity_count#41L]
++- Project [assay_id#1L, activity_id#0L, molregno#2L, standard_type#3, tid#9L, assay_type#10]
+   +- Join Inner, (assay_id#1L = assay_id#8L)
+      :- Filter (standard_type#3 = IC50)
+      :  +- Relation [activity_id#0L,assay_id#1L,molregno#2L,standard_type#3] parquet
+      +- Relation [assay_id#8L,tid#9L,assay_type#10] parquet
+
+== Analyzed Logical Plan ==
+assay_type: string, activity_count: bigint
+Aggregate [assay_type#10], [assay_type#10, count(1) AS activity_count#41L]
++- Project [assay_id#1L, activity_id#0L, molregno#2L, standard_type#3, tid#9L, assay_type#10]
+   +- Join Inner, (assay_id#1L = assay_id#8L)
+      :- Filter (standard_type#3 = IC50)
+      :  +- Relation [activity_id#0L,assay_id#1L,molregno#2L,standard_type#3] parquet
+      +- Relation [assay_id#8L,tid#9L,assay_type#10] parquet
+
+== Optimized Logical Plan ==
+Aggregate [assay_type#10], [assay_type#10, count(1) AS activity_count#41L]
++- Project [assay_type#10]
+   +- Join Inner, (assay_id#1L = assay_id#8L)
+      :- Project [assay_id#1L]
+      :  +- Filter ((isnotnull(standard_type#3) AND (standard_type#3 = IC50)) AND isnotnull(assay_id#1L))
+      :     +- Relation [activity_id#0L,assay_id#1L,molregno#2L,standard_type#3] parquet
+      +- Project [assay_id#8L, assay_type#10]
+         +- Filter isnotnull(assay_id#8L)
+            +- Relation [assay_id#8L,tid#9L,assay_type#10] parquet
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(3) HashAggregate(keys=[assay_type#10], functions=[count(1)], output=[assay_type#10, activity_count#41L])
+   +- AQEShuffleRead coalesced
+      +- ShuffleQueryStage 1
+         +- Exchange hashpartitioning(assay_type#10, 200), ENSURE_REQUIREMENTS, [plan_id=122]
+            +- *(2) HashAggregate(keys=[assay_type#10], functions=[partial_count(1)], output=[assay_type#10, count#45L])
+               +- *(2) Project [assay_type#10]
+                  +- *(2) BroadcastHashJoin [assay_id#1L], [assay_id#8L], Inner, BuildRight, false
+                     :- *(2) Project [assay_id#1L]
+                     :  +- *(2) Filter ((isnotnull(standard_type#3) AND (standard_type#3 = IC50)) AND isnotnull(assay_id#1L))
+                     :     +- *(2) ColumnarToRow
+                     :        +- FileScan parquet [assay_id#1L,standard_type#3] Batched: true, DataFilters: [isnotnull(standard_type#3), (standard_type#3 = IC50), isnotnull(assay_id#1L)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/albdmc/chembl_project/data/parquet/activities], PartitionFilters: [], PushedFilters: [IsNotNull(standard_type), EqualTo(standard_type,IC50), IsNotNull(assay_id)], ReadSchema: struct<assay_id:bigint,standard_type:string>
+                     +- BroadcastQueryStage 0
+                        +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, false]),false), [plan_id=66]
+                           +- *(1) Filter isnotnull(assay_id#8L)
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [assay_id#8L,assay_type#10] Batched: true, DataFilters: [isnotnull(assay_id#8L)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/albdmc/chembl_project/data/parquet/assays], PartitionFilters: [], PushedFilters: [IsNotNull(assay_id)], ReadSchema: struct<assay_id:bigint,assay_type:string>
++- == Initial Plan ==
+   HashAggregate(keys=[assay_type#10], functions=[count(1)], output=[assay_type#10, activity_count#41L])
+   +- Exchange hashpartitioning(assay_type#10, 200), ENSURE_REQUIREMENTS, [plan_id=40]
+      +- HashAggregate(keys=[assay_type#10], functions=[partial_count(1)], output=[assay_type#10, count#45L])
+         +- Project [assay_type#10]
+            +- BroadcastHashJoin [assay_id#1L], [assay_id#8L], Inner, BuildRight, false
+               :- Project [assay_id#1L]
+               :  +- Filter ((isnotnull(standard_type#3) AND (standard_type#3 = IC50)) AND isnotnull(assay_id#1L))
+               :     +- FileScan parquet [assay_id#1L,standard_type#3] Batched: true, DataFilters: [isnotnull(standard_type#3), (standard_type#3 = IC50), isnotnull(assay_id#1L)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/albdmc/chembl_project/data/parquet/activities], PartitionFilters: [], PushedFilters: [IsNotNull(standard_type), EqualTo(standard_type,IC50), IsNotNull(assay_id)], ReadSchema: struct<assay_id:bigint,standard_type:string>
+               +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, false]),false), [plan_id=35]
+                  +- Filter isnotnull(assay_id#8L)
+                     +- FileScan parquet [assay_id#8L,assay_type#10] Batched: true, DataFilters: [isnotnull(assay_id#8L)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/home/albdmc/chembl_project/data/parquet/assays], PartitionFilters: [], PushedFilters: [IsNotNull(assay_id)], ReadSchema: struct<assay_id:bigint,assay_type:string>

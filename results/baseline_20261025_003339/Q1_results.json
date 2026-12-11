@@ -1,0 +1,26 @@
+[
+  {
+    "assay_type": "A",
+    "activity_count": 124423
+  },
+  {
+    "assay_type": "F",
+    "activity_count": 1271048
+  },
+  {
+    "assay_type": "P",
+    "activity_count": 2007
+  },
+  {
+    "assay_type": "B",
+    "activity_count": 2197277
+  },
+  {
+    "assay_type": "U",
+    "activity_count": 220
+  },
+  {
+    "assay_type": "T",
+    "activity_count": 28904
+  }
+]

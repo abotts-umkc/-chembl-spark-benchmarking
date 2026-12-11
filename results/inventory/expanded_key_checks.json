@@ -1,0 +1,23 @@
+{
+  "compound_structures": {
+    "key": "molregno",
+    "rows": 2897819,
+    "null_keys": 0,
+    "duplicate_key_groups": 0,
+    "extra_rows_from_duplicate_keys": 0
+  },
+  "compound_properties": {
+    "key": "molregno",
+    "rows": 2901464,
+    "null_keys": 0,
+    "duplicate_key_groups": 0,
+    "extra_rows_from_duplicate_keys": 0
+  },
+  "docs": {
+    "key": "doc_id",
+    "rows": 101100,
+    "null_keys": 0,
+    "duplicate_key_groups": 0,
+    "extra_rows_from_duplicate_keys": 0
+  }
+}

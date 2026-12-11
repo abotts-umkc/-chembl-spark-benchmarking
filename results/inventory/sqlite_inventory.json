@@ -1,0 +1,4285 @@
+{
+  "database": "/home/albdmc/chembl_project/data/raw/chembl_37/chembl_37_sqlite/chembl_37.db",
+  "database_bytes": 30480314368,
+  "tables": {
+    "action_type": {
+      "columns": [
+        {
+          "name": "action_type",
+          "type": "VARCHAR(50)",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR(200)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "parent_type",
+          "type": "VARCHAR(50)",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": []
+    },
+    "activities": {
+      "columns": [
+        {
+          "name": "activity_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "assay_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "doc_id",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "record_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "molregno",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "standard_relation",
+          "type": "VARCHAR(50)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "standard_value",
+          "type": "NUMERIC",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "standard_units",
+          "type": "VARCHAR(100)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "standard_flag",
+          "type": "SMALLINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "standard_type",
+          "type": "VARCHAR(250)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "activity_comment",
+          "type": "VARCHAR(4000)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "data_validity_comment",
+          "type": "VARCHAR(30)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "potential_duplicate",
+          "type": "SMALLINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "pchembl_value",
+          "type": "NUMERIC(4, 2)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "bao_endpoint",
+          "type": "VARCHAR(11)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "uo_units",
+          "type": "VARCHAR(10)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "qudt_units",
+          "type": "VARCHAR(70)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "toid",
+          "type": "INTEGER",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "upper_value",
+          "type": "NUMERIC",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "standard_upper_value",
+          "type": "NUMERIC",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "src_id",
+          "type": "INTEGER",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "type",
+          "type": "VARCHAR(250)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "relation",
+          "type": "VARCHAR(50)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "value",
+          "type": "NUMERIC",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "units",
+          "type": "VARCHAR(100)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "text_value",
+          "type": "VARCHAR(1000)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "standard_text_value",
+          "type": "VARCHAR(1000)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "action_type",
+          "type": "VARCHAR(50)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "modality",
+          "type": "VARCHAR(1000)",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "data_validity_lookup",
+          "data_validity_comment",
+          "data_validity_comment",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          1,
+          0,
+          "source",
+          "src_id",
+          "src_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          2,
+          0,
+          "compound_records",
+          "record_id",
+          "record_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          3,
+          0,
+          "molecule_dictionary",
+          "molregno",
+          "molregno",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          4,
+          0,
+          "docs",
+          "doc_id",
+          "doc_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          5,
+          0,
+          "bioassay_ontology",
+          "bao_endpoint",
+          "bao_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          6,
+          0,
+          "assays",
+          "assay_id",
+          "assay_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          7,
+          0,
+          "action_type",
+          "action_type",
+          "action_type",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "activity_properties": {
+      "columns": [
+        {
+          "name": "ap_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "activity_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "type",
+          "type": "VARCHAR(250)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "relation",
+          "type": "VARCHAR(50)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "value",
+          "type": "NUMERIC",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "units",
+          "type": "VARCHAR(100)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "text_value",
+          "type": "VARCHAR(2000)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "standard_type",
+          "type": "VARCHAR(250)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "standard_relation",
+          "type": "VARCHAR(50)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "standard_value",
+          "type": "NUMERIC",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "standard_units",
+          "type": "VARCHAR(100)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "standard_text_value",
+          "type": "VARCHAR(2000)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "comments",
+          "type": "VARCHAR(2000)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "result_flag",
+          "type": "SMALLINT",
+          "not_null": true,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "activities",
+          "activity_id",
+          "activity_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "activity_smid": {
+      "columns": [
+        {
+          "name": "smid",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        }
+      ],
+      "foreign_keys": []
+    },
+    "activity_stds_lookup": {
+      "columns": [
+        {
+          "name": "std_act_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "standard_type",
+          "type": "VARCHAR(250)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "definition",
+          "type": "VARCHAR(500)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "standard_units",
+          "type": "VARCHAR(100)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "normal_range_min",
+          "type": "NUMERIC(24, 12)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "normal_range_max",
+          "type": "NUMERIC(24, 12)",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": []
+    },
+    "activity_supp": {
+      "columns": [
+        {
+          "name": "as_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "rgid",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "smid",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "type",
+          "type": "VARCHAR(250)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "relation",
+          "type": "VARCHAR(50)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "value",
+          "type": "NUMERIC",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "units",
+          "type": "VARCHAR(100)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "text_value",
+          "type": "VARCHAR(1000)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "standard_type",
+          "type": "VARCHAR(250)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "standard_relation",
+          "type": "VARCHAR(50)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "standard_value",
+          "type": "NUMERIC",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "standard_units",
+          "type": "VARCHAR(100)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "standard_text_value",
+          "type": "VARCHAR(1000)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "comments",
+          "type": "VARCHAR(4000)",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "activity_smid",
+          "smid",
+          "smid",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "activity_supp_map": {
+      "columns": [
+        {
+          "name": "actsm_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "activity_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "smid",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "activities",
+          "activity_id",
+          "activity_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          1,
+          0,
+          "activity_smid",
+          "smid",
+          "smid",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "assay_class_map": {
+      "columns": [
+        {
+          "name": "ass_cls_map_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "assay_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "assay_class_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "assay_classification",
+          "assay_class_id",
+          "assay_class_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          1,
+          0,
+          "assays",
+          "assay_id",
+          "assay_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "assay_classification": {
+      "columns": [
+        {
+          "name": "assay_class_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "l1",
+          "type": "VARCHAR(100)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "l2",
+          "type": "VARCHAR(100)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "l3",
+          "type": "VARCHAR(1000)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "class_type",
+          "type": "VARCHAR(50)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "source",
+          "type": "VARCHAR(50)",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": []
+    },
+    "assay_parameters": {
+      "columns": [
+        {
+          "name": "assay_param_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "assay_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "type",
+          "type": "VARCHAR(250)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "relation",
+          "type": "VARCHAR(50)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "value",
+          "type": "NUMERIC",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "units",
+          "type": "VARCHAR(100)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "text_value",
+          "type": "VARCHAR(4000)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "standard_type",
+          "type": "VARCHAR(250)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "standard_relation",
+          "type": "VARCHAR(50)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "standard_value",
+          "type": "NUMERIC",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "standard_units",
+          "type": "VARCHAR(100)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "standard_text_value",
+          "type": "VARCHAR(4000)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "comments",
+          "type": "VARCHAR(4000)",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "assays",
+          "assay_id",
+          "assay_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "assay_type": {
+      "columns": [
+        {
+          "name": "assay_type",
+          "type": "VARCHAR(1)",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "assay_desc",
+          "type": "VARCHAR(250)",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": []
+    },
+    "assays": {
+      "columns": [
+        {
+          "name": "assay_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "doc_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR(4000)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "assay_type",
+          "type": "VARCHAR(1)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "assay_test_type",
+          "type": "VARCHAR(20)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "assay_category",
+          "type": "VARCHAR(50)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "assay_organism",
+          "type": "VARCHAR(250)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "assay_tax_id",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "assay_strain",
+          "type": "VARCHAR(200)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "assay_tissue",
+          "type": "VARCHAR(100)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "assay_cell_type",
+          "type": "VARCHAR(100)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "assay_subcellular_fraction",
+          "type": "VARCHAR(100)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "tid",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "relationship_type",
+          "type": "VARCHAR(1)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "confidence_score",
+          "type": "SMALLINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "src_id",
+          "type": "INTEGER",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "src_assay_id",
+          "type": "VARCHAR(50)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "chembl_id",
+          "type": "VARCHAR(20)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "cell_id",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "bao_format",
+          "type": "VARCHAR(11)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "tissue_id",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "variant_id",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "aidx",
+          "type": "VARCHAR(200)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "assay_group",
+          "type": "VARCHAR(200)",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "bioassay_ontology",
+          "bao_format",
+          "bao_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          1,
+          0,
+          "variant_sequences",
+          "variant_id",
+          "variant_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          2,
+          0,
+          "tissue_dictionary",
+          "tissue_id",
+          "tissue_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          3,
+          0,
+          "target_dictionary",
+          "tid",
+          "tid",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          4,
+          0,
+          "source",
+          "src_id",
+          "src_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          5,
+          0,
+          "relationship_type",
+          "relationship_type",
+          "relationship_type",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          6,
+          0,
+          "docs",
+          "doc_id",
+          "doc_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          7,
+          0,
+          "confidence_score_lookup",
+          "confidence_score",
+          "confidence_score",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          8,
+          0,
+          "chembl_id_lookup",
+          "chembl_id",
+          "chembl_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          9,
+          0,
+          "cell_dictionary",
+          "cell_id",
+          "cell_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          10,
+          0,
+          "assay_type",
+          "assay_type",
+          "assay_type",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "atc_classification": {
+      "columns": [
+        {
+          "name": "who_name",
+          "type": "VARCHAR(2000)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "level1",
+          "type": "VARCHAR(10)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "level2",
+          "type": "VARCHAR(10)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "level3",
+          "type": "VARCHAR(10)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "level4",
+          "type": "VARCHAR(10)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "level5",
+          "type": "VARCHAR(10)",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "level1_description",
+          "type": "VARCHAR(2000)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "level2_description",
+          "type": "VARCHAR(2000)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "level3_description",
+          "type": "VARCHAR(2000)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "level4_description",
+          "type": "VARCHAR(2000)",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": []
+    },
+    "binding_sites": {
+      "columns": [
+        {
+          "name": "site_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "site_name",
+          "type": "VARCHAR(200)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "tid",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "target_dictionary",
+          "tid",
+          "tid",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "bio_component_sequences": {
+      "columns": [
+        {
+          "name": "component_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "component_type",
+          "type": "VARCHAR(50)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR(200)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "sequence",
+          "type": "TEXT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "sequence_md5sum",
+          "type": "VARCHAR(32)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "tax_id",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "organism",
+          "type": "VARCHAR(150)",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": []
+    },
+    "bioassay_ontology": {
+      "columns": [
+        {
+          "name": "bao_id",
+          "type": "VARCHAR(11)",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "label",
+          "type": "VARCHAR(100)",
+          "not_null": true,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": []
+    },
+    "biotherapeutic_components": {
+      "columns": [
+        {
+          "name": "biocomp_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "molregno",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "component_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "biotherapeutics",
+          "molregno",
+          "molregno",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          1,
+          0,
+          "bio_component_sequences",
+          "component_id",
+          "component_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "biotherapeutics": {
+      "columns": [
+        {
+          "name": "molregno",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR(2000)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "helm_notation",
+          "type": "VARCHAR(4000)",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "molecule_dictionary",
+          "molregno",
+          "molregno",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "cell_dictionary": {
+      "columns": [
+        {
+          "name": "cell_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "cell_name",
+          "type": "VARCHAR(50)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "cell_description",
+          "type": "VARCHAR(200)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "cell_source_tissue",
+          "type": "VARCHAR(50)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "cell_source_organism",
+          "type": "VARCHAR(150)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "cell_source_tax_id",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "clo_id",
+          "type": "VARCHAR(11)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "efo_id",
+          "type": "VARCHAR(12)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "cellosaurus_id",
+          "type": "VARCHAR(15)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "chembl_id",
+          "type": "VARCHAR(20)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "cell_ontology_id",
+          "type": "VARCHAR(10)",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "chembl_id_lookup",
+          "chembl_id",
+          "chembl_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "chembl_id_lookup": {
+      "columns": [
+        {
+          "name": "chembl_id",
+          "type": "VARCHAR(20)",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "entity_type",
+          "type": "VARCHAR(50)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "entity_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(10)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "last_active",
+          "type": "INTEGER",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": []
+    },
+    "chembl_release": {
+      "columns": [
+        {
+          "name": "chembl_release_id",
+          "type": "INTEGER",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "chembl_release",
+          "type": "VARCHAR(20)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "creation_date",
+          "type": "DATETIME",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": []
+    },
+    "component_class": {
+      "columns": [
+        {
+          "name": "component_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "protein_class_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "comp_class_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "protein_classification",
+          "protein_class_id",
+          "protein_class_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          1,
+          0,
+          "component_sequences",
+          "component_id",
+          "component_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "component_domains": {
+      "columns": [
+        {
+          "name": "compd_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "domain_id",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "component_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "start_position",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "end_position",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "domains",
+          "domain_id",
+          "domain_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          1,
+          0,
+          "component_sequences",
+          "component_id",
+          "component_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "component_go": {
+      "columns": [
+        {
+          "name": "comp_go_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "component_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "go_id",
+          "type": "VARCHAR(10)",
+          "not_null": true,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "go_classification",
+          "go_id",
+          "go_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          1,
+          0,
+          "component_sequences",
+          "component_id",
+          "component_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "component_sequences": {
+      "columns": [
+        {
+          "name": "component_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "component_type",
+          "type": "VARCHAR(50)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "accession",
+          "type": "VARCHAR(25)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "sequence",
+          "type": "TEXT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "sequence_md5sum",
+          "type": "VARCHAR(32)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR(200)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "tax_id",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "organism",
+          "type": "VARCHAR(150)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "db_source",
+          "type": "VARCHAR(25)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "db_version",
+          "type": "VARCHAR(10)",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": []
+    },
+    "component_synonyms": {
+      "columns": [
+        {
+          "name": "compsyn_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "component_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "component_synonym",
+          "type": "VARCHAR(500)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "syn_type",
+          "type": "VARCHAR(20)",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "component_sequences",
+          "component_id",
+          "component_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "compound_properties": {
+      "columns": [
+        {
+          "name": "molregno",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "mw_freebase",
+          "type": "NUMERIC(9, 2)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "alogp",
+          "type": "NUMERIC(9, 2)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "hba",
+          "type": "INTEGER",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "hbd",
+          "type": "INTEGER",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "psa",
+          "type": "NUMERIC(9, 2)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "rtb",
+          "type": "INTEGER",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "ro3_pass",
+          "type": "VARCHAR(3)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "num_ro5_violations",
+          "type": "SMALLINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "full_mwt",
+          "type": "NUMERIC(9, 2)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "aromatic_rings",
+          "type": "INTEGER",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "heavy_atoms",
+          "type": "INTEGER",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "qed_weighted",
+          "type": "NUMERIC(3, 2)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "full_molformula",
+          "type": "VARCHAR(100)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "np_likeness_score",
+          "type": "NUMERIC(3, 2)",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "molecule_dictionary",
+          "molregno",
+          "molregno",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "compound_records": {
+      "columns": [
+        {
+          "name": "record_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "molregno",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "doc_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "compound_key",
+          "type": "VARCHAR(250)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "compound_name",
+          "type": "VARCHAR(4000)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "src_id",
+          "type": "INTEGER",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "src_compound_id",
+          "type": "VARCHAR(150)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "cidx",
+          "type": "VARCHAR(200)",
+          "not_null": true,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "source",
+          "src_id",
+          "src_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          1,
+          0,
+          "molecule_dictionary",
+          "molregno",
+          "molregno",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          2,
+          0,
+          "docs",
+          "doc_id",
+          "doc_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "compound_structural_alerts": {
+      "columns": [
+        {
+          "name": "cpd_str_alert_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "molregno",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "alert_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "molecule_dictionary",
+          "molregno",
+          "molregno",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          1,
+          0,
+          "structural_alerts",
+          "alert_id",
+          "alert_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "compound_structures": {
+      "columns": [
+        {
+          "name": "molregno",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "molfile",
+          "type": "TEXT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "standard_inchi",
+          "type": "VARCHAR(4000)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "standard_inchi_key",
+          "type": "VARCHAR(27)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "canonical_smiles",
+          "type": "VARCHAR(4000)",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "molecule_dictionary",
+          "molregno",
+          "molregno",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "confidence_score_lookup": {
+      "columns": [
+        {
+          "name": "confidence_score",
+          "type": "SMALLINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR(100)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "target_mapping",
+          "type": "VARCHAR(30)",
+          "not_null": true,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": []
+    },
+    "data_validity_lookup": {
+      "columns": [
+        {
+          "name": "data_validity_comment",
+          "type": "VARCHAR(30)",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR(200)",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": []
+    },
+    "defined_daily_dose": {
+      "columns": [
+        {
+          "name": "atc_code",
+          "type": "VARCHAR(10)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "ddd_units",
+          "type": "VARCHAR(200)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "ddd_admr",
+          "type": "VARCHAR(1000)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "ddd_comment",
+          "type": "VARCHAR(2000)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "ddd_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "ddd_value",
+          "type": "NUMERIC",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "atc_classification",
+          "atc_code",
+          "level5",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "docs": {
+      "columns": [
+        {
+          "name": "doc_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "journal",
+          "type": "VARCHAR(50)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "year",
+          "type": "INTEGER",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "volume",
+          "type": "VARCHAR(50)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "issue",
+          "type": "VARCHAR(50)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "first_page",
+          "type": "VARCHAR(50)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "last_page",
+          "type": "VARCHAR(50)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "pubmed_id",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "doi",
+          "type": "VARCHAR(100)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "chembl_id",
+          "type": "VARCHAR(20)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR(500)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "doc_type",
+          "type": "VARCHAR(50)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "authors",
+          "type": "VARCHAR(4000)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "abstract",
+          "type": "TEXT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "patent_id",
+          "type": "VARCHAR(20)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "ridx",
+          "type": "VARCHAR(200)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "src_id",
+          "type": "INTEGER",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "chembl_release_id",
+          "type": "INTEGER",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "contact",
+          "type": "VARCHAR(200)",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "source",
+          "src_id",
+          "src_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          1,
+          0,
+          "chembl_release",
+          "chembl_release_id",
+          "chembl_release_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          2,
+          0,
+          "chembl_id_lookup",
+          "chembl_id",
+          "chembl_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "domains": {
+      "columns": [
+        {
+          "name": "domain_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "domain_type",
+          "type": "VARCHAR(20)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "source_domain_id",
+          "type": "VARCHAR(20)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "domain_name",
+          "type": "VARCHAR(100)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "domain_description",
+          "type": "VARCHAR(500)",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": []
+    },
+    "drug_indication": {
+      "columns": [
+        {
+          "name": "drugind_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "record_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "molregno",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "max_phase_for_ind",
+          "type": "NUMERIC(2, 1)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "mesh_id",
+          "type": "VARCHAR(20)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "mesh_heading",
+          "type": "VARCHAR(200)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "efo_id",
+          "type": "VARCHAR(20)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "efo_term",
+          "type": "VARCHAR(200)",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "compound_records",
+          "record_id",
+          "record_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          1,
+          0,
+          "molecule_dictionary",
+          "molregno",
+          "molregno",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "drug_mechanism": {
+      "columns": [
+        {
+          "name": "mec_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "record_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "molregno",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "mechanism_of_action",
+          "type": "VARCHAR(250)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "tid",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "site_id",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "action_type",
+          "type": "VARCHAR(50)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "direct_interaction",
+          "type": "SMALLINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "molecular_mechanism",
+          "type": "SMALLINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "disease_efficacy",
+          "type": "SMALLINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "mechanism_comment",
+          "type": "VARCHAR(2000)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "selectivity_comment",
+          "type": "VARCHAR(1000)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "binding_site_comment",
+          "type": "VARCHAR(1000)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "variant_id",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "variant_sequences",
+          "variant_id",
+          "variant_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          1,
+          0,
+          "target_dictionary",
+          "tid",
+          "tid",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          2,
+          0,
+          "binding_sites",
+          "site_id",
+          "site_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          3,
+          0,
+          "compound_records",
+          "record_id",
+          "record_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          4,
+          0,
+          "molecule_dictionary",
+          "molregno",
+          "molregno",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          5,
+          0,
+          "action_type",
+          "action_type",
+          "action_type",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "drug_warning": {
+      "columns": [
+        {
+          "name": "warning_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "record_id",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "molregno",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "warning_type",
+          "type": "VARCHAR(20)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "warning_class",
+          "type": "VARCHAR(100)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "warning_description",
+          "type": "VARCHAR(4000)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "warning_country",
+          "type": "VARCHAR(1000)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "warning_year",
+          "type": "INTEGER",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "efo_term",
+          "type": "VARCHAR(200)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "efo_id",
+          "type": "VARCHAR(20)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "efo_id_for_warning_class",
+          "type": "VARCHAR(20)",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "compound_records",
+          "record_id",
+          "record_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "formulations": {
+      "columns": [
+        {
+          "name": "product_id",
+          "type": "VARCHAR(30)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "ingredient",
+          "type": "VARCHAR(200)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "strength",
+          "type": "VARCHAR(300)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "record_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "molregno",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "formulation_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "compound_records",
+          "record_id",
+          "record_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          1,
+          0,
+          "products",
+          "product_id",
+          "product_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          2,
+          0,
+          "molecule_dictionary",
+          "molregno",
+          "molregno",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "go_classification": {
+      "columns": [
+        {
+          "name": "go_id",
+          "type": "VARCHAR(10)",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "parent_go_id",
+          "type": "VARCHAR(10)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "pref_name",
+          "type": "VARCHAR(200)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "class_level",
+          "type": "SMALLINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "aspect",
+          "type": "VARCHAR(1)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "path",
+          "type": "VARCHAR(1000)",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": []
+    },
+    "indication_refs": {
+      "columns": [
+        {
+          "name": "indref_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "drugind_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "ref_type",
+          "type": "VARCHAR(50)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "ref_id",
+          "type": "VARCHAR(4000)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "ref_url",
+          "type": "VARCHAR(4000)",
+          "not_null": true,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "drug_indication",
+          "drugind_id",
+          "drugind_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "ligand_eff": {
+      "columns": [
+        {
+          "name": "activity_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "bei",
+          "type": "NUMERIC(9, 2)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "sei",
+          "type": "NUMERIC(9, 2)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "le",
+          "type": "NUMERIC(9, 2)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "lle",
+          "type": "NUMERIC(9, 2)",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "activities",
+          "activity_id",
+          "activity_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "mechanism_refs": {
+      "columns": [
+        {
+          "name": "mecref_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "mec_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "ref_type",
+          "type": "VARCHAR(50)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "ref_id",
+          "type": "VARCHAR(400)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "ref_url",
+          "type": "VARCHAR(400)",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "drug_mechanism",
+          "mec_id",
+          "mec_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "metabolism": {
+      "columns": [
+        {
+          "name": "met_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "drug_record_id",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "substrate_record_id",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "metabolite_record_id",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "pathway_id",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "pathway_key",
+          "type": "VARCHAR(50)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "enzyme_name",
+          "type": "VARCHAR(200)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "enzyme_tid",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "met_conversion",
+          "type": "VARCHAR(200)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "organism",
+          "type": "VARCHAR(100)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "tax_id",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "met_comment",
+          "type": "VARCHAR(1000)",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "target_dictionary",
+          "enzyme_tid",
+          "tid",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          1,
+          0,
+          "compound_records",
+          "substrate_record_id",
+          "record_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          2,
+          0,
+          "compound_records",
+          "metabolite_record_id",
+          "record_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          3,
+          0,
+          "compound_records",
+          "drug_record_id",
+          "record_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "metabolism_refs": {
+      "columns": [
+        {
+          "name": "metref_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "met_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "ref_type",
+          "type": "VARCHAR(50)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "ref_id",
+          "type": "VARCHAR(200)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "ref_url",
+          "type": "VARCHAR(400)",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "metabolism",
+          "met_id",
+          "met_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "molecule_atc_classification": {
+      "columns": [
+        {
+          "name": "mol_atc_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "level5",
+          "type": "VARCHAR(10)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "molregno",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "molecule_dictionary",
+          "molregno",
+          "molregno",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          1,
+          0,
+          "atc_classification",
+          "level5",
+          "level5",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "molecule_dictionary": {
+      "columns": [
+        {
+          "name": "molregno",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "pref_name",
+          "type": "VARCHAR(255)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "chembl_id",
+          "type": "VARCHAR(20)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "max_phase",
+          "type": "NUMERIC(2, 1)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "therapeutic_flag",
+          "type": "SMALLINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "dosed_ingredient",
+          "type": "SMALLINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "structure_type",
+          "type": "VARCHAR(10)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "molecule_type",
+          "type": "VARCHAR(30)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "first_approval",
+          "type": "INTEGER",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "oral",
+          "type": "SMALLINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "parenteral",
+          "type": "SMALLINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "topical",
+          "type": "SMALLINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "black_box_warning",
+          "type": "SMALLINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "natural_product",
+          "type": "SMALLINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "first_in_class",
+          "type": "SMALLINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "chirality",
+          "type": "SMALLINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "prodrug",
+          "type": "SMALLINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "inorganic_flag",
+          "type": "SMALLINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "usan_year",
+          "type": "INTEGER",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "availability_type",
+          "type": "SMALLINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "usan_stem",
+          "type": "VARCHAR(50)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "polymer_flag",
+          "type": "SMALLINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "usan_substem",
+          "type": "VARCHAR(50)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "usan_stem_definition",
+          "type": "VARCHAR(1000)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "withdrawn_flag",
+          "type": "SMALLINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "chemical_probe",
+          "type": "SMALLINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "orphan",
+          "type": "SMALLINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "veterinary",
+          "type": "SMALLINT",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "chembl_id_lookup",
+          "chembl_id",
+          "chembl_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "molecule_hierarchy": {
+      "columns": [
+        {
+          "name": "molregno",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "parent_molregno",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "active_molregno",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "molecule_dictionary",
+          "parent_molregno",
+          "molregno",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          1,
+          0,
+          "molecule_dictionary",
+          "molregno",
+          "molregno",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          2,
+          0,
+          "molecule_dictionary",
+          "active_molregno",
+          "molregno",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "molecule_synonyms": {
+      "columns": [
+        {
+          "name": "molregno",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "syn_type",
+          "type": "VARCHAR(50)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "molsyn_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "synonyms",
+          "type": "VARCHAR(250)",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "molecule_dictionary",
+          "molregno",
+          "molregno",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "organism_class": {
+      "columns": [
+        {
+          "name": "oc_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "tax_id",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "l1",
+          "type": "VARCHAR(200)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "l2",
+          "type": "VARCHAR(200)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "l3",
+          "type": "VARCHAR(200)",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": []
+    },
+    "patent_use_codes": {
+      "columns": [
+        {
+          "name": "patent_use_code",
+          "type": "VARCHAR(8)",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "definition",
+          "type": "VARCHAR(500)",
+          "not_null": true,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": []
+    },
+    "pesticide_class_mapping": {
+      "columns": [
+        {
+          "name": "mol_pest_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "pest_class_id",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "molregno",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "pesticide_classification",
+          "pest_class_id",
+          "pest_class_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          1,
+          0,
+          "molecule_dictionary",
+          "molregno",
+          "molregno",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "pesticide_classification": {
+      "columns": [
+        {
+          "name": "pest_class_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "compound_name",
+          "type": "VARCHAR(2000)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "mec_id",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "mechanism_comment",
+          "type": "VARCHAR(2000)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "ref_type",
+          "type": "VARCHAR(50)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "ref_id",
+          "type": "VARCHAR(400)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "ref_url",
+          "type": "VARCHAR(400)",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "drug_mechanism",
+          "mec_id",
+          "mec_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "predicted_binding_domains": {
+      "columns": [
+        {
+          "name": "predbind_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "activity_id",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "site_id",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "prediction_method",
+          "type": "VARCHAR(50)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "confidence",
+          "type": "VARCHAR(10)",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "binding_sites",
+          "site_id",
+          "site_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          1,
+          0,
+          "activities",
+          "activity_id",
+          "activity_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "product_patents": {
+      "columns": [
+        {
+          "name": "prod_pat_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "product_id",
+          "type": "VARCHAR(30)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "patent_no",
+          "type": "VARCHAR(20)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "patent_expire_date",
+          "type": "DATETIME",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "drug_substance_flag",
+          "type": "SMALLINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "drug_product_flag",
+          "type": "SMALLINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "patent_use_code",
+          "type": "VARCHAR(10)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "delist_flag",
+          "type": "SMALLINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "submission_date",
+          "type": "DATETIME",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "patent_use_codes",
+          "patent_use_code",
+          "patent_use_code",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          1,
+          0,
+          "products",
+          "product_id",
+          "product_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "products": {
+      "columns": [
+        {
+          "name": "dosage_form",
+          "type": "VARCHAR(200)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "route",
+          "type": "VARCHAR(200)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "trade_name",
+          "type": "VARCHAR(200)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "approval_date",
+          "type": "DATETIME",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "ad_type",
+          "type": "VARCHAR(5)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "oral",
+          "type": "SMALLINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "topical",
+          "type": "SMALLINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "parenteral",
+          "type": "SMALLINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "black_box_warning",
+          "type": "SMALLINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "applicant_full_name",
+          "type": "VARCHAR(200)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "innovator_company",
+          "type": "SMALLINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "product_id",
+          "type": "VARCHAR(30)",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "nda_type",
+          "type": "VARCHAR(10)",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": []
+    },
+    "protein_classification": {
+      "columns": [
+        {
+          "name": "protein_class_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "parent_id",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "pref_name",
+          "type": "VARCHAR(500)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "short_name",
+          "type": "VARCHAR(50)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "protein_class_desc",
+          "type": "VARCHAR(410)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "definition",
+          "type": "VARCHAR(4000)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "class_level",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": []
+    },
+    "relationship_type": {
+      "columns": [
+        {
+          "name": "relationship_type",
+          "type": "VARCHAR(1)",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "relationship_desc",
+          "type": "VARCHAR(250)",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": []
+    },
+    "site_components": {
+      "columns": [
+        {
+          "name": "sitecomp_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "site_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "component_id",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "domain_id",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "site_residues",
+          "type": "VARCHAR(2000)",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "binding_sites",
+          "site_id",
+          "site_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          1,
+          0,
+          "domains",
+          "domain_id",
+          "domain_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          2,
+          0,
+          "component_sequences",
+          "component_id",
+          "component_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "source": {
+      "columns": [
+        {
+          "name": "src_id",
+          "type": "INTEGER",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "src_description",
+          "type": "VARCHAR(500)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "src_short_name",
+          "type": "VARCHAR(20)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "src_comment",
+          "type": "VARCHAR(1200)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "src_url",
+          "type": "VARCHAR(200)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "ddid_pattern",
+          "type": "VARCHAR(2000)",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": []
+    },
+    "structural_alert_sets": {
+      "columns": [
+        {
+          "name": "alert_set_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "set_name",
+          "type": "VARCHAR(100)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "priority",
+          "type": "SMALLINT",
+          "not_null": true,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": []
+    },
+    "structural_alerts": {
+      "columns": [
+        {
+          "name": "alert_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "alert_set_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "alert_name",
+          "type": "VARCHAR(100)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "smarts",
+          "type": "VARCHAR(4000)",
+          "not_null": true,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "structural_alert_sets",
+          "alert_set_id",
+          "alert_set_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "target_components": {
+      "columns": [
+        {
+          "name": "tid",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "component_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "targcomp_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "homologue",
+          "type": "SMALLINT",
+          "not_null": true,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "target_dictionary",
+          "tid",
+          "tid",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          1,
+          0,
+          "component_sequences",
+          "component_id",
+          "component_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "target_dictionary": {
+      "columns": [
+        {
+          "name": "tid",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "target_type",
+          "type": "VARCHAR(30)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "pref_name",
+          "type": "VARCHAR(200)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "tax_id",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "organism",
+          "type": "VARCHAR(150)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "chembl_id",
+          "type": "VARCHAR(20)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "species_group_flag",
+          "type": "SMALLINT",
+          "not_null": true,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "target_type",
+          "target_type",
+          "target_type",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          1,
+          0,
+          "chembl_id_lookup",
+          "chembl_id",
+          "chembl_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "target_relations": {
+      "columns": [
+        {
+          "name": "tid",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "relationship",
+          "type": "VARCHAR(20)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "related_tid",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "targrel_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "target_dictionary",
+          "tid",
+          "tid",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ],
+        [
+          1,
+          0,
+          "target_dictionary",
+          "related_tid",
+          "tid",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "target_type": {
+      "columns": [
+        {
+          "name": "target_type",
+          "type": "VARCHAR(30)",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "target_desc",
+          "type": "VARCHAR(250)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "parent_type",
+          "type": "VARCHAR(25)",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": []
+    },
+    "tissue_dictionary": {
+      "columns": [
+        {
+          "name": "tissue_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "uberon_id",
+          "type": "VARCHAR(15)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "pref_name",
+          "type": "VARCHAR(200)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "efo_id",
+          "type": "VARCHAR(20)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "chembl_id",
+          "type": "VARCHAR(20)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "bto_id",
+          "type": "VARCHAR(20)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "caloha_id",
+          "type": "VARCHAR(7)",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "chembl_id_lookup",
+          "chembl_id",
+          "chembl_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    },
+    "usan_stems": {
+      "columns": [
+        {
+          "name": "usan_stem_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "stem",
+          "type": "VARCHAR(100)",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "subgroup",
+          "type": "VARCHAR(100)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "annotation",
+          "type": "VARCHAR(2000)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "stem_class",
+          "type": "VARCHAR(100)",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": []
+    },
+    "variant_sequences": {
+      "columns": [
+        {
+          "name": "variant_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "mutation",
+          "type": "VARCHAR(2000)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "accession",
+          "type": "VARCHAR(25)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "version",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "isoform",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "sequence",
+          "type": "TEXT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "organism",
+          "type": "VARCHAR(200)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "tax_id",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": []
+    },
+    "version": {
+      "columns": [
+        {
+          "name": "name",
+          "type": "VARCHAR(50)",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "creation_date",
+          "type": "DATETIME",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "comments",
+          "type": "VARCHAR(2000)",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": []
+    },
+    "warning_refs": {
+      "columns": [
+        {
+          "name": "warnref_id",
+          "type": "BIGINT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "warning_id",
+          "type": "BIGINT",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "ref_type",
+          "type": "VARCHAR(50)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "ref_id",
+          "type": "VARCHAR(4000)",
+          "not_null": false,
+          "primary_key_position": 0
+        },
+        {
+          "name": "ref_url",
+          "type": "VARCHAR(4000)",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "drug_warning",
+          "warning_id",
+          "warning_id",
+          "NO ACTION",
+          "CASCADE",
+          "NONE"
+        ]
+      ]
+    }
+  },
+  "storage_note": "no such table: dbstat"
+}
